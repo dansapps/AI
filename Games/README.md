@@ -2,17 +2,11 @@
 
 Browser games that each run from a single HTML file. Download the file and open it in a current desktop version of Chrome, Edge or Brave. There is nothing to install.
 
-## [Night Relay](NightRelay%20%28racing%29/README.md)
+## [LowWater](LowWater%20%28boat%20and%20fishing%29/README.md)
 
-A first-person espionage race along a storm-lit coast. Play: [`NightRelay.html`](NightRelay%20%28racing%29/NightRelay.html)
+Boats, fishing and very large things in a mountain lake. Play: [`index.html`](LowWater%20%28boat%20and%20fishing%29/index.html)
 
-[![Night Relay: chasing rivals through the rain from the driver's seat](NightRelay%20%28racing%29/docs/demo.webp)](NightRelay%20%28racing%29/README.md)
-
-## [Kestrel](Kestral%20%28helicoptor%29/README.md)
-
-Helicopter combat missions in a mountain fjord, plus a free-flight simulator. Play: [`Kestrel.html`](Kestral%20%28helicoptor%29/Kestrel.html)
-
-[![Kestrel: a run through the gorge, a fight at sunset and patrol boats on the fjord](Kestral%20%28helicoptor%29/docs/demo.webp)](Kestral%20%28helicoptor%29/README.md)
+[![LowWater: across the lake at 70 mph, then a fight with a yellowfin tuna](LowWater%20%28boat%20and%20fishing%29/docs/demo.webp)](LowWater%20%28boat%20and%20fishing%29/README.md)
 
 ## [5 AM Horror](5am%20%28horror%29/README.md)
 
@@ -20,11 +14,17 @@ One night in a cabin in the woods, and a friendly man at the window. Play: [`ind
 
 [![5 AM Horror: splitting wood in the evening, then a stranger at the truck window who is not what he seems](5am%20%28horror%29/docs/demo.webp)](5am%20%28horror%29/README.md)
 
-## [LowWater](LowWater%20%28boat%20and%20fishing%29/README.md)
+## [Kestrel](Kestral%20%28helicoptor%29/README.md)
 
-Boats, fishing and very large things in a mountain lake. Play: [`index.html`](LowWater%20%28boat%20and%20fishing%29/index.html)
+Helicopter combat missions in a mountain fjord, plus a free-flight simulator. Play: [`Kestrel.html`](Kestral%20%28helicoptor%29/Kestrel.html)
 
-[![LowWater: across the lake at 70 mph, then a fight with a yellowfin tuna](LowWater%20%28boat%20and%20fishing%29/docs/demo.webp)](LowWater%20%28boat%20and%20fishing%29/README.md)
+[![Kestrel: a run through the gorge, a fight at sunset and patrol boats on the fjord](Kestral%20%28helicoptor%29/docs/demo.webp)](Kestral%20%28helicoptor%29/README.md)
+
+## [Night Relay](NightRelay%20%28racing%29/README.md)
+
+A first-person espionage race along a storm-lit coast. Play: [`NightRelay.html`](NightRelay%20%28racing%29/NightRelay.html)
+
+[![Night Relay: chasing rivals through the rain from the driver's seat](NightRelay%20%28racing%29/docs/demo.webp)](NightRelay%20%28racing%29/README.md)
 
 ## [Frontline Protocol](Frontline%20%28fps%29/README.md)
 
