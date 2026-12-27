@@ -80,7 +80,7 @@ sudo pacman -S --needed base-devel cmake git qt6-base qt6-declarative qt6-svg qt
 If you already have the AI repository, open `Omarchy/OmaBasalt`. Otherwise, check out just this folder from a directory where `AI` does not yet exist.
 
 ```bash
-git clone --filter=blob:none --sparse https://github.com/devino21/AI.git
+git clone --filter=blob:none --sparse https://github.com/dansapps/AI.git
 cd AI
 git sparse-checkout set Omarchy/OmaBasalt
 cd Omarchy/OmaBasalt

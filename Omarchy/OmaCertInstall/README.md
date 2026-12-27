@@ -46,7 +46,7 @@ omarchy pkg add base-devel cmake git qt6-base qt6-declarative qt6-svg qt6-waylan
 **Get the source.** If you already have the AI repository, open `Omarchy/OmaCertInstall`. For a fresh checkout of just this app, start in a directory where `AI` does not yet exist.
 
 ```bash
-git clone --filter=blob:none --sparse https://github.com/devino21/AI.git
+git clone --filter=blob:none --sparse https://github.com/dansapps/AI.git
 cd AI
 git sparse-checkout set Omarchy/OmaCertInstall
 cd Omarchy/OmaCertInstall

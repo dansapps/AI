@@ -38,7 +38,7 @@ the glassy shelf.
 If you already have the AI repository, open `Omarchy/OmaWinDock`. For a fresh checkout of just this app, run these commands in a directory without an existing `AI` folder.
 
 ```bash
-git clone --filter=blob:none --sparse https://github.com/devino21/AI.git
+git clone --filter=blob:none --sparse https://github.com/dansapps/AI.git
 cd AI
 git sparse-checkout set Omarchy/OmaWinDock
 cd Omarchy/OmaWinDock

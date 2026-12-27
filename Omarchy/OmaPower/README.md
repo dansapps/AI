@@ -60,7 +60,7 @@ Turning it off restores normal behavior, including any app requests still active
 
 ## Install or upgrade
 
-From the [AI repository](https://github.com/devino21/AI), open `Omarchy/OmaPower`.
+From the [AI repository](https://github.com/dansapps/AI), open `Omarchy/OmaPower`.
 On Omarchy, make sure CMake, a C++ compiler, rsync and the Qt 6 development
 packages are installed. The build script mirrors the source by
 content to `~/.cache/omapower/source` so changes on a CIFS share build reliably.

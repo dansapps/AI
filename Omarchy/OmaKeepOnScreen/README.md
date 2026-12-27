@@ -14,7 +14,7 @@ Keep floating windows within reach on a multi-monitor Omarchy desktop. When you 
 
 Tested on **Omarchy 4.6.1 with Hyprland 0.57.2** and the Lua configuration. The module runs inside Hyprland. There’s nothing to compile.
 
-From a checkout of [devino21/AI](https://github.com/devino21/AI), run these commands in your Hyprland session.
+From a checkout of [dansapps/AI](https://github.com/dansapps/AI), run these commands in your Hyprland session.
 
 ```sh
 cd Omarchy/OmaKeepOnScreen
