@@ -1,0 +1,30 @@
+{
+  "name": "frontline-protocol",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node node_modules/vite/bin/vite.js --host 0.0.0.0",
+    "build": "node node_modules/typescript/bin/tsc --noEmit && node node_modules/vite/bin/vite.js build && node scripts/build-html.mjs",
+    "preview": "node node_modules/vite/bin/vite.js preview --host 0.0.0.0",
+    "server": "node node_modules/tsx/dist/cli.mjs server/index.ts",
+    "start": "node node_modules/tsx/dist/cli.mjs server/index.ts",
+    "test": "node node_modules/tsx/dist/cli.mjs --test tests/*.test.ts",
+    "check": "node node_modules/typescript/bin/tsc --noEmit",
+    "test:browser": "node tests/browser-smoke.mjs",
+    "build:html": "node scripts/build-html.mjs"
+  },
+  "dependencies": {
+    "three": "^0.180.0",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/three": "^0.180.0",
+    "@types/ws": "^8.18.1",
+    "@playwright/test": "^1.56.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.9"
+  }
+}

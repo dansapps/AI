@@ -1,0 +1,37 @@
+// The lake and its landmarks. argv: lake:<regions> (how big and how open the water is), <regions> (every landmark can be reached by boat, is written into the journal
+// with a photograph, and pays), journal (pages, chart, saves). Without one: journal.
+const {start}=require('./harness.cjs');(async()=>{const g=await start(1000,620),{p,read,delay,shot,check,done}=g,[part,list='']=(process.argv[2]||'journal').split(':');
+await read(`action('free');true`);await delay(400);
+await read(`renderer.setAnimationLoop(null);prefs.rate=0;game.autoWeather=false;setWeather(1,true);game.hour=11;for(const m of [beast,jaeger,prowl,angler,whale])m.wait=1e9;
+ window.said=[];{const a=announce;announce=(t,s)=>{said.push(t);a(t,s)}};window.go=n=>{for(let i=0;i<n;i++){for(let k=0;k<4;k++)update(STEP);draw(1/30,1)}render();surveyShot()};
+ // Where a boat can lie nearest to seven tenths of the way in.
+ window.reach=l=>{let best=null,b=1e9;for(let k=0;k<48;k++){const a=k*TAU/48;for(const d of [.35,.55,.75,.92]){const q={x:l.x+sin(a)*l.radius*d,z:l.z-cos(a)*l.radius*d};if(depthAt(q)<1.6||collision(q,5))continue;const s=abs(d-.75);if(s<b){b=s;best=q}}}return best};true`);
+if(part==='lake')for(const r of list.split(',').map(Number)){
+ if(r!==await read('region')){await read(`travel(${r});true`);await delay(300)}
+ const o=JSON.parse(await read(`(()=>{const G=20,nx=230,nz=230,x0=-2300,z0=-4020,H=new Float32Array(nx*nz);for(let j=0;j<nz;j++)for(let i=0;i<nx;i++)H[i+j*nx]=terrain(x0+i*G,z0+j*G);
+  // Land that does not hang together with the rim is an island.
+  const seen=new Int8Array(nx*nz),flood=s=>{const Q=[s];let n=0,rim=false;seen[s]=1;while(Q.length){const c=Q.pop(),i=c%nx,j=(c/nx)|0;n++;if(!i||!j||i===nx-1||j===nz-1)rim=true;for(const [a,b]of [[1,0],[-1,0],[0,1],[0,-1]]){const u=i+a,v=j+b,k=u+v*nx;if(u<0||v<0||u>=nx||v>=nz||seen[k]||H[k]<.2)continue;seen[k]=1;Q.push(k)}}return [n,rim]};let isles=0,big=0;for(let c=0;c<nx*nz;c++)if(!seen[c]&&H[c]>=.2){const [n,rim]=flood(c);if(!rim&&n>=3){isles++;big=max(big,n*G*G)}}
+  let wet=0,deep=0,most=0;for(const h of H){if(h<-.4)wet++;if(h<-34)deep++;most=max(most,-h)}
+  // The widest circle of open water there is.
+  let open=0,at=0;for(let j=20;j<nz-20;j+=5)for(let i=20;i<nx-20;i+=5){if(H[i+j*nx]>-12)continue;let R=0;for(;R<1400;R+=40){let ok=true;for(let a=0;a<24&&ok;a++){const x=x0+i*G+sin(a*TAU/24)*R,z=z0+j*G-cos(a*TAU/24)*R;ok=terrain(x,z)<-4}if(!ok)break}if(R>open){open=R;at=[x0+i*G,z0+j*G]}}
+  return JSON.stringify({name:regionData[region][0],isles,big,km2:+(wet*G*G/1e6).toFixed(1),deep:+(deep*G*G/1e6).toFixed(1),most:round(most),open,at,marina:+depthAt(vec(8,0,-30)).toFixed(1)})})()`));console.log(JSON.stringify(o));
+ await check(`${o.km2}>6.5&&${o.isles}<=22`,o.name+': more than six and a half square kilometres of water with few islands');await check(`${o.open}>=${r===2?360:520}&&${o.deep}>${r===2?1.5:3}`,'a wide open middle, deep enough for the whale');await check(`${o.marina}>2`,'and water under a boat at the marina')
+}
+if(/^\d/.test(part))for(const r of part.split(',').map(Number)){
+ if(r!==await read('region')){await read(`travel(${r});true`);await delay(300)}await read(`game.discovered=[${r*10}];game.places={};placeBook.shots.clear();board();window.cash=game.money;said.length=0;for(const m of [beast,jaeger,prowl,angler,whale])m.wait=1e9;true`);
+ await check(`landmarks.length===18&&new Set(landmarks.map(l=>l.name)).size===18&&landmarks.every(l=>abs(l.x)<EDGE.x&&l.z>EDGE.north&&l.z<EDGE.south)`,await read('regionData[region][0]')+': eighteen landmarks inside the chart');
+ await check(`landmarks.every((a,i)=>landmarks.every((b,j)=>j<=i||dist(a,b)>55))`,'each in a place of its own');await check(`landmarks.every(l=>reach(l))`,'and a boat can reach every one of them');console.log('      out of reach:',await read(`landmarks.filter(l=>!reach(l)).map(l=>l.name).join()||'none'`));
+ const n=await read('landmarks.length');for(let i=0;i<n;i++)await read(`(()=>{const l=landmarks[${i}],q=reach(l);if(!q)return 0;panel&&resume();boat.pos.set(q.x,0,q.z);boat.old.copy(boat.pos);boat.v.set(0,0,0);boat.anchor=true;player.pos.copy(boat.pos);look=angle(boat.pos,l);go(24);go(4);go(1);return 1})()`);
+ await read('Promise.all([...placeBook.pending.values()])');
+ const o=JSON.parse(await read(`JSON.stringify({found:foundIn(region),shots:placeBook.shots.size,least:min(...[...placeBook.shots.values()].map(s=>s.length)),paid:game.money-cash,missing:landmarks.filter(l=>!game.discovered.includes(l.id)).map(l=>l.name)})`));console.log(JSON.stringify(o));
+ await check(`${o.found}===18&&${o.shots}===18&&${o.least}>3500`,'sailing up to them writes all of them down, each with its own photograph');await check(`${o.paid}>=${4000+1000*r}&&said.some(t=>/Every landmark in these waters/.test(t))&&placeIds(region).every(id=>game.places[id]?.length===2||id===region*10)`,'with the day and the hour, and all of them together pay a prize')
+}
+if(part==='journal'){
+ await read(`game.discovered=[0];game.places={};journalTab='places';show('journal');true`);await check(`$('panel').querySelectorAll('.place').length===18&&$('panel').querySelectorAll('.place.blank').length===17&&/Uncharted/.test($('panel').textContent)`,'the journal has a page for each landmark, and most of them are still blank');
+ await check(`$('panel').querySelectorAll('.waters button').length===6&&/1 \\/ 18/.test($('panel').querySelector('.waters').textContent)`,'and counts them for all six waters');await read(`action('waters:3');true`);await check(`$('panel').querySelectorAll('.place.blank').length===18`,'the other waters can be looked up as well');
+ for(const [k,t]of [['creatures','Local legend'],['challenges','Cartographer'],['logbook','']])await check(`(()=>{action('page:${k}');return journalTab==='${k}'&&$('panel').textContent.includes('${t}')})()`,'the '+k+' have a page of their own');
+ await read(`resume();chartView.span=CHART.span;show('map');true`);await delay(200);const b=await p.locator('#map').boundingBox();await p.mouse.move(b.x+b.width*.5,b.y+b.height*.8);for(let i=0;i<5;i++)await p.mouse.wheel(0,-120);await delay(200);await check(`chartView.span<CHART.span*.4`,'the wheel looks closer at the chart');for(let i=0;i<14;i++)await p.mouse.wheel(0,120);await delay(200);await check(`chartView.span===CHART.span`,'and back out');await read(`resume();true`);
+ await check(`(()=>{const b=JSON.parse(JSON.stringify(newGame('Career'))),old={...b};delete old.places;delete old.born;const v=validate(old),w=validate({...b,discovered:[0,1,100,205],places:{1:[0,7.5],100:[2,23]}});return v&&Object.keys(v.places).length===0&&Number.isSafeInteger(v.born)&&w?.discovered.length===4&&w.places[100][0]===2&&validate({...b,discovered:[0,219]})===null&&validate({...b,places:{1:[0,99]}})===null&&validate({...b,places:{777:[0,1]}})===null})()`,'saves keep what was found and when, old ones load, broken ones are refused');
+ await check(`challenges.some(c=>c[0]==='Cartographer')&&challenges.some(c=>c[0]==='No blank spots')&&(()=>{const was=game.discovered;game.discovered=regionData.flatMap((_,r)=>placeIds(r));const all=challenges.find(c=>c[0]==='No blank spots')[2]();game.discovered=placeIds(2);const one=challenges.find(c=>c[0]==='Cartographer')[2](),not=challenges.find(c=>c[0]==='No blank spots')[2]();game.discovered=was;return all&&one&&!not})()`,'two challenges reward whoever fills the chart')
+}
+await done()})().catch(e=>{console.error(e);process.exit(1)})

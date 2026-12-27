@@ -1,0 +1,20 @@
+{
+  "_version": "0.7.0",
+  "_units": "Lengths in metres, angles in degrees, times in seconds. Noise is how far away a sound can be heard, in metres.",
+  "axe": {
+    "_note": "stand: where you stand from the middle of the block. raise: seconds to lift it all the way. enough: how far it must be lifted to split the wood, 0 to 1. look: how far you can look round meanwhile.",
+    "stand": 1.02, "step": 0.55, "pitch": -34, "look": { "yaw": 34, "pitch": 30 },
+    "raise": 0.62, "enough": 0.6, "strike": 0.17, "rest": 0.34, "back": 0.4,
+    "set": 0.5, "fall": 0.72,
+    "noise": { "split": 45, "stuck": 24 }
+  },
+  "carry": {
+    "_note": "most: logs in one arm. every: seconds for each log while you hold the key.",
+    "most": 5, "every": 0.17, "reach": 2.3
+  },
+  "box": { "most": 12, "every": 0.15 },
+  "fire": {
+    "_note": "needed: logs to lay before a match will do. burn: seconds one log lasts. catches: seconds until a new log burns on embers. match: seconds to hold the key. grow, sink: how quickly the fire gets bigger or smaller. low: heat when the last log is nearly gone.",
+    "needed": 3, "burn": 80, "catches": 7, "match": 1.5, "grow": 0.13, "sink": 0.05, "low": 0.34
+  }
+}

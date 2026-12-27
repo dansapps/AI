@@ -1,0 +1,12 @@
+{
+  "_version": "0.9.0",
+  "_units": "Lengths in metres, times in seconds, heartbeats a minute. Strengths run from 0 to 1. Pairs are [calm, terrified].",
+  "near": { "hiker": { "from": 13, "to": 4, "most": 0.42 }, "true": { "from": 30, "to": 3.5, "most": 1 } },
+  "hunted": { "floor": 0.55, "within": 48 },
+  "seen": 0.16,
+  "strain": 0.3,
+  "rise": 1.6,
+  "fall": 0.1,
+  "heart": { "from": 0.1, "rate": [58, 150], "gain": [0.25, 1], "pitch": [0.94, 1.12], "muffle": [180, 900] },
+  "screen": { "vignette": 0.5, "blur": 0.35, "drain": 0.45, "sway": 0.9, "pulse": 0.45, "beatSeconds": 0.34 }
+}

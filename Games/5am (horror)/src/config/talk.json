@@ -1,0 +1,242 @@
+{
+  "_version": "0.11.0",
+  "_units": "Numbers in a talk are pauses in seconds. strain runs from 0 to 1: at 1 he can no longer keep his shape.",
+  "_note": "What the hiker says when the player is near him, and what they can ask or answer. A talk is a set of parts, and begins at \"start\". say: lines from the list below or from voices.json, pauses, and what his body does, with an @ (poses.js). answers: keys 1 to 4, and the part each leads to. A question that was asked is not offered again. A part that is reached a second time says \"again\" instead of \"say\", or nothing, so nobody repeats themselves. silence: where it goes on when the player says nothing. then: the next part, or how it ends: leave, follow, thanks (he goes his way) or slip, which is when he changes. asides: what he says when something happens during a talk, by how far he has come apart. thought: what crosses the player's mind afterwards (thoughts.json), if the talk got to this part. kind: story talks are told once each and in this order; small ones when they meet again; door when the player is inside; truck at the window of the truck; reveal is the last one. stages: from which stage to which. No talk is ever held twice.",
+  "names": { "eli": ["Stranger", "Eli"], "walt": ["Walt"], "you": ["You"] },
+  "talks": {
+    "directions": {
+      "kind": "truck", "stages": [0, 0],
+      "start": { "say": ["@knock", 1.9, "hey-sorry", 0.7, "turned-around"], "then": "ask" },
+      "ask": {
+        "say": [],
+        "again": [0.4, "so-which-way"],
+        "answers": [
+          { "say": "give-directions", "to": "told" },
+          { "say": "who-are-you", "to": "who" },
+          { "say": "are-you-lost", "to": "lost" },
+          { "say": "scram", "to": "scram" }
+        ],
+        "silence": "still"
+      },
+      "who": { "say": [0.5, "name-eli"], "then": "ask" },
+      "lost": { "say": [0.5, "lost-yes"], "then": "ask" },
+      "still": {
+        "say": ["@knock", 1.8, "please-way"],
+        "answers": [{ "say": "give-directions", "to": "told" }, { "say": "scram", "to": "scram" }],
+        "silence": "nothing"
+      },
+      "told": { "say": [0.6, "got-it", 0.7, "@wave", "thank-you", 0.6, "hope-it-starts", 0.6], "then": "thanks" },
+      "scram": { "say": [1.8, "oh", 1.3, "@tilt", "not-kind", 0.9], "then": "slip" },
+      "nothing": { "say": [0.8, "@tilt", "wont-help", 1.0], "then": "slip" }
+    },
+
+    "friend": {
+      "kind": "story", "stages": [0, 0],
+      "start": { "say": ["@wave", 0.2, "hey-its-you", 0.6, "found-no-road"], "then": "ask" },
+      "ask": {
+        "say": [],
+        "answers": [
+          { "say": "seen-a-battery", "to": "battery" },
+          { "say": "seen-anyone", "to": "anyone" },
+          { "say": "arent-you-cold", "to": "cold" },
+          { "say": "i-have-to-go", "to": "bye" }
+        ],
+        "silence": "quiet"
+      },
+      "battery": { "say": [0.5, "@point", "shed-help", 0.5, "@talk"], "then": "ask" },
+      "anyone": { "say": [0.5, "just-us"], "then": "ask" },
+      "cold": { "say": [0.6, "feel-fine"], "then": "ask" },
+      "quiet": { "say": [0.4, "not-a-talker", 0.6], "then": "leave" },
+      "bye": { "say": [0.4, "@wave", "you-too", 0.6], "then": "leave", "thought": "nice-guy" }
+    },
+    "cabin": {
+      "kind": "small", "stages": [0, 1],
+      "start": { "say": ["quiet-out"], "then": "ask" },
+      "ask": {
+        "say": [],
+        "answers": [
+          { "say": "following-me", "to": "following" },
+          { "say": "where-from", "to": "from" },
+          { "say": "good-night", "to": "bye" }
+        ],
+        "silence": "leave"
+      },
+      "following": { "say": [0.5, "same-way"], "then": "ask" },
+      "from": { "say": [0.6, "cabin-four", 0.8], "then": "ask", "thought": "my-cabin" },
+      "bye": { "say": [0.4, "watch-step", 0.5], "then": "leave" }
+    },
+
+    "warm": {
+      "kind": "story", "stages": [1, 1],
+      "start": { "say": ["there-you-are", 0.9, "so-warm"], "then": "ask" },
+      "ask": {
+        "say": [],
+        "answers": [
+          { "say": "are-you-okay", "to": "okay" },
+          { "say": "your-face", "to": "face", "strain": 0.2 },
+          { "say": "need-doctor", "to": "doctor" },
+          { "say": "going-now", "to": "going" }
+        ],
+        "silence": "staring"
+      },
+      "okay": { "say": [0.7, "@tilt", "dripping", 0.6, "@talk"], "then": "ask" },
+      "face": { "say": [1.1, "my-face"], "then": "ask" },
+      "doctor": { "say": [0.6, "hold-together"], "then": "ask" },
+      "staring": { "say": [0.5, "youre-staring", 0.9], "then": "leave", "thought": "his-skin" },
+      "going": { "say": [0.6, "dont-go-yet", 0.8], "then": "follow", "thought": "his-skin" }
+    },
+    "picture": {
+      "kind": "small", "stages": [1, 2],
+      "start": { "say": ["my-picture"], "then": "ask" },
+      "ask": {
+        "say": [],
+        "answers": [{ "say": "youre-missing", "to": "was" }, { "say": "no-picture", "to": "good" }, { "say": "stay-back", "to": "back" }],
+        "silence": "good"
+      },
+      "was": { "say": [0.9, "eli-was-kind", 1.0], "then": "follow", "thought": "he-said-was" },
+      "good": { "say": [0.6, "not-like-me", 0.8], "then": "leave" },
+      "back": { "say": [0.6, "only-want-company", 0.8], "then": "leave" }
+    },
+
+    "unveiled": {
+      "kind": "reveal", "stages": [2, 2],
+      "start": { "say": ["dont-look", 1.0, "wont-stay-on"], "then": "ask" },
+      "ask": {
+        "say": [],
+        "answers": [
+          { "say": "what-are-you", "to": "what" },
+          { "say": "let-me-help", "to": "help" },
+          { "say": "stay-away", "to": "away" }
+        ],
+        "silence": "run"
+      },
+      "what": { "say": [1.4, "hungry", 0.8], "then": "slip" },
+      "help": { "say": [1.0, "he-was-kind-too", 0.8], "then": "slip" },
+      "away": { "say": [1.0, "let-you-go", 0.8], "then": "slip" },
+      "run": { "say": [0.6, "should-run", 0.7], "then": "slip" }
+    },
+
+    "visitor": {
+      "kind": "door", "stages": [0, 0],
+      "start": { "say": ["@knock", 1.8, "anyone-home"], "then": "ask" },
+      "ask": {
+        "say": [],
+        "answers": [{ "say": "whos-there", "to": "who" }, { "say": "then-come-in", "to": "invited" }, { "say": "go-away", "to": "away" }],
+        "silence": "leave"
+      },
+      "who": { "say": [0.5, "just-eli"], "then": "ask" },
+      "invited": { "say": [1.2, "rather-come-out", 1.0], "then": "leave", "thought": "the-fire" },
+      "away": { "say": [0.6, "sorry-to-bother", 0.6], "then": "leave" }
+    },
+    "coming-apart": {
+      "kind": "door", "stages": [1, 2],
+      "start": { "say": ["@knock", 1.8, "let-me-in"], "then": "ask" },
+      "ask": {
+        "say": [],
+        "answers": [{ "say": "cant-come-in", "to": "wait" }, { "say": "what-do-you-want", "to": "want" }],
+        "silence": "wait"
+      },
+      "wait": { "say": [0.9, "i-can-wait", 1.0], "then": "leave" },
+      "want": { "say": [1.0, "look-like-somebody", 1.2], "then": "leave" }
+    }
+  },
+  "asides": {
+    "light": ["easy-light", "light-makes-it-run", "light-makes-it-run"],
+    "dark": ["thats-better", null, null],
+    "close": ["bit-close", null, null],
+    "run": ["whats-the-hurry", null, null],
+    "leaving": ["see-you-around", "dont-go-yet", null],
+    "indoors": [null, null, null],
+    "hidden": ["are-we-hiding", "are-we-hiding", null],
+    "enough": ["i-should-go", "i-should-go", null]
+  },
+  "lines": {
+    "hey-sorry": { "who": "eli", "text": "Hey. Sorry, I didn't mean to scare you.", "seconds": 3.23, "mouth": "5999842100000000005677577657697999589736784443100" },
+    "turned-around": { "who": "eli", "text": "I'm all turned around out here. Do you know the way back to the road?", "seconds": 4.2, "mouth": "2699741577465987568634443210000000013469998578747963654699985200" },
+    "so-which-way": { "who": "eli", "text": "So... which way is it?", "seconds": 3.84, "mouth": "2339944921133222211003689997421100000000000364378899642210" },
+    "name-eli": { "who": "eli", "name": "Eli", "text": "Eli. I was hiking the creek trail, and I lost the light.", "seconds": 4.42, "mouth": "4875543200000000156577966974679638899984100000034555898626445324200" },
+    "lost-yes": { "who": "eli", "text": "Yeah. Feels like I've been walking for days.", "seconds": 3.07, "mouth": "4676300000000002898977977889956635314766546510" },
+    "please-way": { "who": "eli", "text": "Please. Just point me the right way.", "seconds": 2.94, "mouth": "158997466200000000000013506968976797358853100" },
+    "got-it": { "who": "eli", "text": "Through the gate, follow the road. Got it.", "seconds": 3.42, "mouth": "2899746563300000002289897977532210000000003699323300" },
+    "thank-you": { "who": "eli", "text": "Thank you. You're a good person.", "seconds": 2.39, "mouth": "299845431000000001799438831464643210" },
+    "hope-it-starts": { "who": "eli", "text": "Hope she starts for you.", "seconds": 1.61, "mouth": "3994486873884656789753100" },
+    "oh": { "who": "eli", "text": "Oh.", "seconds": 0.65, "mouth": "3998632110" },
+    "not-kind": { "who": "eli", "text": "That's not very kind.", "seconds": 1.62, "mouth": "2568799726886587888964200" },
+    "wont-help": { "who": "eli", "text": "You're not going to help me.", "seconds": 1.76, "mouth": "267789714898758899504643100" },
+
+    "hey-its-you": { "who": "eli", "text": "Oh, hey! It's you, from the truck.", "seconds": 2.86, "mouth": "4898557976310000000044446794200299735983210" },
+    "found-no-road": { "who": "eli", "text": "I never did find that road.", "seconds": 2.15, "mouth": "488996762069954488888735766442100" },
+    "shed-help": { "who": "eli", "text": "There's a ranger's shed just up the trail. I'd look in there.", "seconds": 3.55, "mouth": "687879998668887873579397265678763100000057783799886300" },
+    "just-us": { "who": "eli", "text": "No. Just us. It's nice to have some company.", "seconds": 4.86, "mouth": "4678983100000000000145844685663000000000000000459999876676696434794454310" },
+    "feel-fine": { "who": "eli", "text": "Cold? No, I feel fine. Don't you feel fine?", "seconds": 4.58, "mouth": "354688999300002599997520001377334443334543322000035757433443345545410" },
+    "not-a-talker": { "who": "eli", "text": "Not much of a talker, huh? That's all right.", "seconds": 3.05, "mouth": "3687895654259991445676100000000023569899963210" },
+    "you-too": { "who": "eli", "text": "You too, friend. Stay on the trail.", "seconds": 2.44, "mouth": "8961799744656520000001468886467964210" },
+    "quiet-out": { "who": "eli", "text": "Quiet out here tonight, isn't it?", "seconds": 1.82, "mouth": "3216998777746679777696994100" },
+    "same-way": { "who": "eli", "text": "No, no. I guess we're just headed the same way.", "seconds": 3.65, "mouth": "8998642189985310000000001546774666674686565767788986410" },
+    "cabin-four": { "who": "eli", "text": "I had a cabin out here. Cabin four.", "seconds": 2.9, "mouth": "46797368888876644554300000047998994499975300" },
+    "watch-step": { "who": "eli", "text": "Night. Watch your step.", "seconds": 1.84, "mouth": "3997434100000036649694565110" },
+
+    "there-you-are": { "who": "eli", "text": "There you are, friend.", "seconds": 1.97, "mouth": "136877665567998754467789853100" },
+    "so-warm": { "who": "eli", "text": "Is it warm out here? I feel so warm.", "seconds": 3.77, "mouth": "256523479989997898541100000000000000364245365443467753100" },
+    "dripping": { "who": "eli", "text": "I keep dripping. Is it raining?", "seconds": 2.52, "mouth": "45566479935973100000000379648977998410" },
+    "my-face": { "who": "eli", "text": "My face? What's wrong with my face?", "seconds": 2.83, "mouth": "4885456689710000000077866999637753478599400" },
+    "hold-together": { "who": "eli", "text": "No. No, I just need a minute. I just need to hold it together.", "seconds": 5.23, "mouth": "2699876421100000004999866587999999865421000000000000256798986656986264586544200" },
+    "youre-staring": { "who": "eli", "text": "You're staring.", "seconds": 1.26, "mouth": "4589886057899853210" },
+    "dont-go-yet": { "who": "eli", "text": "Don't go yet. You're the only one who's been nice to me.", "seconds": 3.86, "mouth": "2544553345555630000000000002555567889998526999998534543210" },
+    "my-picture": { "who": "eli", "text": "They put my picture up. Did you see it?", "seconds": 3.1, "mouth": "27613993899716827657740100000013645557766973200" },
+    "eli-was-kind": { "who": "eli", "text": "Eli was very kind. He gave me directions.", "seconds": 4.25, "mouth": "4768999874589965699986532100000000000156554665598465773676636400" },
+    "not-like-me": { "who": "eli", "text": "Good. It doesn't look like me anymore.", "seconds": 3.0, "mouth": "369743100000000000000589998936747666544467410" },
+    "only-want-company": { "who": "eli", "text": "I only wanted some company.", "seconds": 1.9, "mouth": "25798988899845598844552344100" },
+
+    "dont-look": { "who": "eli", "text": "Don't look at me.", "seconds": 1.27, "mouth": "59952269595369863100" },
+    "wont-stay-on": { "who": "eli", "text": "It won't stay on.", "seconds": 1.97, "mouth": "134433355997277356578998633100" },
+    "hungry": { "who": "eli", "text": "Hungry.", "seconds": 0.91, "mouth": "13998745453100" },
+    "he-was-kind-too": { "who": "eli", "text": "You are kind. He was kind, too. It doesn't help.", "seconds": 4.92, "mouth": "59997146998544221000000000000465663245676652446632210000043036669947864121" },
+    "let-you-go": { "who": "eli", "text": "I was going to let you go.", "seconds": 2.62, "mouth": "3656545543589995644666137997346676532100" },
+    "should-run": { "who": "eli", "text": "You should run.", "seconds": 1.64, "mouth": "1343299944212477621113200" },
+
+    "anyone-home": { "who": "eli", "text": "Hello? Anyone home?", "seconds": 2.09, "mouth": "36899400000000000015857798997400" },
+    "just-eli": { "who": "eli", "name": "Eli", "text": "It's just Eli. Could I warm up by your fire?", "seconds": 2.93, "mouth": "25626971659855410000047888897955989349867410" },
+    "rather-come-out": { "who": "eli", "text": "I'd rather you came out.", "seconds": 1.66, "mouth": "3798489786764578789983210" },
+    "sorry-to-bother": { "who": "eli", "text": "Okay. Sorry to bother you.", "seconds": 2.33, "mouth": "38547997521000000001358875999865310" },
+    "let-me-in": { "who": "eli", "text": "Let me in. I'm coming apart out here.", "seconds": 2.46, "mouth": "3779999987310004528878448878875443200" },
+    "i-can-wait": { "who": "eli", "text": "I can wait.", "seconds": 1.14, "mouth": "252566699962332100" },
+    "look-like-somebody": { "who": "eli", "text": "I just want to look like somebody.", "seconds": 2.23, "mouth": "1645684876655851476399999767543100" },
+
+    "easy-light": { "who": "eli", "text": "Easy with the light, friend.", "seconds": 1.85, "mouth": "3777977878377799834476553210" },
+    "light-makes-it-run": { "who": "eli", "text": "The light. It makes it run.", "seconds": 2.86, "mouth": "3559951531000000000000000000137896339963210" },
+    "thats-better": { "who": "eli", "text": "That's better. Thanks.", "seconds": 1.74, "mouth": "598433699533100003784264100" },
+    "bit-close": { "who": "eli", "text": "Whoa. Little close.", "seconds": 1.73, "mouth": "247974221113798355995354100" },
+    "whats-the-hurry": { "who": "eli", "text": "Hey, what's the hurry?", "seconds": 1.95, "mouth": "299963100000000047557699854100" },
+    "see-you-around": { "who": "eli", "text": "Okay. See you around.", "seconds": 1.81, "mouth": "3858975000000004586889973100" },
+    "are-we-hiding": { "who": "eli", "text": "Are we hiding? From what?", "seconds": 2.34, "mouth": "242446664688300000000037999997404100" },
+    "i-should-go": { "who": "eli", "text": "I should go.", "seconds": 1.25, "mouth": "3597520006989843210" },
+
+    "give-directions": { "who": "you", "text": "Go through the gate and follow the road. It takes you right to the highway.", "seconds": 4.04 },
+    "who-are-you": { "who": "you", "text": "Who are you?", "seconds": 0.87 },
+    "are-you-lost": { "who": "you", "text": "Are you lost?", "seconds": 1.16 },
+    "scram": { "who": "you", "text": "Get lost. Scram.", "seconds": 2.01 },
+    "seen-a-battery": { "who": "you", "text": "My truck won't start. Have you seen a battery anywhere?", "seconds": 3.55 },
+    "seen-anyone": { "who": "you", "text": "Have you seen anyone else out here?", "seconds": 1.85 },
+    "arent-you-cold": { "who": "you", "text": "Aren't you freezing?", "seconds": 1.4 },
+    "i-have-to-go": { "who": "you", "text": "I have to go. Good luck.", "seconds": 2.25 },
+    "following-me": { "who": "you", "text": "Are you following me?", "seconds": 1.62 },
+    "where-from": { "who": "you", "text": "Where did you come from?", "seconds": 1.34 },
+    "good-night": { "who": "you", "text": "Good night, Eli.", "seconds": 0.98 },
+    "are-you-okay": { "who": "you", "text": "Are you okay?", "seconds": 1.19 },
+    "your-face": { "who": "you", "text": "What's wrong with your face?", "seconds": 1.85 },
+    "need-doctor": { "who": "you", "text": "You need a doctor.", "seconds": 1.2 },
+    "going-now": { "who": "you", "text": "I'm going to go now.", "seconds": 1.58 },
+    "youre-missing": { "who": "you", "text": "Eli Calloway. You've been missing for weeks.", "seconds": 2.63 },
+    "no-picture": { "who": "you", "text": "I didn't see any picture.", "seconds": 1.7 },
+    "stay-back": { "who": "you", "text": "Stay back.", "seconds": 0.78 },
+    "what-are-you": { "who": "you", "text": "What are you?", "seconds": 0.81 },
+    "let-me-help": { "who": "you", "text": "Let me help you.", "seconds": 0.95 },
+    "stay-away": { "who": "you", "text": "Stay away from me.", "seconds": 1.38 },
+    "whos-there": { "who": "you", "text": "Who's there?", "seconds": 0.9 },
+    "then-come-in": { "who": "you", "text": "It's open. Come in.", "seconds": 1.34 },
+    "go-away": { "who": "you", "text": "Go away.", "seconds": 0.9 },
+    "cant-come-in": { "who": "you", "text": "You can't come in.", "seconds": 1.13 },
+    "what-do-you-want": { "who": "you", "text": "What do you want?", "seconds": 1.49 }
+  }
+}

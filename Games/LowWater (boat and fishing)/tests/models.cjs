@@ -1,0 +1,29 @@
+// The models hold together. argv: bows (every hull is closed at the front) or hands (one natural left hand in every pose). Both without one.
+const {start}=require('./harness.cjs');(async()=>{const {p,read,check,delay,shot,done}=await start(1000,560);const part=process.argv[2];await read(`action('free');true`);await delay(400);
+await read(`prefs.rate=0;game.autoWeather=false;setWeather(0,true);game.hour=12;(beast.wait=jaeger.wait=prowl.wait=1e9);true`);
+if(!part||part==='bows')for(let id=0,n=await read('craft.length');id<n;id++){
+ const r=JSON.parse(await read(`(()=>{launch(${id});boat.pos.set(24,0,-60);boat.old.copy(boat.pos);poseBoat(0,1);const b=boat;b.root.position.set(0,0,0);b.root.rotation.set(0,0,0);b.root.updateMatrixWorld(true);const L=b.len,B=b.beam,sy=b.scale.scale.y,ray=new T.Raycaster(),hit=(o,d)=>{ray.set(o,d);return ray.intersectObject(b.scale,true).find(h=>h.object.visible&&h.object.isMesh&&!h.object.isInstancedMesh)};
+  // Straight in from ahead, across the stem from just above the water to just below the rail.
+  let holes=0,shots=0;for(let y=.12;y<.68;y+=.04)for(let x=-.2;x<=.2;x+=.0125){shots++;const h=hit(vec(x*B,y*sy,-L),vec(0,0,1));if(!h||h.point.z>-L*.2)holes++}
+  // The hand rail runs across the front.
+  let rail=0;for(let y=.9;y<1.35;y+=.004){const h=hit(vec(0,y*sy,-L),vec(0,0,1));if(h&&h.point.z<-L*.38)rail++}
+  // Both halves of the deck face up.
+  const deck=[-1,1].map(s=>{const h=hit(vec(s*B*.2,3,-L*.12-.001*s),vec(0,-1,0));return h?h.face.normal.y:0});
+  // Nothing square is left hanging off a kayak's stern.
+  let wide=0;b.scale.traverse(o=>{if(!o.isMesh)return;const a=o.geometry.attributes.position,v=vec();for(let i=0;i<a.count;i+=1){v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);if(v.z>L*.4&&v.y<.5)wide=max(wide,abs(v.x))}});
+  return JSON.stringify({name:b.name,holes,shots,rail,deck,wide:wide/B})})()`));
+ console.log(JSON.stringify(r));await check(`${r.holes}===0`,r.name+' is closed at the bow');await check(`${Math.min(...r.deck)}>.9`,r.name+' has a deck that faces up on both sides');
+ if(id!==1)await check(`${r.rail}>0`,r.name+' has a rail across the front');else await check(`${r.wide}<.42`,r.name+' has a tapered stern')
+}
+if(!part||part==='hands'){
+ await read(`launch(0);board();boat.pos.set(24,0,-60);boat.old.copy(boat.pos);boat.anchor=true;player.local.set(-.6,boat.deck,-1.9);look=0;pitch=-.12;tool=1;game.count=5;true`);await delay(400);await read(`mode='posed';true`);// The rules stand still while the rod is put through its poses.
+ // Measured from the bones: how far each wrist bends, whether the fingertips are on what they hold, and that the hands are the right way round.
+ await read(`window.worst={wrist:0,move:0,grip:0,hands:0,broken:0,at:'',gripAt:''};window.checkHand=(n,still)=>{const k=rodKit;k.p.updateMatrixWorld(true);let count=[0,0];k.p.traverse(o=>{if(o.isSkinnedMesh)count[o.geometry===handGeo[1]?0:1]++});worst.hands=max(worst.hands,...count);for(const h of [k.left,k.right]){const b=h.bones,palm=vec(0,1,0).transformDirection(b[1].matrixWorld),arm=vec(0,1,0).transformDirection(b[0].matrixWorld),bend=Math.acos(clamp(palm.dot(arm),-1,1))/RAD;if(bend!==bend)worst.broken++;worst.move=max(worst.move,bend);if(still&&bend>worst.wrist){worst.wrist=bend;worst.at=n+(h===k.left?' left':' right')}}
+  if(still&&n.startsWith('fighting')&&reeling()){const h=k.left,r=k.reel,a=r.crank.localToWorld(r.knob.clone()),x=vec(1,0,0).transformDirection(r.crank.matrixWorld);for(const [i,f]of [[4,0],[16,4]]){const t=h.bones[i].localToWorld(vec(0,chains[f].L[2]*.001,0)).sub(a),d=t.addScaledVector(x,-t.dot(x)).length()*1000,off=abs(d-r.grip-chains[f].r[3]);if(off>worst.grip){worst.grip=off;worst.gripAt=n}}}};true`);
+ const pose=(state,extra,stage='null')=>read(`(()=>{const c=fishery;if(!c.target)c.target=lab.fish(16,62);c.pos.copy(player.pos).addScaledVector(forward(.1),12);c.pos.y=-.4;Object.assign(c,{state:'${state}',line_out:12,fish_stamina:.8,jump:0,slack_timer:0,line_tension:.6,rod_lift:0,twitch:0,snag:null,release_in:0,power:.7,held:.5,flight:.4,move:{name:'rest',t:0,time:9},bite:{stage:'commit',t:0,at:0,script:[{stage:'commit',time:9}]},hook:{drive:.8,t:0,wait:1,react:.2},stage:${stage}});c.view={let:now,touch:{stage:'commit',at:now,k:1}};feel.bend=.6;feel.payout=0;angling.input.reel=angling.input.rod=false;if(c.stage)Object.assign(c.stage,{t:.3,hold:.4,meter:.7,spot:c.pos.clone(),from:c.pos.clone(),axis:vec(0,1,0),last:c.pos.clone(),thrash:9});${extra};for(let i=0;i<26;i++){now+=1/60;poseRig(1/60);checkHand('${state} ${extra.slice(0,40).replace(/'/g,'')}',i>21)}return 1})()`);
+ for(let rod=0;rod<await read('rods.length');rod+=2)for(let reel=0;reel<4;reel++){await read(`Object.assign(game,{rod:${rod},reel:${reel}});true`);
+  for(const pt of [-.9,-.1,.6]){await read(`pitch=${pt};placeCamera(0,1);true`);for(let a=0;a<6.2;a+=.9)await pose('fighting',`angling.input.reel=true;rodKit.turn=${a};rodKit.wind=0;c.lure_speed=0`);await pose('fighting','angling.input.rod=true;c.rod_lift=1;feel.bend=1');await pose('landing','',`{beat:'brace'}`);await pose('landing','',`{beat:'lift',way:'swing',good:true}`);await pose('bite_tease','');await pose('hookset','angling.input.rod=true');await pose('retrieving','angling.input.reel=true');await pose('retrieving','angling.input.rod=true;c.rod_lift=1');await pose('aiming','c.power=.95');await pose('airborne','c.flight=.1')}}
+ await read(`angling.input.reel=angling.input.rod=false;fishery.state='idle';fishery.target=fishery.stage=null;true`);const w=JSON.parse(await read('JSON.stringify(worst)'));console.log(JSON.stringify(w));
+ await check(`${w.hands}===1&&!${w.broken}`,'one left hand and one right hand, always');await check(`${w.wrist}<56&&${w.move}<58`,'no wrist bends further than a wrist can');await check(`${w.grip}<4.6`,'finger and thumb stay on the crank knob all the way round')
+}
+await done()})().catch(e=>{console.error(e);process.exit(1)})

@@ -1,0 +1,933 @@
+{
+  "version": "0.12.0",
+  "scripts": {
+    "game.html": {
+      "version": "0.12.0",
+      "print": "83fa5773db915ae0"
+    },
+    "src/ai/AtWindow.js": {
+      "version": "0.8.0",
+      "print": "90feedc3de354965"
+    },
+    "src/ai/Conversation.js": {
+      "version": "0.11.0",
+      "print": "837c6c0396878ae8"
+    },
+    "src/ai/Disguise.js": {
+      "version": "0.11.0",
+      "print": "86c0e7e04b3ad401"
+    },
+    "src/ai/Mimic.js": {
+      "version": "0.11.0",
+      "print": "1561985221064b12"
+    },
+    "src/ai/Mover.js": {
+      "version": "0.10.0",
+      "print": "6f2c8d111ca4d522"
+    },
+    "src/ai/PathFinder.js": {
+      "version": "0.8.0",
+      "print": "43b213df6390415d"
+    },
+    "src/ai/Senses.js": {
+      "version": "0.9.0",
+      "print": "4758e943ec59830c"
+    },
+    "src/ai/StateMachine.js": {
+      "version": "0.8.0",
+      "print": "1cdab49882cb6934"
+    },
+    "src/ai/Talks.js": {
+      "version": "0.11.0",
+      "print": "f5e10b1c3f723a42"
+    },
+    "src/ai/Testbed.js": {
+      "version": "0.11.0",
+      "print": "f11e14218f77dddb"
+    },
+    "src/ai/Voices.js": {
+      "version": "0.11.0",
+      "print": "38e2aec4aa484730"
+    },
+    "src/ai/body/GroundShade.js": {
+      "version": "0.8.0",
+      "print": "b079412166dc757e"
+    },
+    "src/ai/body/MimicBody.js": {
+      "version": "0.11.0",
+      "print": "cfcfc50ae0bb82dd"
+    },
+    "src/ai/body/Motion.js": {
+      "version": "0.11.0",
+      "print": "c03744eeab81bd8a"
+    },
+    "src/ai/body/Rig.js": {
+      "version": "0.10.0",
+      "print": "cb09ca15ae401d39"
+    },
+    "src/ai/body/hide.js": {
+      "version": "0.11.0",
+      "print": "97fe68ed96cbd4bb"
+    },
+    "src/ai/body/model.js": {
+      "version": "0.11.0",
+      "print": "96d78ce67be6e80d"
+    },
+    "src/ai/body/poses.js": {
+      "version": "0.11.0",
+      "print": "06cb4ebb278625f5"
+    },
+    "src/ai/gestures.js": {
+      "version": "0.11.0",
+      "print": "5d528602f360b439"
+    },
+    "src/ai/states/Catch.js": {
+      "version": "0.8.0",
+      "print": "8928eb6355a862e6"
+    },
+    "src/ai/states/Hunt.js": {
+      "version": "0.11.0",
+      "print": "d657787cf4895813"
+    },
+    "src/ai/states/Investigate.js": {
+      "version": "0.8.0",
+      "print": "f6855476e3d917a6"
+    },
+    "src/ai/states/Lure.js": {
+      "version": "0.11.0",
+      "print": "233772a5aa26989f"
+    },
+    "src/ai/states/Patrol.js": {
+      "version": "0.10.0",
+      "print": "8ad00ea804f872e8"
+    },
+    "src/ai/states/Search.js": {
+      "version": "0.8.0",
+      "print": "badae817c0dfcbae"
+    },
+    "src/ai/states/Stalk.js": {
+      "version": "0.11.0",
+      "print": "a7ad88305f49d4a0"
+    },
+    "src/ai/states/Talk.js": {
+      "version": "0.11.0",
+      "print": "8c3564ceecc4e089"
+    },
+    "src/ai/states/Visit.js": {
+      "version": "0.11.0",
+      "print": "65c0d2f3d3af651d"
+    },
+    "src/audio/Ambience.js": {
+      "version": "0.6.0",
+      "print": "a8e4d18a04693540"
+    },
+    "src/audio/AudioManager.js": {
+      "version": "0.6.0",
+      "print": "cfc6d105bc9fe9fe"
+    },
+    "src/audio/Breathing.js": {
+      "version": "0.2.0",
+      "print": "c26aa6de78782456"
+    },
+    "src/audio/Crickets.js": {
+      "version": "0.6.0",
+      "print": "2fa35e506fadc7d5"
+    },
+    "src/audio/DoorSounds.js": {
+      "version": "0.4.0",
+      "print": "011359829c800905"
+    },
+    "src/audio/EveningSounds.js": {
+      "version": "0.7.0",
+      "print": "d3c77d41fee8200f"
+    },
+    "src/audio/FlashlightClick.js": {
+      "version": "0.3.0",
+      "print": "5fc5db360d281829"
+    },
+    "src/audio/Footsteps.js": {
+      "version": "0.1.0",
+      "print": "9e5289e9a0cd9f9d"
+    },
+    "src/audio/ItemSounds.js": {
+      "version": "0.9.0",
+      "print": "7c138106e9d68c90"
+    },
+    "src/audio/MimicSounds.js": {
+      "version": "0.6.0",
+      "print": "b16fd4db97cde0f5"
+    },
+    "src/audio/MimicVoice.js": {
+      "version": "0.9.0",
+      "print": "66042ac68265a9f3"
+    },
+    "src/audio/MonsterSounds.js": {
+      "version": "0.11.0",
+      "print": "ae91b0354f232226"
+    },
+    "src/audio/Outdoors.js": {
+      "version": "0.6.0",
+      "print": "5b34d6daca1351a4"
+    },
+    "src/audio/ReachSounds.js": {
+      "version": "0.9.0",
+      "print": "1eae4f9fa2f040ad"
+    },
+    "src/audio/TalkSounds.js": {
+      "version": "0.9.0",
+      "print": "fd7bf8270c825779"
+    },
+    "src/audio/TruckSounds.js": {
+      "version": "0.11.0",
+      "print": "027bdd459d231fc3"
+    },
+    "src/config/audio.json": {
+      "version": "0.11.0",
+      "print": "3a2431c05b284e36"
+    },
+    "src/config/firewood.json": {
+      "version": "0.7.0",
+      "print": "180bbd677a87b912"
+    },
+    "src/config/flashlight.json": {
+      "version": "0.9.0",
+      "print": "937aa02d80dc7aad"
+    },
+    "src/config/forest.json": {
+      "version": "0.6.0",
+      "print": "6a529221692c9972"
+    },
+    "src/config/interaction.json": {
+      "version": "0.8.0",
+      "print": "097ed65aa4b82b79"
+    },
+    "src/config/items.json": {
+      "version": "0.12.0",
+      "print": "2e9e90cdb450daff"
+    },
+    "src/config/mimic-body.json": {
+      "version": "0.11.0",
+      "print": "684d1fc29f7b188e"
+    },
+    "src/config/mimic.json": {
+      "version": "0.11.0",
+      "print": "70ebb108478b5a92"
+    },
+    "src/config/player.json": {
+      "version": "0.12.0",
+      "print": "ca963000be733f4b"
+    },
+    "src/config/story.json": {
+      "version": "0.12.0",
+      "print": "a8de2ae4cf1af81d"
+    },
+    "src/config/talk.json": {
+      "version": "0.11.0",
+      "print": "e41e5c6bec861bd7"
+    },
+    "src/config/tension.json": {
+      "version": "0.9.0",
+      "print": "e7ef2c0de10eb3d7"
+    },
+    "src/config/thoughts.json": {
+      "version": "0.12.0",
+      "print": "5d30abc6c738ae59"
+    },
+    "src/config/truck.json": {
+      "version": "0.11.0",
+      "print": "89094531425564f9"
+    },
+    "src/config/voices.json": {
+      "version": "0.11.0",
+      "print": "22d77696f4eb06ac"
+    },
+    "src/config/world.json": {
+      "version": "0.12.0",
+      "print": "3c49eb28c4fbc092"
+    },
+    "src/core/DevPanel.js": {
+      "version": "0.1.0",
+      "print": "a6ff07105de80ad2"
+    },
+    "src/core/EventBus.js": {
+      "version": "0.12.0",
+      "print": "12b52849631d2d74"
+    },
+    "src/core/Game.js": {
+      "version": "0.2.0",
+      "print": "e1a26a5ed5279ed7"
+    },
+    "src/core/Input.js": {
+      "version": "0.4.0",
+      "print": "0bc9e6e449e4c6c4"
+    },
+    "src/core/Renderer.js": {
+      "version": "0.8.0",
+      "print": "5067ef0f0591e6d1"
+    },
+    "src/core/Screen.js": {
+      "version": "0.9.0",
+      "print": "d7f1fb6061ac7430"
+    },
+    "src/core/assets.js": {
+      "version": "0.1.0",
+      "print": "35289d14dae1f4ef"
+    },
+    "src/core/layers.js": {
+      "version": "0.9.0",
+      "print": "e9c58a106c74b8b1"
+    },
+    "src/core/math.js": {
+      "version": "0.4.0",
+      "print": "36b8697513c4d6e1"
+    },
+    "src/core/screen.css": {
+      "version": "0.11.0",
+      "print": "e190b5081c264bde"
+    },
+    "src/dev/escapePage.js": {
+      "version": "0.9.0",
+      "print": "b748fac9bc9c2ae6"
+    },
+    "src/dev/tricksPage.js": {
+      "version": "0.6.0",
+      "print": "d2263923bf08ece4"
+    },
+    "src/events/Hush.js": {
+      "version": "0.7.0",
+      "print": "35bca5baed9fe155"
+    },
+    "src/events/ShiftingTrees.js": {
+      "version": "0.8.0",
+      "print": "756e7915672728e8"
+    },
+    "src/events/TrickDirector.js": {
+      "version": "0.9.0",
+      "print": "17c9ab1de3cea2e9"
+    },
+    "src/events/VoiceTest.js": {
+      "version": "0.6.0",
+      "print": "49deba9e04ed9811"
+    },
+    "src/events/Wind.js": {
+      "version": "0.6.0",
+      "print": "4e1fa0305d430f79"
+    },
+    "src/events/startForest.js": {
+      "version": "0.11.0",
+      "print": "c7feb33a9bdd7c79"
+    },
+    "src/events/tricks.js": {
+      "version": "0.7.0",
+      "print": "ba177e73a0d174d5"
+    },
+    "src/interaction/Cab.js": {
+      "version": "0.11.0",
+      "print": "090daaf9605e061a"
+    },
+    "src/interaction/Chopping.js": {
+      "version": "0.8.0",
+      "print": "d9e8578003df0f77"
+    },
+    "src/interaction/Door.js": {
+      "version": "0.4.0",
+      "print": "925ba8e55ccaa47f"
+    },
+    "src/interaction/Doors.js": {
+      "version": "0.4.0",
+      "print": "ea334b77af3050c0"
+    },
+    "src/interaction/Drawers.js": {
+      "version": "0.5.0",
+      "print": "2bb929717a4224ce"
+    },
+    "src/interaction/Fire.js": {
+      "version": "0.7.0",
+      "print": "fbc380a119b1be41"
+    },
+    "src/interaction/Firewood.js": {
+      "version": "0.8.0",
+      "print": "c5f8f4d33229db71"
+    },
+    "src/interaction/GateLock.js": {
+      "version": "0.9.0",
+      "print": "ab1021a5e587ce3e"
+    },
+    "src/interaction/Hiding.js": {
+      "version": "0.9.0",
+      "print": "317a963d1417766d"
+    },
+    "src/interaction/Ignition.js": {
+      "version": "0.9.0",
+      "print": "93f68047251b36e5"
+    },
+    "src/interaction/Interactor.js": {
+      "version": "0.8.0",
+      "print": "d3be0a1e92be5dbe"
+    },
+    "src/interaction/Inventory.js": {
+      "version": "0.9.0",
+      "print": "f91460fe9d9a4aa3"
+    },
+    "src/interaction/Items.js": {
+      "version": "0.9.0",
+      "print": "7613212995cb3ac7"
+    },
+    "src/interaction/Notes.js": {
+      "version": "0.12.0",
+      "print": "86b8bbf63272cdf7"
+    },
+    "src/interaction/Prompt.js": {
+      "version": "0.5.0",
+      "print": "aadbedb0b918115a"
+    },
+    "src/interaction/TruckRepair.js": {
+      "version": "0.9.0",
+      "print": "7472dd664bb141fc"
+    },
+    "src/interaction/aim.js": {
+      "version": "0.5.0",
+      "print": "8652878f89f70f07"
+    },
+    "src/interaction/onlyAtNight.js": {
+      "version": "0.9.0",
+      "print": "55475b7c30e7e6a9"
+    },
+    "src/main.js": {
+      "version": "0.11.0",
+      "print": "6d9d4f735cc64c4c"
+    },
+    "src/player/AxeArms.js": {
+      "version": "0.7.0",
+      "print": "e6ae8d2497d3c1c6"
+    },
+    "src/player/Battery.js": {
+      "version": "0.8.0",
+      "print": "9e169fa5b1783149"
+    },
+    "src/player/Breath.js": {
+      "version": "0.2.0",
+      "print": "95fa2f357b57a922"
+    },
+    "src/player/BreathFog.js": {
+      "version": "0.3.0",
+      "print": "d8703b31be42551a"
+    },
+    "src/player/Caught.js": {
+      "version": "0.11.0",
+      "print": "53b78dc481de72fa"
+    },
+    "src/player/Flashlight.js": {
+      "version": "0.9.0",
+      "print": "050f1f014acee188"
+    },
+    "src/player/FlashlightModel.js": {
+      "version": "0.7.0",
+      "print": "9d8ceea76e0350c4"
+    },
+    "src/player/HeadBob.js": {
+      "version": "0.2.0",
+      "print": "bd82237db5385d9c"
+    },
+    "src/player/LeftHand.js": {
+      "version": "0.12.0",
+      "print": "4598f4e7bd98b463"
+    },
+    "src/player/Locomotion.js": {
+      "version": "0.2.0",
+      "print": "8d66a71c43650296"
+    },
+    "src/player/PlayerController.js": {
+      "version": "0.11.0",
+      "print": "3364d66baf6c32c6"
+    },
+    "src/player/Stamina.js": {
+      "version": "0.12.0",
+      "print": "3af47ede7199a4de"
+    },
+    "src/player/handShapes.js": {
+      "version": "0.5.0",
+      "print": "253e2d35dccdac21"
+    },
+    "src/story/Captions.js": {
+      "version": "0.7.0",
+      "print": "7d2d5aa8e9c3652f"
+    },
+    "src/story/Couch.js": {
+      "version": "0.8.0",
+      "print": "09928b97de0a0e49"
+    },
+    "src/story/Drive.js": {
+      "version": "0.9.0",
+      "print": "c40ba747c41442ca"
+    },
+    "src/story/Escape.js": {
+      "version": "0.11.0",
+      "print": "fdbc3ec41e54fae3"
+    },
+    "src/story/Goal.js": {
+      "version": "0.11.0",
+      "print": "5934fe39f83139c4"
+    },
+    "src/story/Guide.js": {
+      "version": "0.12.0",
+      "print": "dfd9ddc00ac297db"
+    },
+    "src/story/Knock.js": {
+      "version": "0.11.0",
+      "print": "b7ae9734349804a3"
+    },
+    "src/story/Objectives.js": {
+      "version": "0.11.0",
+      "print": "6da58ed23b834aca"
+    },
+    "src/story/Radio.js": {
+      "version": "0.9.0",
+      "print": "8ed723c0c2d79047"
+    },
+    "src/story/Sleep.js": {
+      "version": "0.7.0",
+      "print": "81de36582b404881"
+    },
+    "src/story/Story.js": {
+      "version": "0.12.0",
+      "print": "cb44e30d92b3a3ab"
+    },
+    "src/story/Stranger.js": {
+      "version": "0.9.0",
+      "print": "6775063c3f14a851"
+    },
+    "src/story/TalkBar.js": {
+      "version": "0.11.0",
+      "print": "5c07da32b5d0428f"
+    },
+    "src/story/Thoughts.js": {
+      "version": "0.11.0",
+      "print": "e559f3a59128fedb"
+    },
+    "src/story/startEscape.js": {
+      "version": "0.11.0",
+      "print": "e49593127c74fdec"
+    },
+    "src/tension/Heartbeat.js": {
+      "version": "0.8.0",
+      "print": "99208672084d0669"
+    },
+    "src/tension/Tension.js": {
+      "version": "0.9.0",
+      "print": "10268b0839531709"
+    },
+    "src/viewer/viewer.css": {
+      "version": "0.8.0",
+      "print": "df43a71f6597fca9"
+    },
+    "src/viewer/viewer.js": {
+      "version": "0.11.0",
+      "print": "ee624c49a2ceb3f4"
+    },
+    "src/world/Atmosphere.js": {
+      "version": "0.9.0",
+      "print": "6b8b9eb45d31b362"
+    },
+    "src/world/Building.js": {
+      "version": "0.9.0",
+      "print": "dd292f6e76d5ea15"
+    },
+    "src/world/Cabin.js": {
+      "version": "0.9.0",
+      "print": "a38fefe6e8abab3d"
+    },
+    "src/world/Camp.js": {
+      "version": "0.9.0",
+      "print": "f65c3907b06401e8"
+    },
+    "src/world/Canopy.js": {
+      "version": "0.9.0",
+      "print": "4d5bbd6b115fcc27"
+    },
+    "src/world/Carpentry.js": {
+      "version": "0.9.0",
+      "print": "6c138e95ab3353a3"
+    },
+    "src/world/Chart.js": {
+      "version": "0.12.0",
+      "print": "78ef012b4dec1c0a"
+    },
+    "src/world/Clock.js": {
+      "version": "0.7.0",
+      "print": "5ed5551d3883e828"
+    },
+    "src/world/Colliders.js": {
+      "version": "0.9.0",
+      "print": "07c4050dfe2915b5"
+    },
+    "src/world/Crawler.js": {
+      "version": "0.9.0",
+      "print": "bbad9bfd704aa631"
+    },
+    "src/world/Daylight.js": {
+      "version": "0.7.0",
+      "print": "13d16d753ff3246f"
+    },
+    "src/world/Flames.js": {
+      "version": "0.7.0",
+      "print": "5d9cbc5aa784cd99"
+    },
+    "src/world/FogBeam.js": {
+      "version": "0.9.0",
+      "print": "30824d01cbc366ba"
+    },
+    "src/world/Forest.js": {
+      "version": "0.9.0",
+      "print": "c0b327c2188e355b"
+    },
+    "src/world/Furniture.js": {
+      "version": "0.9.0",
+      "print": "6c6f3c27637e53a7"
+    },
+    "src/world/Gate.js": {
+      "version": "0.9.0",
+      "print": "f136fa05d486db9d"
+    },
+    "src/world/Hearth.js": {
+      "version": "0.7.0",
+      "print": "bbe4581da207aa49"
+    },
+    "src/world/HollowLog.js": {
+      "version": "0.9.0",
+      "print": "d2f2b588b7c0c3ec"
+    },
+    "src/world/Lamps.js": {
+      "version": "0.8.0",
+      "print": "3eb7e8c6e43a2db2"
+    },
+    "src/world/LogBox.js": {
+      "version": "0.7.0",
+      "print": "41be0a19e868d1bf"
+    },
+    "src/world/Lookout.js": {
+      "version": "0.9.0",
+      "print": "85940c02c7dab081"
+    },
+    "src/world/LookoutMap.js": {
+      "version": "0.12.0",
+      "print": "94077493a7fbf44e"
+    },
+    "src/world/Moss.js": {
+      "version": "0.4.0",
+      "print": "c985e6ce488a8c73"
+    },
+    "src/world/NightRoad.js": {
+      "version": "0.9.0",
+      "print": "3f04b930b531e3da"
+    },
+    "src/world/Paper.js": {
+      "version": "0.12.0",
+      "print": "de95aaff45bbb295"
+    },
+    "src/world/Pieces.js": {
+      "version": "0.7.0",
+      "print": "029d7cdd3f775408"
+    },
+    "src/world/Plants.js": {
+      "version": "0.9.0",
+      "print": "7ea9ef68d8473dbe"
+    },
+    "src/world/Props.js": {
+      "version": "0.12.0",
+      "print": "098304b72b19aa71"
+    },
+    "src/world/Rust.js": {
+      "version": "0.9.0",
+      "print": "bce28750dcf28b12"
+    },
+    "src/world/Scatter.js": {
+      "version": "0.9.0",
+      "print": "8f06976e739c613b"
+    },
+    "src/world/Shards.js": {
+      "version": "0.11.0",
+      "print": "1a853b0432531dcb"
+    },
+    "src/world/Shed.js": {
+      "version": "0.9.0",
+      "print": "43f4cd45f0437025"
+    },
+    "src/world/Signs.js": {
+      "version": "0.9.0",
+      "print": "347d493e3f0e7544"
+    },
+    "src/world/Sky.js": {
+      "version": "0.9.0",
+      "print": "7d3d2c690fa6b753"
+    },
+    "src/world/Terrain.js": {
+      "version": "0.9.0",
+      "print": "36a1d991d9c4b8d6"
+    },
+    "src/world/TrailMap.js": {
+      "version": "0.12.0",
+      "print": "ec9fefde786c6859"
+    },
+    "src/world/Truck.js": {
+      "version": "0.9.0",
+      "print": "280dbbf114b7359d"
+    },
+    "src/world/World.js": {
+      "version": "0.9.0",
+      "print": "963215554f0c790c"
+    },
+    "src/world/Yard.js": {
+      "version": "0.7.0",
+      "print": "34f664673237d5f0"
+    },
+    "src/world/places.js": {
+      "version": "0.9.0",
+      "print": "655e34d8ea4dc2ed"
+    },
+    "tests/audio.test.js": {
+      "version": "0.1.0",
+      "print": "bd7ed9c2f26f3507"
+    },
+    "tests/browser.mjs": {
+      "version": "0.11.0",
+      "print": "07364bbbeb9e1dac"
+    },
+    "tests/colliders.test.js": {
+      "version": "0.4.0",
+      "print": "b9cbdd0add4d7fde"
+    },
+    "tests/core.test.js": {
+      "version": "0.1.0",
+      "print": "ec3a2178fe19d284"
+    },
+    "tests/endure.mjs": {
+      "version": "0.10.0",
+      "print": "b5cb2a0bd025be4e"
+    },
+    "tests/escape-caught.mjs": {
+      "version": "0.9.0",
+      "print": "fac8808fd20c74fe"
+    },
+    "tests/escape.mjs": {
+      "version": "0.11.0",
+      "print": "11ddf45bffda6afa"
+    },
+    "tests/escape.test.js": {
+      "version": "0.9.0",
+      "print": "bf0dba8525b5e0f0"
+    },
+    "tests/evening.mjs": {
+      "version": "0.11.0",
+      "print": "8349083ce50d834f"
+    },
+    "tests/evening.test.js": {
+      "version": "0.11.0",
+      "print": "76b13fbaab4aeb59"
+    },
+    "tests/flashlight.test.js": {
+      "version": "0.3.0",
+      "print": "38fb922760111be0"
+    },
+    "tests/forest.js": {
+      "version": "0.8.0",
+      "print": "bc1fb7c5fa7fb534"
+    },
+    "tests/forest.mjs": {
+      "version": "0.11.0",
+      "print": "cdd131cd54a5156d"
+    },
+    "tests/forest.test.js": {
+      "version": "0.11.0",
+      "print": "3eb4fed14d350c4c"
+    },
+    "tests/guide.test.js": {
+      "version": "0.12.0",
+      "print": "1c6a9ee1ff9cfdf3"
+    },
+    "tests/helpers.js": {
+      "version": "0.1.0",
+      "print": "5ac0e3a0dbc1f1da"
+    },
+    "tests/hunt.js": {
+      "version": "0.9.0",
+      "print": "bacfaffea2f6681a"
+    },
+    "tests/interaction.test.js": {
+      "version": "0.4.0",
+      "print": "e6a0ed7924335aa7"
+    },
+    "tests/items.test.js": {
+      "version": "0.12.0",
+      "print": "f8288bcd6f08ddfe"
+    },
+    "tests/look.mjs": {
+      "version": "0.11.0",
+      "print": "8c93744c99ed88b4"
+    },
+    "tests/mimic-body.test.js": {
+      "version": "0.11.0",
+      "print": "bf6bc46dcbe37f33"
+    },
+    "tests/mimic.mjs": {
+      "version": "0.11.0",
+      "print": "3d47165aaca732df"
+    },
+    "tests/mimic.test.js": {
+      "version": "0.11.0",
+      "print": "a9bec6340e753e6b"
+    },
+    "tests/movement.test.js": {
+      "version": "0.9.0",
+      "print": "05d36978687d93b6"
+    },
+    "tests/night.mjs": {
+      "version": "0.12.0",
+      "print": "afd264aeb73150be"
+    },
+    "tests/nights.js": {
+      "version": "0.11.0",
+      "print": "22397b3625981c64"
+    },
+    "tests/nights.test.js": {
+      "version": "0.10.0",
+      "print": "eaabeb337c027cfa"
+    },
+    "tests/places-west.test.js": {
+      "version": "0.9.0",
+      "print": "d63132d0b64e1afd"
+    },
+    "tests/places.mjs": {
+      "version": "0.9.0",
+      "print": "be9d709b12421ee1"
+    },
+    "tests/places.test.js": {
+      "version": "0.9.0",
+      "print": "a3c6d4bd1c7a35a6"
+    },
+    "tests/play.mjs": {
+      "version": "0.12.0",
+      "print": "1eac9cdfbb6765c3"
+    },
+    "tests/scene-scram.mjs": {
+      "version": "0.11.0",
+      "print": "e4a6c19042b912b3"
+    },
+    "tests/scene.mjs": {
+      "version": "0.11.0",
+      "print": "a4db46308c3890e5"
+    },
+    "tests/shoot.mjs": {
+      "version": "0.11.0",
+      "print": "002ab37cc800ccc8"
+    },
+    "tests/stamina.test.js": {
+      "version": "0.12.0",
+      "print": "7de0fb6026334050"
+    },
+    "tests/stranger.test.js": {
+      "version": "0.9.0",
+      "print": "a6a369a905c4cb3d"
+    },
+    "tests/talk.mjs": {
+      "version": "0.11.0",
+      "print": "f819489a3afd2ec8"
+    },
+    "tests/talk.test.js": {
+      "version": "0.11.0",
+      "print": "b92a215cef82e708"
+    },
+    "tests/tension.test.js": {
+      "version": "0.8.0",
+      "print": "bb49bfc669997db1"
+    },
+    "tests/thick-forest.test.js": {
+      "version": "0.9.0",
+      "print": "5578d7c78319dcad"
+    },
+    "tests/things.mjs": {
+      "version": "0.12.0",
+      "print": "2302edbb16261afd"
+    },
+    "tests/truck.js": {
+      "version": "0.9.0",
+      "print": "d863d09e0fda57a5"
+    },
+    "tests/versions.test.js": {
+      "version": "0.11.0",
+      "print": "7d0b6a99a8bb8b9e"
+    },
+    "tests/west.mjs": {
+      "version": "0.9.0",
+      "print": "6e5e9bb487925f13"
+    },
+    "tests/whole.mjs": {
+      "version": "0.9.0",
+      "print": "0306182f8444ccdd"
+    },
+    "tests/window.test.js": {
+      "version": "0.11.0",
+      "print": "6184ed6f54ace38a"
+    },
+    "tests/world.test.js": {
+      "version": "0.4.0",
+      "print": "1f08207a462aad94"
+    },
+    "tools/prepare_audio.py": {
+      "version": "0.9.0",
+      "print": "67975e22d40eac4b"
+    },
+    "tools/prepare_forest_audio.py": {
+      "version": "0.6.0",
+      "print": "2fc204139cab3807"
+    },
+    "tools/prepare_heartbeat.py": {
+      "version": "0.8.0",
+      "print": "be9bd1da507c2697"
+    },
+    "tools/prepare_monster_sounds.py": {
+      "version": "0.11.0",
+      "print": "710427790c0c07c4"
+    },
+    "tools/prepare_textures.py": {
+      "version": "0.4.0",
+      "print": "1276248fe7451f9b"
+    },
+    "tools/prepare_truck_sounds.py": {
+      "version": "0.9.0",
+      "print": "b8da6b2071fd712f"
+    },
+    "tools/prepare_voices.py": {
+      "version": "0.11.0",
+      "print": "a440d699c3a4fef9"
+    },
+    "tools/release.js": {
+      "version": "0.11.0",
+      "print": "fc2a6fd076c5b5fc"
+    },
+    "tools/sculpt_mimic.py": {
+      "version": "0.11.0",
+      "print": "58b1b2bfc65a2dc2"
+    },
+    "viewer.html": {
+      "version": "0.11.0",
+      "print": "417ad1ffd2e25be5"
+    },
+    "vite.config.js": {
+      "version": "0.11.0",
+      "print": "9540df4e654eec79"
+    },
+    "vite.escape.config.js": {
+      "version": "0.9.0",
+      "print": "5e0ac748178367bc"
+    },
+    "vite.tricks.config.js": {
+      "version": "0.8.0",
+      "print": "ee9694beda38f2c6"
+    },
+    "vite.viewer.config.js": {
+      "version": "0.8.0",
+      "print": "80c163233f02f4e4"
+    }
+  }
+}

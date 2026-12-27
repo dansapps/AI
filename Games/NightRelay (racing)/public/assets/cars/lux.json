@@ -1,0 +1,57 @@
+{
+ "id": "lux",
+ "paint": [
+  0.3,
+  0.085,
+  0.022
+ ],
+ "metal": 0.85,
+ "rough": 0.27,
+ "accent": [
+  0.95,
+  0.33,
+  0.06
+ ],
+ "rim": "five",
+ "rimColor": [
+  0.05,
+  0.043,
+  0.038
+ ],
+ "front": -2.24,
+ "rear": 2.242,
+ "top": 1.187,
+ "blades": [
+  [
+   -0.255,
+   0.9693,
+   2.07
+  ],
+  [
+   0.255,
+   0.9693,
+   2.07
+  ]
+ ],
+ "fit": [
+  0.0102,
+  0.0095
+ ],
+ "triangles": {
+  "body|paint": 21701,
+  "body|detail": 11739,
+  "body|lens": 562,
+  "body|head": 572,
+  "body|tail": 648,
+  "body|brake": 648,
+  "body|plate": 2,
+  "body|alloy": 560,
+  "cabin|paint": 8424,
+  "cabin|detail": 13784,
+  "cabin|glass": 2146,
+  "blade|0": 212,
+  "blade|1": 212,
+  "far|paint": 7229,
+  "far|detail": 3145
+ }
+}

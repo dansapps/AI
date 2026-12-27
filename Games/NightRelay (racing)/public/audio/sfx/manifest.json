@@ -1,0 +1,267 @@
+{
+ "engine-on-0": {
+  "file": "engine-on-0.wav",
+  "loop": true,
+  "seconds": 1.0909
+ },
+ "engine-off-0": {
+  "file": "engine-off-0.wav",
+  "loop": true,
+  "seconds": 1.0909
+ },
+ "engine-on-1": {
+  "file": "engine-on-1.wav",
+  "loop": true,
+  "seconds": 1.0857
+ },
+ "engine-off-1": {
+  "file": "engine-off-1.wav",
+  "loop": true,
+  "seconds": 1.0857
+ },
+ "engine-on-2": {
+  "file": "engine-on-2.wav",
+  "loop": true,
+  "seconds": 1.0909
+ },
+ "engine-off-2": {
+  "file": "engine-off-2.wav",
+  "loop": true,
+  "seconds": 1.0909
+ },
+ "engine-on-3": {
+  "file": "engine-on-3.wav",
+  "loop": true,
+  "seconds": 1.0979
+ },
+ "engine-off-3": {
+  "file": "engine-off-3.wav",
+  "loop": true,
+  "seconds": 1.0979
+ },
+ "engine-on-4": {
+  "file": "engine-on-4.wav",
+  "loop": true,
+  "seconds": 1.1032
+ },
+ "engine-off-4": {
+  "file": "engine-off-4.wav",
+  "loop": true,
+  "seconds": 1.1032
+ },
+ "engine-on-5": {
+  "file": "engine-on-5.wav",
+  "loop": true,
+  "seconds": 1.1077
+ },
+ "engine-off-5": {
+  "file": "engine-off-5.wav",
+  "loop": true,
+  "seconds": 1.1077
+ },
+ "rival-a": {
+  "file": "rival-a.wav",
+  "loop": true,
+  "seconds": 1.1
+ },
+ "rival-b": {
+  "file": "rival-b.wav",
+  "loop": true,
+  "seconds": 1.1
+ },
+ "rain": {
+  "file": "rain.wav",
+  "loop": true,
+  "seconds": 4
+ },
+ "wind": {
+  "file": "wind.wav",
+  "loop": true,
+  "seconds": 5
+ },
+ "tire-roll": {
+  "file": "tire-roll.wav",
+  "loop": true,
+  "seconds": 3
+ },
+ "tire-wet": {
+  "file": "tire-wet.wav",
+  "loop": true,
+  "seconds": 3
+ },
+ "tire-squeal": {
+  "file": "tire-squeal.wav",
+  "loop": true,
+  "seconds": 1.4
+ },
+ "scrape": {
+  "file": "scrape.wav",
+  "loop": true,
+  "seconds": 2
+ },
+ "tunnel-air": {
+  "file": "tunnel-air.wav",
+  "loop": true,
+  "seconds": 4
+ },
+ "overdrive": {
+  "file": "overdrive.wav",
+  "loop": true,
+  "seconds": 1.5
+ },
+ "impact-0": {
+  "file": "impact-0.wav",
+  "loop": false,
+  "seconds": 0.9
+ },
+ "impact-1": {
+  "file": "impact-1.wav",
+  "loop": false,
+  "seconds": 0.9
+ },
+ "impact-2": {
+  "file": "impact-2.wav",
+  "loop": false,
+  "seconds": 0.9
+ },
+ "contact": {
+  "file": "contact.wav",
+  "loop": false,
+  "seconds": 0.5
+ },
+ "shift-up": {
+  "file": "shift-up.wav",
+  "loop": false,
+  "seconds": 0.3
+ },
+ "shift-down": {
+  "file": "shift-down.wav",
+  "loop": false,
+  "seconds": 0.45
+ },
+ "starter": {
+  "file": "starter.wav",
+  "loop": false,
+  "seconds": 2.2
+ },
+ "click": {
+  "file": "click.wav",
+  "loop": false,
+  "seconds": 0.09
+ },
+ "guard": {
+  "file": "guard.wav",
+  "loop": false,
+  "seconds": 0.18
+ },
+ "paddle": {
+  "file": "paddle.wav",
+  "loop": false,
+  "seconds": 0.1
+ },
+ "servo": {
+  "file": "servo.wav",
+  "loop": false,
+  "seconds": 1.1
+ },
+ "wiper": {
+  "file": "wiper.wav",
+  "loop": false,
+  "seconds": 0.62
+ },
+ "joint": {
+  "file": "joint.wav",
+  "loop": false,
+  "seconds": 0.22
+ },
+ "pulse-fire": {
+  "file": "pulse-fire.wav",
+  "loop": false,
+  "seconds": 0.8
+ },
+ "pulse-hit": {
+  "file": "pulse-hit.wav",
+  "loop": false,
+  "seconds": 1.1
+ },
+ "decoy": {
+  "file": "decoy.wav",
+  "loop": false,
+  "seconds": 0.9
+ },
+ "oil-drop": {
+  "file": "oil-drop.wav",
+  "loop": false,
+  "seconds": 0.8
+ },
+ "oil-hit": {
+  "file": "oil-hit.wav",
+  "loop": false,
+  "seconds": 1
+ },
+ "shield": {
+  "file": "shield.wav",
+  "loop": false,
+  "seconds": 0.9
+ },
+ "deflect": {
+  "file": "deflect.wav",
+  "loop": false,
+  "seconds": 1.2
+ },
+ "scan-lock": {
+  "file": "scan-lock.wav",
+  "loop": false,
+  "seconds": 0.55
+ },
+ "deny": {
+  "file": "deny.wav",
+  "loop": false,
+  "seconds": 0.26
+ },
+ "pass": {
+  "file": "pass.wav",
+  "loop": false,
+  "seconds": 0.8
+ },
+ "warn": {
+  "file": "warn.wav",
+  "loop": false,
+  "seconds": 0.3
+ },
+ "warn-tick": {
+  "file": "warn-tick.wav",
+  "loop": false,
+  "seconds": 0.1
+ },
+ "go": {
+  "file": "go.wav",
+  "loop": false,
+  "seconds": 0.5
+ },
+ "count": {
+  "file": "count.wav",
+  "loop": false,
+  "seconds": 0.25
+ },
+ "ui-move": {
+  "file": "ui-move.wav",
+  "loop": false,
+  "seconds": 0.05
+ },
+ "ui-press": {
+  "file": "ui-press.wav",
+  "loop": false,
+  "seconds": 0.12
+ },
+ "scan-tone": {
+  "file": "scan-tone.wav",
+  "loop": true,
+  "seconds": 0.5
+ },
+ "tunnel-ir": {
+  "file": "tunnel-ir.wav",
+  "loop": false,
+  "seconds": 1.5
+ }
+}

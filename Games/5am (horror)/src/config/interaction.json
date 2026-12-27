@@ -1,0 +1,17 @@
+{
+  "_version": "0.8.0",
+  "_units": "Lengths in metres, angles in degrees, speeds in degrees a second, times in seconds. Noise is how far away a sound can be heard, in metres. A higher grip, drag or stop means a quicker change.",
+  "use": { "reach": 1.9, "letGo": 2.5, "holdAfter": 0.2 },
+  "hints": { "times": 2, "after": 0.25 },
+  "hiding": { "step": 0.45, "turn": 0.85, "leaves": 78, "torn": { "seconds": 0.18, "open": 1.5 }, "noise": { "enter": 5, "leave": 4 } },
+  "door": {
+    "widest": 105,
+    "margin": 0.07,
+    "doorway": { "from": 25, "reach": 2.3 },
+    "ease": { "speed": 30, "slowly": 15, "grip": 7, "stop": 16 },
+    "swing": { "speed": 430, "push": 5200, "drag": 1.0, "bounce": 0.15, "settle": 7, "shoving": 90 },
+    "shove": { "speed": 200 },
+    "creaks": { "every": [6, 15] },
+    "noise": { "ease": [1.5, 4], "slowly": [0.6, 1.6], "shove": [3, 6], "throw": 15, "hitWall": 12, "slam": 22, "latch": 3 }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "kestrel-sim",
+  "version": "2.0.0",
+  "description": "Kestrel: helicopter combat missions and a full flight simulator",
+  "scripts": {
+    "test": "node node_modules/tsx/dist/cli.mjs tests/test.ts && node node_modules/tsx/dist/cli.mjs tests/circuit.ts",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "pack": "node tools/pack.mjs",
+    "ops": "node tests/ops.mjs",
+    "controls": "node tests/controls.mjs",
+    "preview": "vite preview",
+    "smoke": "node tests/smoke.mjs",
+    "flight": "node tests/flight.mjs",
+    "benchmark": "node tests/benchmark.mjs",
+    "fixture": "node tests/world.mjs",
+    "circuit": "tsx tests/circuit.ts",
+    "notices": "node tools/credits.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@cesium/engine": "26.7.0",
+    "@fontsource-variable/inter": "6.0.0",
+    "3d-tiles-renderer": "0.5.5",
+    "lucide": "1.96.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/three": "0.188.0",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

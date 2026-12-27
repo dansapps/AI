@@ -1,0 +1,57 @@
+{
+ "id": "vesper",
+ "paint": [
+  0.028,
+  0.032,
+  0.038
+ ],
+ "metal": 0.6,
+ "rough": 0.32,
+ "accent": [
+  0.75,
+  0.3,
+  0.04
+ ],
+ "rim": "turbine",
+ "rimColor": [
+  0.05,
+  0.052,
+  0.056
+ ],
+ "front": -2.316,
+ "rear": 2.317,
+ "top": 1.261,
+ "blades": [
+  [
+   -0.315,
+   0.9305,
+   2.19
+  ],
+  [
+   0.315,
+   0.9305,
+   2.19
+  ]
+ ],
+ "fit": [
+  0.0083,
+  0.0084
+ ],
+ "triangles": {
+  "body|paint": 20877,
+  "body|detail": 12293,
+  "body|alloy": 1688,
+  "body|lens": 750,
+  "body|head": 1372,
+  "body|tail": 636,
+  "body|brake": 880,
+  "body|plate": 2,
+  "cabin|paint": 7540,
+  "cabin|detail": 12740,
+  "cabin|glass": 2092,
+  "blade|0": 524,
+  "blade|1": 524,
+  "far|paint": 6821,
+  "far|detail": 3492
+ }
+}

@@ -1,0 +1,19 @@
+// Importing each kit module registers its hooks with the simulation.
+import './byte';
+import './sentinel';
+import './eclipse';
+import './gyro';
+import './marshal';
+import './spur';
+import './siege';
+import './gauntlet';
+import './mimic';
+import './quiver';
+import './fuse';
+import './rime';
+import './glitch';
+import './lattice';
+import './relay';
+import './aegis';
+import './originals';
+import './husk';

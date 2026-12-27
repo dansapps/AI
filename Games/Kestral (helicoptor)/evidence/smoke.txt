@@ -1,0 +1,5 @@
+Real survey, credits, missing token and provider switch passed
+Verified http://127.0.0.1:36883/ without external requests or script errors
+Keyboard, resize, fullscreen, audio, focus, disconnect, calibration UI, reset, request rejection, offline play passed
+Verified http://127.0.0.1:36883/heli/ without external requests or script errors
+smoke exit 0

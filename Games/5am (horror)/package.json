@@ -1,0 +1,30 @@
+{
+  "name": "horror-game",
+  "version": "0.12.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "viewer": "vite build --config vite.viewer.config.js",
+    "build:mimic": "MIMIC_TEST=4 vite build --outDir dist-mimic",
+    "test": "vitest run",
+    "play": "node tests/play.mjs && node tests/scene.mjs && node tests/scene-scram.mjs && node tests/things.mjs && node tests/evening.mjs && node tests/night.mjs && node tests/talk.mjs && node tests/places.mjs && node tests/west.mjs && node tests/escape.mjs && node tests/escape-caught.mjs && node tests/whole.mjs && node tests/endure.mjs",
+    "forest": "vite build --config vite.tricks.config.js && node tests/forest.mjs",
+    "mimic": "npm run build:mimic && PAGE=dist-mimic/index.html node tests/mimic.mjs",
+    "build:escape": "vite build --config vite.escape.config.js",
+    "release": "node tools/release.js"
+  },
+  "dependencies": {
+    "@fontsource/national-park": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@fontsource/reenie-beanie": "^6.0.0",
+    "@fontsource/special-elite": "^6.0.0",
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}

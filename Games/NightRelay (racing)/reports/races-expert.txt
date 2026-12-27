@@ -1,0 +1,12 @@
+24 races (expert) in 12.8 s, 8 workers
+finish rate 144/144 | recoveries 0 | field spread mean 6.3 s
+You         avg place 6.0 time 153.7 express 22 passes 2.7 walls 0.17 scrapes 1.1 contacts 0.3 hit 0.6 landed 5.3 def 2.2 wins 0
+Lux         avg place 1.5 time 147.8 express 22 passes 2.6 walls 0.25 scrapes 1.3 contacts 0.7 hit 1.7 landed 0.8 def 2.1 wins 17
+Kite        avg place 2.4 time 149.5 express 10 passes 2.5 walls 0.33 scrapes 0.7 contacts 0.7 hit 1.7 landed 1.1 def 2.9 wins 4
+Moss        avg place 3.2 time 150.9 express 7 passes 1.1 walls 0.54 scrapes 1.3 contacts 0.6 hit 2.4 landed 0.4 def 3.5 wins 3
+Vale        avg place 3.5 time 150.5 express 10 passes 2.6 walls 0.50 scrapes 0.8 contacts 0.7 hit 2.9 landed 1.1 def 2.5 wins 0
+Rook        avg place 4.4 time 151.5 express 5 passes 3.1 walls 0.54 scrapes 1.5 contacts 0.5 hit 2.8 landed 3.3 def 0.6 wins 0
+harbor sector: express 27.91 s, port road 30.69 s
+attacks on player per race 2.9 min spacing 5.40 s | shortest warning before a hit 1.100 s
+oil per race: dropped 9.3 hit 15.0 | on the player 3.0 | walls within 3 s of oil 0.96
+invariant failures 0 [] | ticks with a center outside the road 0 max 0.00

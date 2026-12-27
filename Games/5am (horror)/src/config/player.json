@@ -1,0 +1,106 @@
+{
+  "_version": "0.12.0",
+  "_units": "Speeds in metres per second, lengths in metres, times in seconds, angles in degrees, breaths a minute. Stamina runs from 0 to 1. A higher response, rise or fall means a quicker change.",
+  "keys": {
+    "hold": {
+      "forward": ["KeyW", "ArrowUp"],
+      "back": ["KeyS", "ArrowDown"],
+      "left": ["KeyA", "ArrowLeft"],
+      "right": ["KeyD", "ArrowRight"],
+      "sprint": ["ShiftLeft", "ShiftRight"],
+      "use": ["KeyE", "Mouse0"],
+      "undo": ["KeyQ", "Mouse2"],
+      "inventory": ["Tab", "KeyI"]
+    },
+    "press": {
+      "crouch": ["KeyC"],
+      "flashlight": ["KeyF"],
+      "use": ["KeyE", "Mouse0"],
+      "undo": ["KeyQ", "Mouse2"],
+      "reload": ["KeyR"],
+      "map": ["KeyM"],
+      "answer1": ["Digit1", "Numpad1"],
+      "answer2": ["Digit2", "Numpad2"],
+      "answer3": ["Digit3", "Numpad3"],
+      "answer4": ["Digit4", "Numpad4"],
+      "panel": ["KeyT"],
+      "testBattery": ["KeyB"],
+      "testTrick": ["KeyN"],
+      "testVoice": ["KeyV"],
+      "testMimic": ["KeyH"]
+    }
+  },
+  "body": {
+    "radius": 0.3,
+    "standHeight": 1.8,
+    "standEyes": 1.66,
+    "crouchHeight": 1.0,
+    "crouchEyes": 0.86,
+    "stanceTime": 0.42
+  },
+  "speed": {
+    "walk": 1.9,
+    "sprint": 4.6,
+    "crouch": 0.85,
+    "backward": 0.68,
+    "sideways": 0.85,
+    "uphillPenalty": 0.75,
+    "brushPenalty": 0.7
+  },
+  "inertia": {
+    "walkResponse": 5.5,
+    "sprintResponse": 1.9,
+    "crouchResponse": 7,
+    "stopResponse": 6.5,
+    "sprintStopResponse": 3.2
+  },
+  "stamina": {
+    "_note": "sprintSeconds: how long a rested player can run. lateEffort: how long it stays easy; at 1 they pant from the first step, higher keeps the breath calm for the first part of a run. exhaustedUntil: how much strength has to come back before they can run again.",
+    "sprintSeconds": 30,
+    "uphillCost": 0.4,
+    "recoverDelay": 0.5,
+    "recoverSeconds": 12,
+    "walkRecovery": 0.8,
+    "crouchRecovery": 0.9,
+    "exhaustedUntil": 0.35,
+    "exhaustedSpeed": 0.75,
+    "tiredFrom": 0.2,
+    "tiredSprint": 0.85,
+    "sprintEffort": 0.1,
+    "lateEffort": 1.7,
+    "effortRise": 0.8,
+    "effortFall": 0.32
+  },
+  "breath": {
+    "calmRate": 13,
+    "hardRate": 46,
+    "noise": 8,
+    "heave": 0.016,
+    "heavePitch": 0.8,
+    "unsteady": 2.2,
+    "fog": { "color": "#3c4a58", "alpha": [0.12, 0.25], "lampShare": 0.006 }
+  },
+  "strain": { "from": 0.4, "vignette": 0.42, "blur": 0.5, "drain": 0.4, "pulse": 0.35, "heartbeats": 2.3 },
+  "look": {
+    "radiansPerPixel": 0.0021,
+    "maxPitch": 84,
+    "_listening": "How many degrees the view closes in while somebody talks to the player, and for how many seconds their head turns to them by itself.",
+    "listening": 17, "turnsTo": 1.3,
+    "fieldOfView": 70,
+    "sprintFieldOfView": 77
+  },
+  "steps": {
+    "walkLength": 0.86,
+    "sprintLength": 1.5,
+    "crouchLength": 0.58,
+    "twigChance": { "walk": 0.025, "sprint": 0.06, "crouch": 0.004 }
+  },
+  "headBob": {
+    "walk": { "rise": 0.03, "sway": 0.024, "roll": 0.35, "nod": 0.28, "jolt": 0.10 },
+    "sprint": { "rise": 0.062, "sway": 0.05, "roll": 1.0, "nod": 0.9, "jolt": 0.34 },
+    "crouch": { "rise": 0.02, "sway": 0.034, "roll": 0.7, "nod": 0.2, "jolt": 0.04 },
+    "leanIntoTurns": 1.1,
+    "idleDrift": 0.16
+  },
+  "noise": { "walk": 7, "sprint": 20, "crouch": 1.8, "brushBonus": { "walk": 6, "sprint": 9, "crouch": 1.5 }, "twigBonus": 12 }
+}

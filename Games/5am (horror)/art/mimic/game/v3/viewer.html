@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- viewer.html, @version 0.3.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The mimic, both forms</title>
+<meta name="claude:search" content="A 3D creature viewer for a forest horror game. Turn around the mimic at night outside a cabin, first as a lost hiker in a yellow raincoat, then as a bark-skinned giant about 12 feet tall. Buttons make it unfold, walk, run on all fours, listen, call, reach and grab, by moonlight, by flashlight or brightly lit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="The creature. Drag to turn around it, scroll or pinch to move closer."></canvas>
+<header>
+  <h1 id="name">The lost hiker</h1>
+  <p id="about">Loading the forest</p>
+</header>
+<p id="version">Creature version 3</p>
+<form id="controls" hidden>
+  <div class="change">
+    <button id="change" type="button">Unfold</button>
+    <label for="unfold">Stop partway <input id="unfold" type="range" min="0" max="100" value="0"></label>
+  </div>
+  <fieldset id="acts"><legend>What it does</legend></fieldset>
+  <fieldset id="lights"><legend>Light</legend></fieldset>
+  <fieldset id="views"><legend>Your view</legend></fieldset>
+</form>
+<script type="module" src="/src/viewer/viewer.js"></script>
+</body>
+</html>

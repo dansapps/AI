@@ -1,0 +1,57 @@
+{
+ "id": "rook",
+ "paint": [
+  0.008,
+  0.0085,
+  0.01
+ ],
+ "metal": 0.3,
+ "rough": 0.24,
+ "accent": [
+  0.55,
+  0.02,
+  0.015
+ ],
+ "rim": "blade",
+ "rimColor": [
+  0.022,
+  0.023,
+  0.026
+ ],
+ "front": -2.363,
+ "rear": 2.36,
+ "top": 1.243,
+ "blades": [
+  [
+   -0.305,
+   0.9661,
+   2.25
+  ],
+  [
+   0.305,
+   0.9661,
+   2.25
+  ]
+ ],
+ "fit": [
+  0.0065,
+  0.0075
+ ],
+ "triangles": {
+  "body|paint": 19713,
+  "body|detail": 14583,
+  "body|alloy": 3112,
+  "body|head": 2100,
+  "body|lens": 354,
+  "body|tail": 872,
+  "body|brake": 1008,
+  "body|plate": 2,
+  "cabin|paint": 7968,
+  "cabin|detail": 12760,
+  "cabin|glass": 1842,
+  "blade|0": 216,
+  "blade|1": 216,
+  "far|paint": 6642,
+  "far|detail": 4270
+ }
+}

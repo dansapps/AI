@@ -1,0 +1,105 @@
+{
+  "_version": "0.12.0",
+  "_note": "evening: what crosses your mind if you try to take it before the night. It stays there.",
+  "_units": "Places are x, height and z in the cabin's own metres, measured from the middle of its floor; +z is the porch side. With \"place\" they are in the metres of that place in world.json instead. Turns are in degrees. A big thing has a reach, the size of the ball you look at, with its middle this high; noise is how far it can be heard when it is picked up.",
+  "swapSeconds": 2.6,
+  "kinds": {
+    "batteries": { "name": "batteries", "take": "take the batteries", "said": "Spare batteries. R puts them in the flashlight." },
+    "brassKey": { "name": "key", "take": "take the key", "said": "A small brass key." },
+    "truckBattery": { "name": "truck battery", "take": "take the battery", "said": "A truck battery, still charged. It weighs a ton.", "evening": "Walt's spare battery. Mine is fine.", "reach": 0.14, "middle": 0.1, "noise": 5 },
+    "fuelCan": { "name": "fuel can", "take": "take the fuel can", "said": "Half full. That is enough to get out of here.", "evening": "Half full of fuel. I have plenty.", "reach": 0.2, "middle": 0.22, "noise": 7 },
+    "gateKey": { "name": "gate key", "take": "take the key", "said": "GATE, it says on the tag. The road out.", "evening": "The key to the road gate. That is Walt's business." }
+  },
+  "loose": [
+    { "id": "batteries-window", "kind": "batteries", "at": [3.44, 0.917, -0.62], "turn": 74 },
+    { "id": "batteries-counter", "kind": "batteries", "at": [-1.46, 0.88, -2.38], "turn": 20 },
+    { "id": "batteries-drawer", "kind": "batteries", "in": "desk", "at": [0.13, 0, 0.09], "turn": 82 },
+    { "id": "battery-shed", "kind": "truckBattery", "place": "shed", "at": [0.56, 0.86, -1.04], "turn": -14 },
+    { "id": "can-camp", "kind": "fuelCan", "place": "camp", "at": [3.3, 0.3, -4.72], "turn": 28 },
+    { "id": "gate-key", "kind": "gateKey", "place": "lookout", "at": [0.46, 1.4, -1.44], "turn": 0 }
+  ],
+  "pockets": [
+    { "id": "raincoat", "name": "raincoat", "words": "search the pockets", "at": [-0.95, 1.12, 2.62], "radius": 0.33, "gives": "brassKey", "empty": "Nothing else in the pockets." }
+  ],
+  "drawers": [
+    { "id": "desk", "name": "drawer", "slide": 0.3, "seconds": 0.55, "key": "brassKey", "locked": "Locked. It takes a small key.", "noise": 4 }
+  ],
+  "notes": [
+    {
+      "id": "walt", "name": "letter", "style": "typed", "at": [0.27, 0.746, -2.4], "turn": 8, "lies": "flat",
+      "head": "HARROW CREEK RANGER DISTRICT", "sub": "Cabin 4",
+      "text": [
+        "Welcome.",
+        "There are rounds to split in the yard. What is on the porch is still too green to burn. Keep the fire going. It gets cold toward morning, and it is better not to let it go out.",
+        "The radio is set to my channel. I am at the station until sunup.",
+        "The road gate is locked at dark. Call me before you go anywhere. The map by the door is yours to take.",
+        "If you hear somebody out there at night, stay in and call me. Don't answer, and don't go and look."
+      ],
+      "signed": "Walt"
+    },
+    {
+      "id": "diary", "name": "torn page", "style": "hand", "in": "desk", "at": [-0.08, 0.002, 0.02], "turn": -9, "lies": "flat",
+      "text": [
+        "there was a man on the trail tonight. nice fella. said he was lost. I told him the way and he said thank you, you're a good person",
+        "saw him again this morning. he had a coat like mine on. mine was still on the hook",
+        "his face was wrong. like wax near a stove. he asked me if it was warm out",
+        "he won't come near while the fire burns. nine logs left",
+        "if you hear a woodpecker at night it is NOT a woodpecker. get inside"
+      ],
+      "signed": "E.C."
+    },
+    {
+      "id": "poster", "name": "notice", "style": "poster", "at": [0.18, 1.52, 3.1], "turn": 0, "lies": "wall",
+      "head": "MISSING", "sub": "ELI CALLOWAY",
+      "text": [
+        "36 years old, 5 ft 10, brown hair and beard. Last seen October 9 at Cabin 4, Harrow Creek.",
+        "Wearing a yellow raincoat and a red wool hat.",
+        "If you have seen him, call the ranger station. Do not follow him into the woods."
+      ]
+    },
+    {
+      "id": "walt-log", "name": "daily log", "style": "log", "place": "shed", "at": [0.12, 0.862, -1.06], "turn": 6, "lies": "flat",
+      "head": "HARROW CREEK RANGER DISTRICT", "sub": "Daily log",
+      "entries": [
+        ["Oct 9", "Calloway, Cabin 4, on the radio at 2 AM. Somebody outside asking the way. Told him to stay put."],
+        ["Oct 10", "Cabin empty. Fire out, door open. Raincoat still on its hook."],
+        ["Oct 12", "Met him by the creek. Friendly as ever. Asked me the way to the road. Eli knew that road like his own hand."],
+        ["Oct 13", "Six people have seen him. The first ones say he looked fine. The last one won't say."],
+        ["Nov 2", "It is not Eli. Gate key is up in the lookout. Truck battery on this bench. Fuel at the old logging camp."]
+      ],
+      "signed": "Walt"
+    },
+    {
+      "id": "crew", "name": "stained page", "style": "hand", "place": "camp", "at": [-1.42, 0.764, -4.18], "turn": 13, "lies": "flat",
+      "text": [
+        "eight of us came up with the machine. seven since Dobbs walked a lost fella back to the road",
+        "then Dobbs came back alone and stood by the trees. he looked good at first. then he started to run, like tallow",
+        "counted heads at supper. EIGHT",
+        "something in the trees knocks like a woodpecker. all night. we walk out at first light and leave it all"
+      ],
+      "signed": "Harlan"
+    },
+    {
+      "id": "lookout", "name": "page from a logbook", "style": "hand", "place": "lookout", "at": [-0.12, 0.764, -1.13], "turn": 7, "lies": "flat",
+      "text": [
+        "Oct 8, 3:10. steps on the stair. slow. twenty stairs. I counted FIVE steps",
+        "put the lamp on it. thought two dead trees had grown up beside the rail. then I saw they were antlers",
+        "too big for the door so it took the door. the arm came in as far as the bunk and felt around. I was under the desk, not breathing",
+        "it clicked in its throat, over and over. then it asked me the way to the road"
+      ],
+      "signed": "T. Voss"
+    },
+    {
+      "_note": "keep: the player takes it along. marks: what Walt wrote on it, at a place in world.json or the truck; kind is what is found there, and crossed out then.",
+      "id": "map", "name": "map", "keep": true, "style": "map", "at": [0.36, 1.5, 2.765], "turn": 180, "lies": "wall",
+      "head": "HARROW CREEK", "sub": "Trail map. Keep to the trail after dark.",
+      "marks": [
+        { "at": "shed", "text": "spare battery", "kind": "truckBattery", "above": true },
+        { "at": "camp", "text": "fuel", "kind": "fuelCan" },
+        { "at": "lookout", "text": "gate key", "kind": "gateKey" },
+        { "at": "truck", "text": "your truck" }
+      ],
+      "text": ["In case you", "get stuck."], "signed": "Walt"
+    }
+  ]
+}

@@ -1,0 +1,2609 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "LOWWATER fishing rules",
+ "description": "Tuning file for the fishing simulation. Metres, seconds, kilograms and shares from 0 to 1 unless said otherwise. Check it with: node tools/fishsim.cjs --check",
+ "type": "object",
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "about": {
+   "type": "string"
+  },
+  "modes": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/mode"
+   },
+   "required": [
+    "standard",
+    "first_catch"
+   ],
+   "description": "Each game mode, and the rules that apply on top until the first fish is landed."
+  },
+  "sim": {
+   "type": "object",
+   "properties": {
+    "hz": {
+     "type": "number"
+    },
+    "max_dt": {
+     "type": "number"
+    },
+    "mind_hz": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "hz",
+    "max_dt",
+    "mind_hz"
+   ],
+   "additionalProperties": false,
+   "description": "The clock. A long frame is cut into steps of 1/hz and never counts for more than max_dt seconds."
+  },
+  "cast": {
+   "type": "object",
+   "properties": {
+    "rise": {
+     "type": "number"
+    },
+    "hold": {
+     "type": "number"
+    },
+    "fall": {
+     "type": "number"
+    },
+    "floor": {
+     "type": "number"
+    },
+    "sweet": {
+     "type": "object",
+     "properties": {
+      "standard": {
+       "type": "number"
+      },
+      "Arcade": {
+       "type": "number"
+      },
+      "Simulation": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "standard",
+      "Arcade",
+      "Simulation"
+     ],
+     "additionalProperties": false
+    },
+    "base_range": {
+     "type": "number"
+    },
+    "perfect_range": {
+     "type": "number"
+    },
+    "max_range": {
+     "type": "number"
+    },
+    "air_drag": {
+     "type": "number"
+    },
+    "wind_push": {
+     "type": "number"
+    },
+    "scatter": {
+     "type": "object",
+     "properties": {
+      "timing": {
+       "type": "number"
+      },
+      "wind": {
+       "type": "number"
+      },
+      "mismatch": {
+       "type": "number"
+      },
+      "perfect": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "timing",
+      "wind",
+      "mismatch",
+      "perfect"
+     ],
+     "additionalProperties": false
+    },
+    "mismatch_range": {
+     "type": "number"
+    },
+    "throw": {
+     "$ref": "#/$defs/range"
+    }
+   },
+   "required": [
+    "rise",
+    "hold",
+    "fall",
+    "floor",
+    "sweet",
+    "base_range",
+    "perfect_range",
+    "max_range",
+    "air_drag",
+    "wind_push",
+    "scatter",
+    "mismatch_range",
+    "throw"
+   ],
+   "additionalProperties": false,
+   "description": "The meter, the throw and what spoils it."
+  },
+  "splash": {
+   "type": "object",
+   "properties": {
+    "base": {
+     "type": "number"
+    },
+    "per_gram": {
+     "type": "number"
+    },
+    "per_speed": {
+     "type": "number"
+    },
+    "perfect": {
+     "type": "number"
+    },
+    "radius": {
+     "$ref": "#/$defs/range"
+    },
+    "spook": {
+     "type": "number"
+    },
+    "depth_shield": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "base",
+    "per_gram",
+    "per_speed",
+    "perfect",
+    "radius",
+    "spook",
+    "depth_shield"
+   ],
+   "additionalProperties": false,
+   "description": "How loud a lure lands and how far that frightens fish."
+  },
+  "retrieve": {
+   "type": "object",
+   "properties": {
+    "speeds": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 5
+    },
+    "start": {
+     "type": "number"
+    },
+    "burn": {
+     "type": "number"
+    },
+    "lift_height": {
+     "type": "number"
+    },
+    "twitch": {
+     "$ref": "#/$defs/range"
+    },
+    "memory": {
+     "type": "number"
+    },
+    "lift_time": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "description": "Seconds for the rod to go up, and to come down again."
+    }
+   },
+   "required": [
+    "speeds",
+    "start",
+    "burn",
+    "lift_height",
+    "twitch",
+    "memory",
+    "lift_time"
+   ],
+   "additionalProperties": false,
+   "description": "Speeds of the five notches in metres a second, and what the rod does to a lure."
+  },
+  "cadence": {
+   "type": "object",
+   "properties": {
+    "steady": {
+     "type": "object",
+     "properties": {
+      "duty": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "duty"
+     ],
+     "additionalProperties": false
+    },
+    "twitch": {
+     "type": "object",
+     "properties": {
+      "pulses": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "pulses"
+     ],
+     "additionalProperties": false
+    },
+    "jig": {
+     "type": "object",
+     "properties": {
+      "lifts": {
+       "type": "number"
+      },
+      "swing": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "lifts",
+      "swing"
+     ],
+     "additionalProperties": false
+    },
+    "bottom": {
+     "type": "object",
+     "properties": {
+      "height": {
+       "type": "number"
+      },
+      "speed": {
+       "$ref": "#/$defs/range"
+      }
+     },
+     "required": [
+      "height",
+      "speed"
+     ],
+     "additionalProperties": false
+    },
+    "dead": {
+     "type": "object",
+     "properties": {
+      "duty": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "duty"
+     ],
+     "additionalProperties": false
+    },
+    "match_best": {
+     "type": "number"
+    },
+    "match_second": {
+     "type": "number"
+    },
+    "match_other": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "steady",
+    "twitch",
+    "jig",
+    "bottom",
+    "dead",
+    "match_best",
+    "match_second",
+    "match_other"
+   ],
+   "additionalProperties": false,
+   "description": "How handling is read, and what it is worth when it suits the lure."
+  },
+  "mind": {
+   "type": "object",
+   "properties": {
+    "range": {
+     "type": "number"
+    },
+    "notice": {
+     "type": "number"
+    },
+    "threshold": {
+     "type": "number"
+    },
+    "gain": {
+     "type": "number"
+    },
+    "loss": {
+     "type": "number"
+    },
+    "curious": {
+     "type": "number"
+    },
+    "investigate": {
+     "type": "number"
+    },
+    "strike": {
+     "type": "number"
+    },
+    "spook_limit": {
+     "type": "number"
+    },
+    "spook_decay": {
+     "type": "number"
+    },
+    "lure_match": {
+     "type": "number"
+    },
+    "lure_other": {
+     "type": "number"
+    },
+    "any_match": {
+     "type": "number"
+    },
+    "wrong_speed": {
+     "type": "number"
+    },
+    "wrong_window": {
+     "type": "number"
+    },
+    "trigger": {
+     "type": "number"
+    },
+    "trigger_time": {
+     "type": "number"
+    },
+    "line_fear": {
+     "type": "number"
+    },
+    "loud_fear": {
+     "type": "number"
+    },
+    "boat_fear": {
+     "type": "number"
+    },
+    "refuse_rest": {
+     "$ref": "#/$defs/range"
+    },
+    "escape_time": {
+     "$ref": "#/$defs/range"
+    },
+    "pressure": {
+     "type": "object",
+     "properties": {
+      "cell": {
+       "type": "number"
+      },
+      "per_cast": {
+       "type": "number"
+      },
+      "most": {
+       "type": "number"
+      },
+      "half_life": {
+       "type": "number"
+      },
+      "new_lure": {
+       "type": "number"
+      },
+      "new_cadence": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "cell",
+      "per_cast",
+      "most",
+      "half_life",
+      "new_lure",
+      "new_cadence"
+     ],
+     "additionalProperties": false
+    },
+    "meal": {
+     "type": "object",
+     "properties": {
+      "ratio": {
+       "$ref": "#/$defs/range"
+      },
+      "octaves": {
+       "type": "number"
+      },
+      "least": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "ratio",
+      "octaves",
+      "least"
+     ],
+     "additionalProperties": false
+    },
+    "rivalry": {
+     "type": "number"
+    },
+    "at_a_distance": {
+     "type": "number"
+    },
+    "hail": {
+     "type": "object",
+     "properties": {
+      "range": {
+       "type": "number"
+      },
+      "giants": {
+       "type": "number"
+      },
+      "chance": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "range",
+      "giants",
+      "chance",
+      "speed"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "range",
+    "notice",
+    "threshold",
+    "gain",
+    "loss",
+    "curious",
+    "investigate",
+    "strike",
+    "spook_limit",
+    "spook_decay",
+    "lure_match",
+    "lure_other",
+    "any_match",
+    "wrong_speed",
+    "wrong_window",
+    "trigger",
+    "trigger_time",
+    "line_fear",
+    "loud_fear",
+    "boat_fear",
+    "refuse_rest",
+    "escape_time",
+    "pressure",
+    "meal",
+    "rivalry",
+    "at_a_distance",
+    "hail"
+   ],
+   "additionalProperties": false,
+   "description": "How interest and fear grow, and how fishing pressure builds and fades."
+  },
+  "bite": {
+   "type": "object",
+   "properties": {
+    "tap": {
+     "type": "number"
+    },
+    "early_scare": {
+     "type": "number"
+    },
+    "miss_scare": {
+     "type": "number"
+    },
+    "pull_away": {
+     "type": "number"
+    },
+    "natural_taps": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "tap",
+    "early_scare",
+    "miss_scare",
+    "pull_away",
+    "natural_taps"
+   ],
+   "additionalProperties": false,
+   "description": "Taps, nibbles and what frightens a fish that has the lure in its mouth."
+  },
+  "hookset": {
+   "type": "object",
+   "properties": {
+    "sweep": {
+     "$ref": "#/$defs/range"
+    },
+    "stretch_delay": {
+     "type": "number"
+    },
+    "belly_delay": {
+     "type": "number"
+    },
+    "reaction_best": {
+     "type": "number"
+    },
+    "late": {
+     "type": "number"
+    },
+    "early_release": {
+     "type": "number"
+    },
+    "floor": {
+     "type": "number"
+    },
+    "luck": {
+     "type": "number"
+    },
+    "names": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "description": "Quality below the number gets the name. The last must be above 1."
+    }
+   },
+   "required": [
+    "sweep",
+    "stretch_delay",
+    "belly_delay",
+    "reaction_best",
+    "late",
+    "early_release",
+    "floor",
+    "luck",
+    "names"
+   ],
+   "additionalProperties": false,
+   "description": "What makes a hook go in, and the names for how well it did."
+  },
+  "fight": {
+   "type": "object",
+   "properties": {
+    "pull": {
+     "type": "object",
+     "properties": {
+      "base": {
+       "type": "number"
+      },
+      "mass_power": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "base",
+      "mass_power"
+     ],
+     "additionalProperties": false
+    },
+    "hold": {
+     "$ref": "#/$defs/range"
+    },
+    "exhausted": {
+     "type": "number"
+    },
+    "tire": {
+     "type": "object",
+     "properties": {
+      "base": {
+       "type": "number"
+      },
+      "mass_power": {
+       "type": "number"
+      },
+      "work_power": {
+       "type": "number"
+      },
+      "exertion": {
+       "type": "number"
+      },
+      "giant": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "base",
+      "mass_power",
+      "work_power",
+      "exertion",
+      "giant"
+     ],
+     "additionalProperties": false
+    },
+    "regain": {
+     "type": "number"
+    },
+    "regain_below": {
+     "type": "number"
+    },
+    "tired": {
+     "type": "number"
+    },
+    "exhausted_at": {
+     "type": "number"
+    },
+    "second_wind": {
+     "type": "object",
+     "properties": {
+      "rate": {
+       "type": "number"
+      },
+      "most": {
+       "type": "number"
+      },
+      "stamina": {
+       "$ref": "#/$defs/range"
+      }
+     },
+     "required": [
+      "rate",
+      "most",
+      "stamina"
+     ],
+     "additionalProperties": false
+    },
+    "rod": {
+     "type": "object",
+     "properties": {
+      "stroke": {
+       "type": "number"
+      },
+      "up": {
+       "type": "number"
+      },
+      "down": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "stroke",
+      "up",
+      "down"
+     ],
+     "additionalProperties": false
+    },
+    "drag": {
+     "type": "object",
+     "properties": {
+      "start": {
+       "type": "number"
+      },
+      "curve": {
+       "type": "number"
+      },
+      "floor": {
+       "type": "number"
+      },
+      "stick": {
+       "type": "number"
+      },
+      "press": {
+       "type": "number"
+      },
+      "crank": {
+       "type": "number"
+      },
+      "jerk": {
+       "type": "number"
+      },
+      "payout_max": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "start",
+      "curve",
+      "floor",
+      "stick",
+      "press",
+      "crank",
+      "jerk",
+      "payout_max"
+     ],
+     "additionalProperties": false
+    },
+    "compliance": {
+     "type": "object",
+     "properties": {
+      "base": {
+       "type": "number"
+      },
+      "flex": {
+       "type": "number"
+      },
+      "line": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "base",
+      "flex",
+      "line"
+     ],
+     "additionalProperties": false
+    },
+    "reel_speed": {
+     "type": "number"
+    },
+    "slack_reel": {
+     "type": "number"
+    },
+    "burn": {
+     "type": "number"
+    },
+    "shake_rate": {
+     "type": "number"
+    },
+    "break_buffer": {
+     "type": "number"
+    },
+    "stretch_buffer": {
+     "type": "number"
+    },
+    "warn": {
+     "type": "number"
+    },
+    "slack": {
+     "type": "object",
+     "properties": {
+      "load": {
+       "type": "number"
+      },
+      "time": {
+       "type": "number"
+      },
+      "weak": {
+       "type": "number"
+      },
+      "exhausted": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "load",
+      "time",
+      "weak",
+      "exhausted"
+     ],
+     "additionalProperties": false
+    },
+    "jump": {
+     "type": "object",
+     "properties": {
+      "telegraph": {
+       "type": "number"
+      },
+      "time": {
+       "type": "number"
+      },
+      "ease": {
+       "type": "number"
+      },
+      "let_go": {
+       "type": "number"
+      },
+      "throw": {
+       "type": "number"
+      },
+      "eased": {
+       "type": "number"
+      },
+      "taut_line": {
+       "type": "number"
+      },
+      "weight": {
+       "type": "number"
+      },
+      "cost": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "telegraph",
+      "time",
+      "ease",
+      "let_go",
+      "throw",
+      "eased",
+      "taut_line",
+      "weight",
+      "cost"
+     ],
+     "additionalProperties": false
+    },
+    "pull_out": {
+     "type": "object",
+     "properties": {
+      "tension": {
+       "type": "number"
+      },
+      "rate": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "tension",
+      "rate"
+     ],
+     "additionalProperties": false
+    },
+    "side_pressure": {
+     "type": "object",
+     "properties": {
+      "angle": {
+       "$ref": "#/$defs/range"
+      },
+      "turn": {
+       "type": "number"
+      },
+      "drain": {
+       "type": "number"
+      },
+      "weaken": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "angle",
+      "turn",
+      "drain",
+      "weaken"
+     ],
+     "additionalProperties": false
+    },
+    "wear": {
+     "type": "object",
+     "properties": {
+      "rate": {
+       "type": "number"
+      },
+      "weaken": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "rate",
+      "weaken"
+     ],
+     "additionalProperties": false
+    },
+    "cover": {
+     "type": "object",
+     "properties": {
+      "depth": {
+       "type": "number"
+      },
+      "grip": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "depth",
+      "grip"
+     ],
+     "additionalProperties": false
+    },
+    "outgunned": {
+     "type": "object",
+     "properties": {
+      "time": {
+       "type": "number"
+      },
+      "speed": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "time",
+      "speed"
+     ],
+     "additionalProperties": false
+    },
+    "berth": {
+     "type": "object",
+     "properties": {
+      "share": {
+       "type": "number"
+      },
+      "force": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "share",
+      "force"
+     ],
+     "additionalProperties": false
+    },
+    "charge": {
+     "type": "object",
+     "properties": {
+      "force": {
+       "type": "number"
+      },
+      "time": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "force",
+      "time"
+     ],
+     "additionalProperties": false
+    },
+    "rounds": {
+     "type": "object",
+     "properties": {
+      "ends": {
+       "type": "number"
+      },
+      "restores": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 3
+      },
+      "rises": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "ends",
+      "restores",
+      "rises"
+     ],
+     "additionalProperties": false
+    },
+    "spool_out": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Seconds from an empty spool to a breaking line."
+    }
+   },
+   "required": [
+    "pull",
+    "hold",
+    "exhausted",
+    "tire",
+    "regain",
+    "regain_below",
+    "tired",
+    "exhausted_at",
+    "second_wind",
+    "rod",
+    "drag",
+    "compliance",
+    "reel_speed",
+    "slack_reel",
+    "burn",
+    "shake_rate",
+    "break_buffer",
+    "stretch_buffer",
+    "warn",
+    "slack",
+    "jump",
+    "pull_out",
+    "side_pressure",
+    "wear",
+    "cover",
+    "outgunned",
+    "berth",
+    "charge",
+    "rounds",
+    "spool_out"
+   ],
+   "additionalProperties": false,
+   "description": "The line as a spring, the drag, stamina, jumps, slack and wear."
+  },
+  "landing": {
+   "type": "object",
+   "properties": {
+    "dive": {
+     "type": "object",
+     "properties": {
+      "delay": {
+       "$ref": "#/$defs/range"
+      },
+      "telegraph": {
+       "type": "number"
+      },
+      "time": {
+       "$ref": "#/$defs/range"
+      },
+      "force": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "delay",
+      "telegraph",
+      "time",
+      "force"
+     ],
+     "additionalProperties": false
+    },
+    "leave": {
+     "type": "number"
+    },
+    "meter": {
+     "type": "object",
+     "properties": {
+      "rate": {
+       "type": "number"
+      },
+      "legend_rate": {
+       "type": "number"
+      },
+      "centre": {
+       "type": "number"
+      },
+      "least": {
+       "type": "number"
+      },
+      "give_up": {
+       "type": "number"
+      },
+      "first": {
+       "type": "number"
+      },
+      "by_hand": {
+       "$ref": "#/$defs/range"
+      },
+      "giant": {
+       "type": "number"
+      },
+      "legend": {
+       "type": "number"
+      },
+      "clean": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "rate",
+      "legend_rate",
+      "centre",
+      "least",
+      "give_up",
+      "first",
+      "by_hand",
+      "giant",
+      "legend",
+      "clean"
+     ],
+     "additionalProperties": false
+    },
+    "by_hand": {
+     "type": "number"
+    },
+    "lifts": {
+     "type": "object",
+     "properties": {
+      "by_hand": {
+       "type": "number"
+      },
+      "giant": {
+       "type": "number"
+      },
+      "legend": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "by_hand",
+      "giant",
+      "legend"
+     ],
+     "additionalProperties": false
+    },
+    "lift_time": {
+     "type": "number"
+    },
+    "again": {
+     "type": "number"
+    },
+    "slipped": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "dive",
+    "leave",
+    "meter",
+    "by_hand",
+    "lifts",
+    "lift_time",
+    "again",
+    "slipped"
+   ],
+   "additionalProperties": false,
+   "description": "The last dive, the meter and how many heaves it takes."
+  },
+  "snag": {
+   "type": "object",
+   "properties": {
+    "per_metre": {
+     "type": "number"
+    },
+    "weed": {
+     "type": "number"
+    },
+    "wood": {
+     "type": "number"
+    },
+    "rock": {
+     "type": "number"
+    },
+    "height": {
+     "type": "number"
+    },
+    "pop": {
+     "$ref": "#/$defs/range"
+    },
+    "flick": {
+     "type": "number"
+    },
+    "flick_rest": {
+     "type": "number"
+    },
+    "pull": {
+     "type": "number"
+    },
+    "fouled": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "per_metre",
+    "weed",
+    "wood",
+    "rock",
+    "height",
+    "pop",
+    "flick",
+    "flick_rest",
+    "pull",
+    "fouled"
+   ],
+   "additionalProperties": false,
+   "description": "How lures catch and come free."
+  },
+  "belly": {
+   "type": "object",
+   "properties": {
+    "wind": {
+     "type": "number"
+    },
+    "current": {
+     "type": "number"
+    },
+    "take_up": {
+     "type": "number"
+    },
+    "most": {
+     "type": "number"
+    },
+    "dull": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "wind",
+    "current",
+    "take_up",
+    "most",
+    "dull"
+   ],
+   "additionalProperties": false,
+   "description": "The bow wind and current put in the line."
+  },
+  "water": {
+   "type": "object",
+   "properties": {
+    "clarity": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 6,
+     "description": "One value for each region. 0 is mud, 1 is glass."
+    },
+    "see": {
+     "$ref": "#/$defs/range"
+    },
+    "storm_mud": {
+     "type": "number"
+    },
+    "chop": {
+     "type": "object",
+     "properties": {
+      "hides_line": {
+       "type": "number"
+      },
+      "muffles": {
+       "type": "number"
+      },
+      "dims": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "hides_line",
+      "muffles",
+      "dims"
+     ],
+     "additionalProperties": false,
+     "description": "What a wind-blown surface hides from fish: the line, the splash of a lure, and some of the light."
+    },
+    "flow": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "x": {
+        "type": "number"
+       },
+       "z": {
+        "type": "number"
+       },
+       "eddy": {
+        "type": "number"
+       },
+       "tide": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "x",
+       "z",
+       "eddy",
+       "tide"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 1,
+     "description": "Steady current in metres a second for each region, the strength of its eddies, and whether it turns with the tide."
+    },
+    "wind_top": {
+     "type": "number"
+    },
+    "wind_drift": {
+     "type": "number"
+    },
+    "weeds": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 6
+    },
+    "logs": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 6
+    },
+    "pressure": {
+     "type": "object",
+     "properties": {
+      "fair": {
+       "type": "number"
+      },
+      "storm": {
+       "type": "number"
+      },
+      "drift": {
+       "type": "number"
+      },
+      "falling_bonus": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "fair",
+      "storm",
+      "drift",
+      "falling_bonus"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "clarity",
+    "see",
+    "storm_mud",
+    "chop",
+    "flow",
+    "wind_top",
+    "wind_drift",
+    "weeds",
+    "logs",
+    "pressure"
+   ],
+   "additionalProperties": false,
+   "description": "Clarity, current, weeds, logs and the barometer, by region where there are six values."
+  },
+  "events": {
+   "type": "object",
+   "properties": {
+    "boil": {
+     "type": "object",
+     "properties": {
+      "every": {
+       "$ref": "#/$defs/range"
+      },
+      "lasts": {
+       "$ref": "#/$defs/range"
+      },
+      "radius": {
+       "type": "number"
+      },
+      "frenzy": {
+       "type": "number"
+      },
+      "range": {
+       "$ref": "#/$defs/range"
+      }
+     },
+     "required": [
+      "every",
+      "lasts",
+      "radius",
+      "frenzy",
+      "range"
+     ],
+     "additionalProperties": false
+    },
+    "gust": {
+     "type": "object",
+     "properties": {
+      "every": {
+       "$ref": "#/$defs/range"
+      },
+      "lasts": {
+       "$ref": "#/$defs/range"
+      },
+      "power": {
+       "$ref": "#/$defs/range"
+      },
+      "swing": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "every",
+      "lasts",
+      "power",
+      "swing"
+     ],
+     "additionalProperties": false
+    },
+    "debris": {
+     "type": "object",
+     "properties": {
+      "count": {
+       "type": "number"
+      },
+      "spread": {
+       "type": "number"
+      },
+      "radius": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "count",
+      "spread",
+      "radius"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "boil",
+    "gust",
+    "debris"
+   ],
+   "additionalProperties": false,
+   "description": "Boils of baitfish, gusts and drifting debris."
+  },
+  "archetypes": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/archetype"
+   },
+   "minProperties": 3,
+   "description": "Temperaments. Every species has one."
+  },
+  "rods": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/rod"
+   },
+   "minItems": 3
+  },
+  "reels": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/reel"
+   },
+   "minItems": 3
+  },
+  "lines": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/line"
+   },
+   "minItems": 3
+  },
+  "lures": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/lure"
+   },
+   "minItems": 3
+  },
+  "crane": {
+   "type": "object",
+   "properties": {
+    "hook": {
+     "type": "object",
+     "properties": {
+      "rod": {
+       "$ref": "#/$defs/rod"
+      },
+      "reel": {
+       "$ref": "#/$defs/reel"
+      },
+      "line": {
+       "$ref": "#/$defs/line"
+      },
+      "lure": {
+       "$ref": "#/$defs/lure"
+      },
+      "throw": {
+       "$ref": "#/$defs/range",
+       "description": "Seconds from letting go to the bait leaving the boom: least, and how much more at full power."
+      },
+      "least_cm": {
+       "type": "number",
+       "description": "Nothing shorter than this takes the bait."
+      },
+      "call": {
+       "type": "object",
+       "properties": {
+        "after": {
+         "type": "number",
+         "description": "Seconds of soaking before something big is on its way."
+        },
+        "legendary": {
+         "type": "number",
+         "description": "Chance that it is a Legendary fish."
+        },
+        "trophy": {
+         "$ref": "#/$defs/range",
+         "description": "Otherwise it is an ordinary fish this many times its usual length."
+        },
+        "range": {
+         "$ref": "#/$defs/range",
+         "description": "Metres from the bait at which it turns up."
+        }
+       },
+       "required": [
+        "after",
+        "legendary",
+        "trophy",
+        "range"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "rod",
+      "reel",
+      "line",
+      "lure",
+      "throw",
+      "least_cm",
+      "call"
+     ],
+     "additionalProperties": false,
+     "description": "One big fish at a time."
+    },
+    "basket": {
+     "type": "object",
+     "properties": {
+      "bait": {
+       "$ref": "#/$defs/lure"
+      },
+      "reach": {
+       "$ref": "#/$defs/range",
+       "description": "Metres from the crane at which it can be set down."
+      },
+      "lower": {
+       "type": "number",
+       "description": "Metres a second through the air."
+      },
+      "sink": {
+       "type": "number",
+       "description": "Metres a second under water."
+      },
+      "depth": {
+       "type": "number",
+       "description": "Where it stops by itself."
+      },
+      "step": {
+       "type": "number",
+       "description": "Metres one notch of the wheel moves it."
+      },
+      "clear": {
+       "type": "number",
+       "description": "Metres it keeps off the bottom."
+      },
+      "room": {
+       "type": "integer",
+       "description": "Fish it can hold."
+      },
+      "most_cm": {
+       "type": "number",
+       "description": "Longest fish that fits in with others."
+      },
+      "barge": {
+       "type": "object",
+       "properties": {
+        "cm": {
+         "type": "number",
+         "description": "A single fish up to this length may push in when the basket is empty."
+        },
+        "chance": {
+         "type": "number",
+         "description": "How often one that wants to does."
+        }
+       },
+       "required": [
+        "cm",
+        "chance"
+       ],
+       "additionalProperties": false
+      },
+      "draw": {
+       "type": "number",
+       "description": "How much more the bait interests fish than a lure does."
+      },
+      "stay": {
+       "$ref": "#/$defs/range",
+       "description": "Seconds a fish stays for."
+      },
+      "feeds": {
+       "type": "number",
+       "description": "Seconds the bait would last one fish."
+      },
+      "shut": {
+       "type": "number",
+       "description": "Seconds the lid takes to close."
+      },
+      "slip": {
+       "type": "number",
+       "description": "Chance for each fish to dart out as it does."
+      },
+      "shoal": {
+       "type": "object",
+       "properties": {
+        "after": {
+         "type": "number",
+         "description": "Seconds before a shoal passes by, if none has come."
+        },
+        "size": {
+         "$ref": "#/$defs/range",
+         "description": "How many."
+        },
+        "range": {
+         "$ref": "#/$defs/range",
+         "description": "How far off it appears."
+        }
+       },
+       "required": [
+        "after",
+        "size",
+        "range"
+       ],
+       "additionalProperties": false
+      },
+      "hoist": {
+       "type": "object",
+       "properties": {
+        "speeds": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 5,
+         "maxItems": 5,
+         "description": "Metres a second at each notch of the wheel."
+        },
+        "hang": {
+         "type": "number",
+         "description": "Strain on the lid at rest."
+        },
+        "per_kg": {
+         "type": "number",
+         "description": "Added by each kilogram inside."
+        },
+        "water": {
+         "type": "number",
+         "description": "Added by the water pressing down at the middle speed."
+        },
+        "kick": {
+         "$ref": "#/$defs/range",
+         "description": "Added when they all thrash at once."
+        },
+        "kick_every": {
+         "$ref": "#/$defs/range",
+         "description": "Seconds between."
+        },
+        "steady": {
+         "type": "number",
+         "description": "Share of a kick that is felt while the boom is held steady."
+        },
+        "slows": {
+         "type": "number",
+         "description": "Winch speed while it is."
+        },
+        "buffer": {
+         "type": "number",
+         "description": "Seconds over the limit before the lid springs."
+        },
+        "spill": {
+         "$ref": "#/$defs/range",
+         "description": "Fish lost each time."
+        }
+       },
+       "required": [
+        "speeds",
+        "hang",
+        "per_kg",
+        "water",
+        "kick",
+        "kick_every",
+        "steady",
+        "slows",
+        "buffer",
+        "spill"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "bait",
+      "reach",
+      "lower",
+      "sink",
+      "depth",
+      "step",
+      "clear",
+      "room",
+      "most_cm",
+      "barge",
+      "draw",
+      "stay",
+      "feeds",
+      "shut",
+      "slip",
+      "shoal",
+      "hoist"
+     ],
+     "additionalProperties": false,
+     "description": "Many small fish at once."
+    }
+   },
+   "required": [
+    "hook",
+    "basket"
+   ],
+   "additionalProperties": false,
+   "description": "Fishing with the crane of the Ironside."
+  },
+  "species": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/species"
+   },
+   "minItems": 3
+  }
+ },
+ "required": [
+  "$schema",
+  "about",
+  "modes",
+  "sim",
+  "cast",
+  "splash",
+  "retrieve",
+  "cadence",
+  "mind",
+  "bite",
+  "hookset",
+  "fight",
+  "landing",
+  "snag",
+  "belly",
+  "water",
+  "events",
+  "archetypes",
+  "rods",
+  "reels",
+  "lines",
+  "lures",
+  "crane",
+  "species"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "unit": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 1
+  },
+  "range": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 2,
+   "maxItems": 2,
+   "description": "[least, most]"
+  },
+  "cadence": {
+   "enum": [
+    "steady",
+    "twitch",
+    "jig",
+    "bottom",
+    "dead"
+   ]
+  },
+  "mode": {
+   "type": "object",
+   "properties": {
+    "interest": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "spook": {
+     "type": "number",
+     "minimum": 0
+    },
+    "window": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "throw": {
+     "type": "number",
+     "minimum": 0
+    },
+    "break_buffer": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "drain": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "pull": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "slack": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "gold": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "last_dive": {
+     "type": "number",
+     "minimum": 0
+    },
+    "self_hook": {
+     "type": "number",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "interest",
+    "spook",
+    "window",
+    "throw",
+    "break_buffer",
+    "drain",
+    "pull",
+    "slack",
+    "gold",
+    "last_dive",
+    "self_hook"
+   ],
+   "additionalProperties": false,
+   "description": "Multipliers. 1 changes nothing."
+  },
+  "archetype": {
+   "type": "object",
+   "properties": {
+    "label": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    },
+    "wariness": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "How easily it is frightened. 1 is average."
+    },
+    "curiosity": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "How fast its interest grows."
+    },
+    "sense": {
+     "type": "object",
+     "properties": {
+      "sight": {
+       "type": "number",
+       "minimum": 0
+      },
+      "vibration": {
+       "type": "number",
+       "minimum": 0
+      },
+      "smell": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "required": [
+      "sight",
+      "vibration",
+      "smell"
+     ],
+     "additionalProperties": false,
+     "description": "How far each sense carries. Sight fades in dark or dirty water."
+    },
+    "cover": {
+     "type": "object",
+     "properties": {
+      "weed": {
+       "type": "number",
+       "minimum": -1,
+       "maximum": 1
+      },
+      "wood": {
+       "type": "number",
+       "minimum": -1,
+       "maximum": 1
+      },
+      "rock": {
+       "type": "number",
+       "minimum": -1,
+       "maximum": 1
+      },
+      "drop": {
+       "type": "number",
+       "minimum": -1,
+       "maximum": 1
+      },
+      "open": {
+       "type": "number",
+       "minimum": -1,
+       "maximum": 1
+      }
+     },
+     "required": [
+      "weed",
+      "wood",
+      "rock",
+      "drop",
+      "open"
+     ],
+     "additionalProperties": false,
+     "description": "Where it likes to lie. Negative means it avoids it."
+    },
+    "depth": {
+     "$ref": "#/$defs/range",
+     "description": "Metres."
+    },
+    "light": {
+     "$ref": "#/$defs/range",
+     "description": "0 is night, 1 is a bright noon."
+    },
+    "clarity": {
+     "$ref": "#/$defs/range",
+     "description": "0 is mud, 1 is glass."
+    },
+    "speed": {
+     "$ref": "#/$defs/range",
+     "description": "Lure speeds it likes, metres a second."
+    },
+    "cadence": {
+     "type": "object",
+     "properties": {
+      "steady": {
+       "type": "number",
+       "minimum": 0
+      },
+      "twitch": {
+       "type": "number",
+       "minimum": 0
+      },
+      "jig": {
+       "type": "number",
+       "minimum": 0
+      },
+      "bottom": {
+       "type": "number",
+       "minimum": 0
+      },
+      "dead": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "required": [
+      "steady",
+      "twitch",
+      "jig",
+      "bottom",
+      "dead"
+     ],
+     "additionalProperties": false,
+     "description": "How well each way of working a lure suits it. 1 is good."
+    },
+    "approach": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Metres a second on its way to a lure."
+    },
+    "follow": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Metres it keeps behind a lure while it looks."
+    },
+    "patience": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Seconds it looks before it loses interest."
+    },
+    "bite": {
+     "type": "object",
+     "properties": {
+      "taps": {
+       "$ref": "#/$defs/range"
+      },
+      "tap_gap": {
+       "$ref": "#/$defs/range"
+      },
+      "nibble": {
+       "$ref": "#/$defs/range",
+       "description": "Seconds."
+      },
+      "commit": {
+       "$ref": "#/$defs/range",
+       "description": "Seconds the hook can be set."
+      }
+     },
+     "required": [
+      "taps",
+      "tap_gap",
+      "nibble",
+      "commit"
+     ],
+     "additionalProperties": false
+    },
+    "fight": {
+     "type": "object",
+     "properties": {
+      "pull": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "burst": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "description": "Strongest run, as a multiple of its steady pull."
+      },
+      "speed": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "description": "Metres a second on a free line."
+      },
+      "endurance": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "shake": {
+       "type": "number",
+       "minimum": 0
+      },
+      "run_time": {
+       "$ref": "#/$defs/range"
+      },
+      "rest_time": {
+       "$ref": "#/$defs/range"
+      },
+      "last_dive": {
+       "$ref": "#/$defs/unit",
+       "description": "Chance of one last dive beside the boat."
+      },
+      "moves": {
+       "type": "object",
+       "properties": {
+        "away": {
+         "type": "number",
+         "minimum": 0
+        },
+        "side": {
+         "type": "number",
+         "minimum": 0
+        },
+        "cover": {
+         "type": "number",
+         "minimum": 0
+        },
+        "dive": {
+         "type": "number",
+         "minimum": 0
+        },
+        "shake": {
+         "type": "number",
+         "minimum": 0
+        },
+        "breach": {
+         "type": "number",
+         "minimum": 0
+        },
+        "charge": {
+         "type": "number",
+         "minimum": 0
+        },
+        "sulk": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "required": [
+        "away",
+        "side",
+        "cover",
+        "dive",
+        "shake",
+        "breach",
+        "charge",
+        "sulk"
+       ],
+       "additionalProperties": false,
+       "description": "How often it chooses each move, relative to the others."
+      }
+     },
+     "required": [
+      "pull",
+      "burst",
+      "speed",
+      "endurance",
+      "shake",
+      "run_time",
+      "rest_time",
+      "last_dive",
+      "moves"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "label",
+    "note",
+    "wariness",
+    "curiosity",
+    "sense",
+    "cover",
+    "depth",
+    "light",
+    "clarity",
+    "speed",
+    "cadence",
+    "approach",
+    "follow",
+    "patience",
+    "bite",
+    "fight"
+   ],
+   "additionalProperties": false
+  },
+  "rod": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "cost": {
+     "type": "number",
+     "minimum": 0
+    },
+    "cast": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Metres a full cast adds."
+    },
+    "power": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Safe pull in kilograms. The reel and line are measured against it."
+    },
+    "action": {
+     "$ref": "#/$defs/unit",
+     "description": "0 bends from the grip and cushions, 1 is stiff with a fast tip: sharp hooksets, no forgiveness."
+    },
+    "ideal_mass": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Lure weight it throws best, in grams."
+    },
+    "sensitivity": {
+     "$ref": "#/$defs/unit"
+    },
+    "quiet": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "How loudly it puts a lure down. Below 1 is softer."
+    },
+    "rank": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Order of size. A fish can be held by any rod of at least the rank of its own."
+    },
+    "needs": {"type": "integer", "minimum": 1, "description": "How many Mythical fish must have been landed before the shop sells it."},
+    "note": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "cost",
+    "cast",
+    "power",
+    "action",
+    "ideal_mass",
+    "sensitivity",
+    "quiet",
+    "rank",
+    "note"
+   ],
+   "additionalProperties": false
+  },
+  "reel": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "cost": {
+     "type": "number",
+     "minimum": 0
+    },
+    "gear_ratio": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Quick to wind when high."
+    },
+    "max_drag": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Strongest drag, as a multiple of the rod's power."
+    },
+    "torque": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Load it can still wind against, as a multiple of the rod's power."
+    },
+    "max_spool": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Metres of line."
+    },
+    "accuracy": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Spread of a cast. Below 1 is tighter."
+    },
+    "cast": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Length of a cast."
+    },
+    "note": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "cost",
+    "gear_ratio",
+    "max_drag",
+    "torque",
+    "max_spool",
+    "accuracy",
+    "cast",
+    "note"
+   ],
+   "additionalProperties": false
+  },
+  "line": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "cost": {
+     "type": "number",
+     "minimum": 0
+    },
+    "stretch": {
+     "$ref": "#/$defs/unit",
+     "description": "Forgives mistakes, softens hooksets and hides touches."
+    },
+    "visibility": {
+     "$ref": "#/$defs/unit",
+     "description": "Puts fish off in clear water."
+    },
+    "abrasion_resistance": {
+     "$ref": "#/$defs/unit",
+     "description": "Holds up against rock and timber."
+    },
+    "breaking_strength": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "As a multiple of the rod's power."
+    },
+    "needs": {"type": "integer", "minimum": 1, "description": "How many Mythical fish must have been landed before the shop sells it."},
+    "note": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "cost",
+    "stretch",
+    "visibility",
+    "abrasion_resistance",
+    "breaking_strength",
+    "note"
+   ],
+   "additionalProperties": false
+  },
+  "lure": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "cost": {
+     "type": "number",
+     "minimum": 0
+    },
+    "target": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 4,
+     "description": "The bait group it belongs to. 4 suits everything."
+    },
+    "mass": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Grams."
+    },
+    "sink_rate": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Metres a second. 0 floats."
+    },
+    "cast": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "attraction": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "action": {
+     "enum": [
+      "Worm",
+      "Live",
+      "Spin",
+      "Pop",
+      "Crawl",
+      "Wobble",
+      "Twitch",
+      "Jig",
+      "Fly",
+      "Dive",
+      "Glow"
+     ]
+    },
+    "depth_band": {
+     "$ref": "#/$defs/range",
+     "description": "Metres. Reeled in, it runs no higher than the first."
+    },
+    "vibration": {
+     "$ref": "#/$defs/unit",
+     "description": "Draws fish in dark or dirty water, frightens them in clear."
+    },
+    "flash": {
+     "$ref": "#/$defs/unit"
+    },
+    "snag_profile": {
+     "$ref": "#/$defs/unit",
+     "description": "How readily it catches on weeds, timber and rock."
+    },
+    "preferred_cadence": {
+     "$ref": "#/$defs/cadence"
+    },
+    "second_cadence": {
+     "$ref": "#/$defs/cadence"
+    },
+    "size": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Centimetres."
+    },
+    "natural": {
+     "type": "boolean",
+     "description": "Has a scent."
+    },
+    "note": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "cost",
+    "target",
+    "mass",
+    "sink_rate",
+    "cast",
+    "attraction",
+    "action",
+    "depth_band",
+    "vibration",
+    "flash",
+    "snag_profile",
+    "preferred_cadence",
+    "second_cadence",
+    "size",
+    "natural",
+    "note"
+   ],
+   "additionalProperties": false
+  },
+  "species": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "cm": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Typical adult length."
+    },
+    "shape": {
+     "enum": [
+      "abyss",
+      "bass",
+      "bill",
+      "carp",
+      "cat",
+      "dorado",
+      "gar",
+      "mola",
+      "myth",
+      "oar",
+      "pan",
+      "pike",
+      "sail",
+      "salmon",
+      "shark",
+      "squid",
+      "angler",
+      "whale",
+      "sturgeon",
+      "trout",
+      "tuna"
+     ]
+    },
+    "color": {
+     "type": "string",
+     "pattern": "^#[0-9a-f]{6}$"
+    },
+    "pattern": {
+     "enum": [
+      "bars",
+      "dashes",
+      "ember",
+      "ghost",
+      "gill",
+      "gold",
+      "lines",
+      "patch",
+      "plates",
+      "rose",
+      "scar",
+      "solid",
+      "spots",
+      "stripe"
+     ]
+    },
+    "regions": {
+     "type": "string",
+     "pattern": "^[0-5]+$",
+     "description": "One digit for each region it lives in."
+    },
+    "bait": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 4
+    },
+    "tier": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 6,
+     "description": "Common, Uncommon, Rare, Legendary, Mythical, Storm class, World class. The last two are too big for any rod to lift: only the net of the Beast Catcher brings them in."
+    },
+    "rod": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 9,
+     "description": "The lightest rod that can hold it, by its place in the list of rods. 0 means any."
+    },
+    "archetype": {
+     "type": "string"
+    },
+    "override": {
+     "type": "object",
+     "properties": {
+      "wariness": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "description": "How easily it is frightened. 1 is average."
+      },
+      "curiosity": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "description": "How fast its interest grows."
+      },
+      "depth": {
+       "$ref": "#/$defs/range",
+       "description": "Metres."
+      },
+      "light": {
+       "$ref": "#/$defs/range",
+       "description": "0 is night, 1 is a bright noon."
+      },
+      "clarity": {
+       "$ref": "#/$defs/range",
+       "description": "0 is mud, 1 is glass."
+      },
+      "speed": {
+       "$ref": "#/$defs/range",
+       "description": "Lure speeds it likes, metres a second."
+      },
+      "approach": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "description": "Metres a second on its way to a lure."
+      },
+      "follow": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "description": "Metres it keeps behind a lure while it looks."
+      },
+      "patience": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "description": "Seconds it looks before it loses interest."
+      },
+      "cover": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1
+       }
+      },
+      "fight": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+       },
+       "description": "These multiply the archetype's numbers."
+      }
+     },
+     "additionalProperties": false,
+     "description": "What sets it apart from its archetype."
+    },
+    "rounds": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "move": {
+        "enum": [
+         "away",
+         "side",
+         "cover",
+         "dive",
+         "shake",
+         "breach",
+         "charge",
+         "sulk",
+         "circle"
+        ]
+       },
+       "say": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "move",
+       "say"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 1,
+     "description": "A legend gets its breath back once for each of these."
+    }
+   },
+   "required": [
+    "name",
+    "cm",
+    "shape",
+    "color",
+    "pattern",
+    "regions",
+    "bait",
+    "tier",
+    "rod",
+    "archetype"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

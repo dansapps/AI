@@ -1,0 +1,57 @@
+{
+ "id": "kite",
+ "paint": [
+  0.012,
+  0.06,
+  0.235
+ ],
+ "metal": 0.65,
+ "rough": 0.27,
+ "accent": [
+  0.95,
+  0.55,
+  0.06
+ ],
+ "rim": "five",
+ "rimColor": [
+  0.5,
+  0.52,
+  0.55
+ ],
+ "front": -2.335,
+ "rear": 2.321,
+ "top": 1.277,
+ "blades": [
+  [
+   -0.155,
+   0.9139,
+   2.11
+  ],
+  [
+   0.155,
+   0.9139,
+   2.11
+  ]
+ ],
+ "fit": [
+  0.015,
+  0.0085
+ ],
+ "triangles": {
+  "body|paint": 22527,
+  "body|detail": 12681,
+  "body|alloy": 1600,
+  "body|lens": 664,
+  "body|head": 1188,
+  "body|tail": 440,
+  "body|brake": 752,
+  "body|plate": 2,
+  "cabin|paint": 7608,
+  "cabin|detail": 12996,
+  "cabin|glass": 2100,
+  "blade|0": 168,
+  "blade|1": 168,
+  "far|paint": 7231,
+  "far|detail": 3551
+ }
+}

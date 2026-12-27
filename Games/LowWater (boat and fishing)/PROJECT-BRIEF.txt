@@ -1,0 +1,1958 @@
+FishingSimulator
+This is the working directory for this app project
+/home/dan/tnas/html/FishingSim
+
+
+
+# PROJECT LOWWATER
+## An Open-World First-Person Fishing and Boating Adventure
+
+Act as an expert AAA game developer, senior graphics programmer, technical artist, game designer, physics engineer, environmental artist, and audio engineer.
+
+Your objective is to design, implement, test, and deliver a visually stunning, fully playable, immersive, first-person 3D fishing and boating adventure game that runs inside a modern desktop web browser.
+
+You are responsible for the entire implementation. Do not stop after creating a design document, basic prototype, or architectural explanation. Build the actual playable game and continue improving it until the gameplay, environment, graphics, controls, and user experience feel cohesive and polished.
+
+The target audience is a teenage gamer who enjoys exploration, driving vehicles, discovering secrets, collecting rare items, upgrading equipment, and experiencing impressive graphics. Assume the player has little or no prior knowledge of fishing.
+
+The game should be immediately accessible while offering considerable depth, freedom, and replayability.
+
+The working title is LOWWATER.
+
+The game should feel like a premium outdoor adventure simulator with cinematic realism, satisfying vehicle handling, believable fishing mechanics, and an intriguing world worth exploring.
+
+Avoid childish visuals, exaggerated cartoon characters, cheap arcade presentation, excessive interface elements, and generic browser-game aesthetics.
+
+======================================================================
+1. CORE GAME VISION
+======================================================================
+
+Create a seamless, explorable 3D world where the player can freely transition between the following activities.
+
+- Walking around docks, beaches, islands, and shorelines.
+- Entering and exiting boats.
+- Driving different types of boats.
+- Exploring large interconnected bodies of water.
+- Discovering hidden fishing locations.
+- Fishing from shore, bridges, docks, and boats.
+- Using sonar to locate underwater structures and fish.
+- Selecting and upgrading fishing equipment.
+- Catching common, rare, exotic, and legendary fish.
+- Photographing and cataloging discoveries.
+- Completing challenges and earning money.
+- Purchasing new equipment and vehicles.
+- Exploring abandoned structures and environmental mysteries.
+- Experiencing changing weather, seasons, and time of day.
+
+The player must have meaningful freedom.
+
+Avoid restricting gameplay to predetermined fishing positions or static camera locations. The player should be able to travel somewhere interesting, stop the boat, leave the driver's seat, walk to the bow, select a lure, and cast toward anything they see.
+
+The core gameplay loop should be:
+
+Explore → Discover → Fish → Fight → Land → Earn → Upgrade → Explore.
+
+Driving and exploration must remain entertaining even when the player is not actively fishing.
+
+======================================================================
+2. TECHNICAL ARCHITECTURE
+======================================================================
+
+Build the game using modern browser-based 3D technology.
+
+Preferred technology stack:
+
+- HTML5.
+- CSS3.
+- JavaScript ES2022+ or TypeScript.
+- Three.js with WebGL 2.
+- Optional WebGPU rendering path where supported.
+- GLSL custom shaders.
+- Web Audio API.
+- Rapier physics or an appropriate custom physics implementation.
+- glTF 2.0 or GLB assets.
+- Physically Based Rendering materials.
+- IndexedDB or localStorage for persistent progression.
+- Vite or an equivalent bundler when necessary.
+
+Deliver a browser-playable game with an index.html entry point.
+
+Prefer a self-contained HTML build when technically practical. If high-quality assets require a separate asset directory, provide a complete portable project containing all required files, dependencies, and a simple startup script.
+
+The final game should run locally without requiring an external application server, paid API, account registration, subscription, or cloud-based game service. A lightweight local static HTTP server is acceptable.
+
+Target hardware:
+
+- AMD Ryzen 9 5950X.
+- NVIDIA RTX 5070 Ti with 16 GB VRAM.
+- 64 GB system memory.
+- Linux desktop environment.
+- Modern Chromium-based browser.
+
+Performance objectives:
+
+- 60 FPS or better at 2560×1440 using High settings on target hardware.
+- 60 FPS at 1920×1080 on reasonable midrange gaming hardware.
+- Optional Ultra graphics preset.
+- Adjustable rendering resolution.
+- Smooth frame pacing.
+- Stable physics independent of frame rate.
+- Minimal loading interruptions.
+
+Use modular architecture with separate systems for:
+
+- Game engine and main loop.
+- Rendering.
+- Environment generation.
+- Terrain.
+- Water simulation.
+- Weather.
+- Day and night cycle.
+- Player movement.
+- Camera.
+- Boat physics.
+- Fishing mechanics.
+- Fish artificial intelligence.
+- Equipment.
+- Inventory.
+- Economy.
+- Progression.
+- Audio.
+- User interface.
+- Save and load.
+- Performance monitoring.
+
+Use a fixed simulation timestep with interpolated rendering.
+
+Use data-driven definitions for fish, boats, locations, equipment, weather patterns, challenges, and progression so additional content can be introduced without rewriting core systems.
+
+======================================================================
+3. VISUAL QUALITY AND ART DIRECTION
+======================================================================
+
+The visual target is AAA-inspired photorealism with cinematic lighting, highly detailed natural environments, convincing water, realistic material responses, and strong artistic composition.
+
+Prioritize visual quality from the player's actual gameplay camera.
+
+The world should feel peaceful, mysterious, expansive, and occasionally intimidating.
+
+Create a consistent visual identity using natural colors, realistic proportions, atmospheric depth, and carefully controlled contrast.
+
+Implement the following rendering techniques where practical.
+
+LIGHTING
+
+- Physically based directional sunlight.
+- Dynamic solar positioning.
+- Hemisphere and ambient environmental lighting.
+- HDR environment lighting.
+- Image-based lighting.
+- Cascaded Shadow Maps.
+- Soft filtered shadows.
+- Contact shadows.
+- Screen-space ambient occlusion.
+- Atmospheric scattering.
+- Volumetric-style sunlight shafts.
+- Dynamic cloud shadows.
+- Indirect lighting approximations.
+- Realistic light attenuation.
+- ACES filmic tone mapping.
+- Linear color-space lighting calculations.
+
+POST-PROCESSING
+
+- Subtle HDR bloom.
+- SMAA, FXAA, or temporal anti-aliasing.
+- Optional depth of field during cinematic sequences.
+- Subtle lens effects.
+- Adaptive exposure.
+- Color grading.
+- Atmospheric perspective.
+- Distance-based fog.
+- Optional motion blur.
+- Water droplets on the camera during storms.
+- Brief underwater distortion when submerged.
+
+Avoid excessive bloom, aggressive chromatic aberration, extreme motion blur, and artificially saturated colors.
+
+ENVIRONMENTAL DETAIL
+
+Create environments containing:
+
+- Dense evergreen forests.
+- Individual branches and layered foliage.
+- Deciduous trees with seasonal color variation.
+- Procedurally distributed grass.
+- Ferns, bushes, reeds, and flowers.
+- Moss-covered rocks.
+- Fallen trees and submerged branches.
+- Eroded cliffs.
+- Sandy beaches.
+- Muddy shorelines.
+- Pebbles and exposed roots.
+- Lily pads.
+- Floating leaves.
+- Driftwood.
+- Wooden docks with weathered planks.
+- Boathouses.
+- Fishing cabins.
+- Abandoned structures.
+- Navigation buoys.
+- Marinas.
+- Mountain ranges.
+- Distant waterfalls.
+- Small islands.
+- Underwater vegetation.
+- Wildlife.
+
+Use terrain splat mapping, triplanar mapping, normal maps, roughness maps, ambient occlusion maps, texture variation, and procedural noise to prevent repetitive surfaces.
+
+Use instanced rendering and multiple levels of detail for dense vegetation.
+
+Trees and plants should respond to wind using vertex shader deformation.
+
+Avoid primitive-looking trees, flat green terrain, uniformly colored mountains, empty shorelines, and obvious repeating geometry.
+
+The landscape should look intentionally composed from multiple viewing angles.
+
+======================================================================
+4. ADVANCED WATER RENDERING
+======================================================================
+
+Water is the most important visual feature of the entire game.
+
+Invest significant development effort into making the water look exceptional from both above and below the surface.
+
+Implement a custom water rendering system featuring:
+
+- Multi-frequency Gerstner waves.
+- Layered animated normal maps.
+- Physically motivated Fresnel reflections.
+- Planar reflections or screen-space reflections with environment fallback.
+- Screen-space refraction.
+- Depth-based water coloration.
+- Beer-Lambert light absorption.
+- Dynamic transparency.
+- Shallow-water visibility.
+- Underwater light attenuation.
+- Animated underwater caustics.
+- Specular sunlight highlights.
+- Shoreline foam.
+- Depth-aware shoreline blending.
+- Wind-dependent wave amplitude.
+- Localized disturbance maps.
+- Dynamic interaction ripples.
+- Boat wakes.
+- Propeller turbulence.
+- Splash particles.
+- Surface bubbles.
+- Rain impacts.
+- Reflections of trees, mountains, buildings, and boats.
+
+Water must react dynamically to gameplay.
+
+Casting a lure should create a small splash followed by expanding concentric ripples.
+
+A fish swimming near the surface should create a subtle wake.
+
+A large fish breaching the surface should displace water, generate spray, and produce a substantial splash.
+
+An accelerating boat should create a widening V-shaped wake, turbulent prop wash, spray particles, and persistent disturbed water.
+
+Water color should vary naturally according to depth, sediment, vegetation, weather, and lighting.
+
+Clear mountain lakes should reveal submerged rocks and fish near shore.
+
+Swamps should have darker, murkier water with limited visibility.
+
+Deep water should feel intimidating and mysterious.
+
+The water surface must never appear to be a flat, uniformly blue transparent plane.
+
+Use the same underlying wave-height function for rendering, boat buoyancy, floating objects, and water contact calculations.
+
+======================================================================
+5. OPEN-WORLD MAPS AND EXPLORATION
+======================================================================
+
+Create six distinct, explorable fishing regions.
+
+Each region should have its own environment, atmosphere, water properties, fish population, landmarks, weather tendencies, and secrets.
+
+Use world streaming, chunk-based terrain generation, and level-of-detail management to support large environments.
+
+Each major region should provide several minutes of meaningful boat travel, with interesting discoveries distributed throughout.
+
+REGION 1 — BLACKPINE RESERVOIR
+
+The starting location.
+
+A massive mountain reservoir surrounded by pine forests, rocky shorelines, misty valleys, and remnants of a flooded town.
+
+Features:
+
+- Starting marina.
+- Wooden fishing docks.
+- Multiple islands.
+- Hidden coves.
+- Abandoned fishing cabins.
+- Underwater roads.
+- A partially submerged clock tower.
+- A large concrete dam.
+- Deep underwater trenches.
+- A secluded waterfall.
+- Narrow channels through flooded forests.
+
+The clock tower is permanently stopped at 6:17.
+
+Occasionally, at that exact in-game time, unusual disturbances appear around the tower.
+
+REGION 2 — GLACIER PEAK LAKE
+
+A crystal-clear alpine lake surrounded by snow-covered mountains.
+
+Features:
+
+- Extremely clear water.
+- Rocky underwater shelves.
+- Pine-covered islands.
+- Glacial waterfalls.
+- Cold morning mist.
+- Snowfall.
+- Floating ice in selected areas.
+- Deep underwater caves.
+- Northern lights at night.
+
+REGION 3 — CYPRESS HOLLOW
+
+A mysterious southern wetland and swamp system.
+
+Features:
+
+- Twisting waterways.
+- Giant cypress trees.
+- Hanging moss.
+- Dense vegetation.
+- Murky green water.
+- Abandoned wooden shacks.
+- Shallow channels.
+- Wildlife.
+- Nighttime fireflies.
+- Heavy fog.
+- Hidden marsh openings.
+
+REGION 4 — REDSTONE CANYON
+
+An enormous desert reservoir with towering red sandstone cliffs.
+
+Features:
+
+- Narrow slot canyons.
+- Natural rock arches.
+- Deep blue water.
+- Hidden beaches.
+- Sandstone caves.
+- Abandoned mining equipment.
+- Dramatic sunsets.
+- Tall cliff faces.
+- Long open-water stretches designed for high-speed boating.
+
+REGION 5 — STORMBREAK COAST
+
+An expansive coastal environment with more demanding boat physics.
+
+Features:
+
+- Open ocean.
+- Coastal islands.
+- Lighthouses.
+- Rocky headlands.
+- Fishing villages.
+- Coral reefs.
+- Shipwrecks.
+- Large rolling waves.
+- Dynamic storms.
+- Offshore fishing areas.
+- Deep-sea fishing opportunities.
+
+REGION 6 — THE ABYSS
+
+A remote, mysterious volcanic island and extraordinarily deep body of water.
+
+Features:
+
+- Black volcanic rock.
+- Dramatic underwater drop-offs.
+- Bioluminescent organisms.
+- Unusual weather.
+- Submerged ruins.
+- Geothermal vents.
+- Mysterious sonar signatures.
+- Rare and fictional aquatic creatures.
+- The most challenging fishing encounters in the game.
+
+Every region should contain multiple hidden locations, discoverable landmarks, and optional objectives.
+
+Avoid procedural emptiness. Ensure the player regularly encounters interesting scenery or opportunities while traveling.
+
+======================================================================
+6. BOAT DRIVING AND VEHICLE SYSTEM
+======================================================================
+
+Boat driving is a primary gameplay system and must receive the same level of attention as fishing.
+
+The player should be able to freely pilot boats throughout navigable water, explore remote locations, maneuver through narrow channels, and discover their own fishing spots.
+
+Boats must be actual interactive vehicles within the world.
+
+Do not simulate driving by moving a camera across a flat water surface.
+
+Implement proper vehicle states.
+
+- On foot.
+- Boarding boat.
+- Passenger mode.
+- Entering driver's seat.
+- Driving.
+- Engine idle.
+- Anchored.
+- Walking around boat.
+- Fishing from boat.
+- Exiting boat at shore or dock.
+
+The player should be able to approach the steering wheel or helm and press E to enter driving mode.
+
+While driving, pressing E again at a safe speed should exit the driver's seat and return the player to first-person movement on the boat.
+
+The player must then be able to walk around the deck, move toward the bow or stern, equip a fishing rod, cast, and fish.
+
+Pressing E near the helm again should resume driving.
+
+The player should be able to:
+
+- Start and stop the engine.
+- Accelerate gradually.
+- Reverse.
+- Steer.
+- Coast.
+- Perform sharp turns.
+- Travel at high speed.
+- Drop and retrieve an anchor.
+- Turn navigation lights on and off.
+- Activate headlights or spotlights.
+- Operate a fish finder.
+- Change boat camera perspectives.
+- Dock at marinas.
+- Disembark onto accessible land.
+- Reboard the boat.
+- Drift while fishing.
+- Explore shallow and deep areas.
+
+BOAT PHYSICS
+
+Implement a believable marine physics simulation including:
+
+- Multi-point buoyancy sampling.
+- Wave-height sampling.
+- Pitch, roll, and yaw.
+- Hydrodynamic drag.
+- Angular damping.
+- Throttle response.
+- Engine torque.
+- Propeller thrust.
+- Rudder or outboard steering.
+- Speed-dependent turning radius.
+- Lateral slip.
+- Hull resistance.
+- Planing behavior at higher speeds.
+- Bow lift during acceleration.
+- Banking during hard turns.
+- Momentum during deceleration.
+- Wind and current influence.
+- Wave impact response.
+- Grounding in shallow water.
+- Collision response.
+- Hull wake generation.
+- Propeller turbulence.
+- Engine vibration.
+
+Use multiple buoyancy contact points distributed across the hull.
+
+Each buoyancy point should sample the water surface independently, generating upward forces and torque according to submersion depth.
+
+Apply damping to prevent unstable oscillation.
+
+Different boat designs must have noticeably different handling characteristics.
+
+A lightweight speedboat should accelerate quickly and respond aggressively.
+
+A heavy offshore boat should feel stable, powerful, and slower to change direction.
+
+A kayak should drift quietly and respond to paddle strokes.
+
+Keep the driving experience accessible and enjoyable. Provide optional driving assistance.
+
+BOAT WALKING SYSTEM
+
+When the player leaves the driver's seat, their movement must remain relative to the moving boat.
+
+Use local-space movement, moving-platform collision handling, or an equivalent solution.
+
+The player must remain physically attached to the deck while the boat rocks, drifts, or rotates.
+
+Prevent camera jitter, sliding through the deck, falling through the hull, and clipping through equipment.
+
+Provide realistic step heights, deck boundaries, and interaction zones.
+
+When exiting driving mode at excessive speed, automatically reduce throttle and display a brief contextual message.
+
+BOAT CAMERA OPTIONS
+
+- First-person cockpit view.
+- First-person standing deck view.
+- Third-person chase camera.
+- Cinematic rear-quarter camera.
+- Free orbit inspection camera.
+- Optional overhead docking camera.
+
+Allow switching with the C key.
+
+Third-person driving should use a spring-arm camera with smooth follow damping, collision avoidance, and subtle speed-dependent field-of-view changes.
+
+BOAT INTERIORS
+
+Create detailed functional boat interiors including:
+
+- Steering wheel.
+- Throttle lever.
+- Engine controls.
+- Analog or digital speedometer.
+- Tachometer.
+- Fuel gauge.
+- Depth indicator.
+- GPS navigation screen.
+- Fish finder.
+- Compass.
+- Switch panels.
+- Rod holders.
+- Storage compartments.
+- Fishing seats.
+- Cup holders.
+- Rubberized deck surfaces.
+- Metallic cleats.
+- Rope.
+- Navigation lights.
+
+Instrument gauges must respond to actual game values.
+
+Steering wheels and outboard motors must visibly rotate.
+
+Engine sound must dynamically respond to RPM, throttle, and load.
+
+======================================================================
+7. AVAILABLE BOATS
+======================================================================
+
+Create at least eight distinct watercraft.
+
+1. STARTER ALUMINUM FISHING BOAT
+
+- Small outboard motor.
+- Modest speed.
+- Basic steering.
+- Stable enough for beginner fishing.
+- Approximately 25 MPH.
+
+2. FISHING KAYAK
+
+- Paddle-powered movement.
+- Extremely quiet.
+- Excellent for shallow water.
+- Can reach areas inaccessible to larger boats.
+
+3. BASS PRO BOAT
+
+- Low-profile hull.
+- Rapid acceleration.
+- High maneuverability.
+- Bow-mounted trolling motor.
+- Advanced fishing equipment.
+- Approximately 65 MPH.
+
+4. PONTOON BOAT
+
+- Large walkable deck.
+- Excellent stability.
+- Multiple fishing positions.
+- Comfortable exploration.
+
+5. HIGH-PERFORMANCE SPEEDBOAT
+
+- Aggressive acceleration.
+- High-speed handling.
+- Powerful engine sound.
+- Approximately 95 MPH.
+- Designed for exploration and racing challenges.
+
+6. OFFSHORE SPORTFISHING BOAT
+
+- Large hull.
+- Multiple engines.
+- Elevated cockpit.
+- Advanced sonar.
+- Designed for rough seas and deep-sea fishing.
+
+7. AIRBOAT
+
+- Rear-mounted fan propulsion.
+- Shallow-water capability.
+- Drift-oriented handling.
+- Ideal for swamp exploration.
+
+8. EXPERIMENTAL ELECTRIC HYDROFOIL
+
+- Futuristic premium unlock.
+- Quiet electric propulsion.
+- Hull rises above the surface at speed.
+- Advanced navigation system.
+- Unique handling and visual effects.
+
+Allow boats to be customized with:
+
+- Paint colors.
+- Metallic finishes.
+- Hull graphics.
+- Engine upgrades.
+- Propeller upgrades.
+- Improved handling.
+- Underwater lighting.
+- Navigation lights.
+- Sonar upgrades.
+- Trolling motors.
+- Storage capacity.
+- Fishing rod holders.
+- Custom boat names.
+
+Unlocking a new boat should feel like a significant achievement.
+
+======================================================================
+8. FIRST-PERSON PLAYER EXPERIENCE
+======================================================================
+
+Create an immersive first-person perspective with visible arms, hands, and equipment.
+
+Implement:
+
+- Smooth mouse-look controls.
+- Pointer Lock API.
+- Adjustable mouse sensitivity.
+- Adjustable field of view.
+- Subtle procedural breathing.
+- Optional head bob.
+- Movement acceleration and deceleration.
+- Sprinting.
+- Crouching.
+- Jumping where appropriate.
+- Footstep material detection.
+- Interaction raycasting.
+- Context-sensitive interaction prompts.
+- Camera collision prevention.
+- Optional gamepad support.
+
+Player hands should interact naturally with fishing rods, reels, boat controls, and equipment.
+
+Use skeletal animation, inverse kinematics, or convincing procedural animation.
+
+When fishing, the player should see detailed equipment occupying the lower portion of the screen.
+
+The rod should have:
+
+- Carbon fiber or fiberglass materials.
+- Metallic line guides.
+- Cork or rubber grip.
+- Detailed fishing reel.
+- Animated spool.
+- Rotating reel handle.
+- Visible fishing line.
+- Dynamic bending under tension.
+
+Do not allow equipment to pass through the camera, boat, or nearby terrain.
+
+======================================================================
+9. FISHING MECHANICS
+======================================================================
+
+Build an interactive fishing system that combines approachable controls with believable physics and skill-based gameplay.
+
+The player must be able to cast freely toward any accessible location.
+
+Implement a complete state machine.
+
+- Idle.
+- Preparing cast.
+- Charging cast.
+- Casting.
+- Lure flight.
+- Water entry.
+- Lure sinking or floating.
+- Retrieval.
+- Fish investigation.
+- Nibble.
+- Strike.
+- Hook set.
+- Hooked fish.
+- Active fight.
+- Landing.
+- Catch presentation.
+- Release or keep.
+- Escape.
+- Line break.
+
+CASTING
+
+Hold the left mouse button to build casting power.
+
+Release to cast.
+
+Calculate casting distance using:
+
+- Charge duration.
+- Rod characteristics.
+- Lure weight.
+- Launch angle.
+- Wind.
+- Air resistance.
+- Equipment quality.
+
+Use a ballistic trajectory for lure flight.
+
+Provide an optional subtle landing indicator for beginners.
+
+The lure must physically travel through the air and land at its calculated destination.
+
+LINE PHYSICS
+
+Implement fishing line using a Verlet integration rope, constrained particle chain, Position-Based Dynamics, or another performant simulation.
+
+Include:
+
+- Gravity.
+- Slack.
+- Tension.
+- Line elasticity.
+- Water resistance.
+- Wind movement.
+- Maximum line length.
+- Breaking strength.
+- Reel drag.
+- Collision with significant obstacles.
+
+Render the fishing line as a thin, smooth, continuous curve.
+
+The fishing rod must bend progressively according to applied forces.
+
+RETRIEVAL
+
+Different lures must have different physical behavior.
+
+- Floating lures.
+- Sinking lures.
+- Wobbling crankbaits.
+- Spinning blades.
+- Soft plastic movement.
+- Surface poppers.
+- Deep-diving lures.
+- Live bait.
+
+Allow the player to retrieve at different speeds, pause, twitch the rod, or change direction.
+
+Surface lures should create small water disturbances.
+
+FISH STRIKES
+
+A fish approaching the lure should visibly investigate it when water clarity permits.
+
+Provide several forms of feedback.
+
+- Small rod-tip movements.
+- Reel sounds.
+- Fishing line movement.
+- Surface disturbances.
+- Controller vibration where available.
+- A subtle optional strike indicator.
+
+The player must react to a strike and set the hook.
+
+Provide generous timing for beginners and tighter windows in simulation mode.
+
+FIGHTING A FISH
+
+Once hooked, the fish should actively resist.
+
+Fish can:
+
+- Make sudden runs.
+- Dive.
+- Change direction.
+- Jump above the surface.
+- Shake their heads.
+- Attempt to reach underwater obstacles.
+- Pull fishing line from the reel.
+- Tire gradually.
+- Recover some stamina when given excessive slack.
+
+The player should manage:
+
+- Rod angle.
+- Reel speed.
+- Drag settings.
+- Line tension.
+- Fish stamina.
+- Distance.
+- Directional pressure.
+
+Maintain an understandable tension system.
+
+Too little tension may allow the fish to escape.
+
+Too much tension may break the line.
+
+Large fish should require the player to alternate between applying pressure, allowing controlled runs, lifting the rod, and retrieving line.
+
+Make fights exciting, cinematic, unpredictable, and skill-based.
+
+Avoid making fishing a repetitive button-mashing activity or a simple progress bar.
+
+======================================================================
+10. FISH POPULATIONS AND ARTIFICIAL INTELLIGENCE
+======================================================================
+
+Fish must exist as simulated creatures within the environment.
+
+Do not determine every catch using a random timer after casting.
+
+Implement a scalable fish simulation using spatial partitioning, environmental habitat data, and behavior state machines.
+
+Fish behavior states should include:
+
+- Resting.
+- Cruising.
+- Schooling.
+- Feeding.
+- Hunting.
+- Hiding.
+- Investigating.
+- Following a lure.
+- Striking.
+- Fleeing.
+- Fighting.
+- Recovering.
+
+Consider environmental variables including:
+
+- Water depth.
+- Water temperature.
+- Time of day.
+- Weather.
+- Water clarity.
+- Nearby vegetation.
+- Underwater cover.
+- Bait type.
+- Boat noise.
+- Predator presence.
+- Player activity.
+
+Implement schooling behavior using separation, alignment, and cohesion.
+
+Nearby fish should use detailed simulation.
+
+Distant fish populations may use abstract habitat simulation until the player approaches.
+
+Fish should visibly swim beneath the water where practical.
+
+Use procedural swimming animation featuring:
+
+- Lateral body deformation.
+- Tail oscillation.
+- Fin movement.
+- Turning deformation.
+- Banking.
+- Gill movement.
+- Mouth movement.
+
+Each fish should have an individual length, weight, coloration, stamina, aggression, and behavior profile.
+
+Use realistic anatomical proportions and species-specific markings.
+
+Avoid creating every species by changing the color of the same generic fish mesh.
+
+======================================================================
+11. FISH SPECIES AND CREATURE CATALOG
+======================================================================
+
+Implement a minimum target of 60 distinct catchable fish and aquatic creatures.
+
+Include the following real species.
+
+FRESHWATER SPORT FISH
+
+01. Largemouth Bass
+02. Smallmouth Bass
+03. Spotted Bass
+04. Striped Bass
+05. White Bass
+06. Northern Pike
+07. Muskellunge
+08. Chain Pickerel
+09. Walleye
+10. Sauger
+11. Yellow Perch
+12. Black Crappie
+13. White Crappie
+14. Bluegill
+15. Pumpkinseed
+16. Rock Bass
+
+TROUT AND SALMON
+
+17. Rainbow Trout
+18. Brown Trout
+19. Brook Trout
+20. Lake Trout
+21. Cutthroat Trout
+22. Arctic Char
+23. Chinook Salmon
+24. Atlantic Salmon
+25. Sockeye Salmon
+26. Coho Salmon
+
+LARGE AND UNUSUAL FRESHWATER FISH
+
+27. Channel Catfish
+28. Blue Catfish
+29. Flathead Catfish
+30. Common Carp
+31. Grass Carp
+32. Alligator Gar
+33. Longnose Gar
+34. Lake Sturgeon
+35. White Sturgeon
+36. Bowfin
+37. Arapaima
+38. Peacock Bass
+39. Redtail Catfish
+40. Giant Snakehead
+
+SALTWATER AND OFFSHORE FISH
+
+41. Bluefin Tuna
+42. Yellowfin Tuna
+43. Mahi-Mahi
+44. Blue Marlin
+45. Sailfish
+46. Swordfish
+47. Tarpon
+48. Barracuda
+49. Giant Trevally
+50. Grouper
+51. Wahoo
+52. Mako Shark
+53. Hammerhead Shark
+54. Blacktip Shark
+
+LEGENDARY AND FICTIONAL CREATURES
+
+55. THE HOUR HAND
+
+An enormous silver pike-like predator with a distinctive crescent-shaped scar.
+
+It inhabits the flooded town beneath Blackpine Reservoir.
+
+Most frequently encountered near the submerged clock tower at 6:17 during foggy conditions.
+
+56. GHOSTFIN
+
+A nearly translucent mountain fish with faint blue bioluminescent markings.
+
+It becomes visible in clear alpine water during moonlit nights.
+
+57. THE HOLLOW KING
+
+An ancient armored swamp predator resembling an enormous prehistoric gar.
+
+It hides beneath submerged trees and abandoned structures.
+
+58. EMBERBACK
+
+A powerful canyon predator with dark scales and glowing copper-colored markings.
+
+It inhabits the deepest sections of Redstone Canyon.
+
+59. STORMBREAKER
+
+A gigantic ocean predator that appears during severe weather.
+
+Its presence produces unusual surface disturbances and enormous sonar returns.
+
+60. LEVIATHAN
+
+The ultimate legendary creature.
+
+An immense deep-water predator with bioluminescent patterns, powerful swimming behavior, and a mysterious history.
+
+Its encounter should feel like a major endgame event involving exploration, preparation, specialized equipment, and a challenging multi-phase fishing battle.
+
+Legendary creatures should remain grounded in the game's realistic visual style.
+
+Avoid cartoon monsters and excessive fantasy effects.
+
+Give every legendary creature a unique silhouette, behavior pattern, discovery method, environmental clues, and memorable encounter.
+
+In addition to species diversity, implement rare individual variations.
+
+- Albino.
+- Melanistic.
+- Golden.
+- Unusually large.
+- Scarred.
+- Distinctive patterned.
+- Trophy specimens.
+- Regional record holders.
+
+======================================================================
+12. SONAR AND FISH FINDER
+======================================================================
+
+Implement an interactive fish finder as a functional piece of equipment mounted inside boats.
+
+The sonar must use actual underwater terrain and simulated fish positions.
+
+Include:
+
+- Scrolling sonar history.
+- Depth scale.
+- Bottom contour representation.
+- Fish arches.
+- Underwater structure detection.
+- Water temperature.
+- Boat speed.
+- Sensitivity adjustment.
+- Color palette options.
+- GPS coordinates.
+- Waypoint marking.
+
+Higher-end sonar equipment can unlock:
+
+- Down imaging.
+- Side scanning.
+- Forward-facing sonar.
+- Three-dimensional underwater mapping.
+- Improved target separation.
+- Greater scanning depth.
+
+Players should be able to discover submerged vehicles, ruins, trees, trenches, rock formations, and large unidentified creatures through sonar.
+
+Occasionally display mysterious sonar signatures to encourage exploration.
+
+The player must be able to mark a location, return to it, leave the driver's seat, and fish directly above the discovered target.
+
+======================================================================
+13. UNDERWATER CAMERA MODE
+======================================================================
+
+Implement an optional cinematic underwater camera.
+
+Press V to switch between normal first-person fishing and underwater lure-following camera mode.
+
+The underwater camera should reveal:
+
+- Lure movement.
+- Fish approaching.
+- Schools of smaller fish.
+- Predators hunting.
+- Underwater vegetation.
+- Rocks.
+- Suspended particles.
+- Sunlight caustics.
+- Bubbles.
+- Fishing line movement.
+- Fish striking the bait.
+- Hooked fish fighting.
+
+Underwater visibility must depend on water clarity and depth.
+
+Add underwater sound filtering and atmospheric coloration.
+
+Use a smooth cinematic camera transition without interrupting gameplay.
+
+Allow the player to return to first-person view instantly.
+
+This feature should make observing fish almost as enjoyable as catching them.
+
+======================================================================
+14. EQUIPMENT AND CUSTOMIZATION
+======================================================================
+
+Provide multiple categories of equipment.
+
+RODS
+
+- Ultralight.
+- Light.
+- Medium.
+- Medium-heavy.
+- Heavy.
+- Fly fishing.
+- Offshore.
+- Deep sea.
+- Experimental reinforced rods.
+
+REELS
+
+- Spinning reels.
+- Baitcasting reels.
+- Conventional reels.
+- Fly reels.
+- Electric deep-sea reels.
+
+LINE TYPES
+
+- Monofilament.
+- Fluorocarbon.
+- Braided line.
+- Heavy offshore line.
+- Specialized reinforced line.
+
+BAIT AND LURES
+
+- Worms.
+- Minnows.
+- Crayfish.
+- Frogs.
+- Shrimp.
+- Soft plastics.
+- Spinnerbaits.
+- Crankbaits.
+- Jerkbaits.
+- Spoons.
+- Jigs.
+- Swimbaits.
+- Buzzbaits.
+- Topwater poppers.
+- Artificial flies.
+- Deep-diving plugs.
+- Illuminated lures.
+- Specialized legendary bait.
+
+Every piece of equipment should have meaningful characteristics.
+
+Provide equipment statistics including:
+
+- Casting distance.
+- Strength.
+- Sensitivity.
+- Weight.
+- Retrieval speed.
+- Durability.
+- Flexibility.
+- Lure compatibility.
+- Fish attraction.
+- Maximum drag.
+
+Include an automatic recommended equipment option for players unfamiliar with fishing.
+
+Allow saved equipment loadouts and quick selection through a radial menu.
+
+======================================================================
+15. DYNAMIC WEATHER AND TIME
+======================================================================
+
+Implement a continuous day and night cycle with configurable time progression.
+
+Include:
+
+- Sunrise.
+- Early morning mist.
+- Midday sunlight.
+- Afternoon cloud cover.
+- Golden hour.
+- Sunset.
+- Twilight.
+- Moonlit nights.
+- Star-filled skies.
+- Moon phases.
+- Occasional shooting stars.
+
+Weather conditions should include:
+
+- Clear skies.
+- Partly cloudy.
+- Overcast.
+- Light rain.
+- Heavy rain.
+- Thunderstorms.
+- Dense fog.
+- High winds.
+- Snow in appropriate regions.
+
+Weather must influence:
+
+- Water surface behavior.
+- Boat handling.
+- Fish activity.
+- Casting distance.
+- Visibility.
+- Environmental lighting.
+- Audio.
+- Wildlife behavior.
+- Legendary creature availability.
+
+Implement gradual transitions between weather states.
+
+During storms, include:
+
+- Distant lightning strikes.
+- Delayed spatial thunder.
+- Increasing wave amplitude.
+- Wind-driven rain.
+- Water droplets.
+- Reduced visibility.
+- Dark moving clouds.
+- Increased boat movement.
+
+The player should be able to advance time through a marina or cabin interface.
+
+Include a free-play option allowing manual selection of weather and time.
+
+======================================================================
+16. PROGRESSION AND ECONOMY
+======================================================================
+
+Create a satisfying long-term progression system.
+
+Players should earn money and experience through:
+
+- Catching fish.
+- Catching new species.
+- Breaking personal records.
+- Discovering locations.
+- Completing challenges.
+- Winning tournaments.
+- Finding hidden objects.
+- Photographing rare wildlife.
+- Completing boating events.
+- Discovering legendary creatures.
+
+Allow players to spend earnings on:
+
+- Boats.
+- Engines.
+- Fishing equipment.
+- Sonar.
+- Navigation tools.
+- Boat customization.
+- Special equipment.
+- Access to additional regions.
+- Improvements to a personal fishing lodge.
+
+Include progression from Level 1 through Level 50 with meaningful unlocks.
+
+Avoid excessive grinding.
+
+The player should unlock something interesting within the first few minutes.
+
+Provide multiple game modes.
+
+FREE EXPLORATION
+
+All regions, boats, and basic equipment unlocked. No economic restrictions. Ideal for immediate experimentation.
+
+CAREER
+
+Start with basic equipment and a small boat. Earn money, discover fish, and gradually build a collection.
+
+SIMULATION
+
+More realistic fishing behavior, fewer visual assists, demanding equipment management, and more challenging fish.
+
+ARCADE
+
+Faster fish activity, forgiving line tension, shorter fights, and increased rewards.
+
+LEGEND HUNTER
+
+Focus on discovering and catching mysterious creatures through environmental clues and exploration.
+
+BOAT CHALLENGES
+
+Time trials, checkpoint races, precision docking, obstacle courses, and exploration challenges.
+
+LOCAL COMPETITION
+
+Allow two or more players to take turns competing under identical seeded environmental conditions.
+
+Competition categories should include:
+
+- Biggest fish.
+- Most fish.
+- Most valuable catch.
+- Fastest catch.
+- Most unique species.
+- Best boat race time.
+
+======================================================================
+17. MYSTERIES AND EXPLORATION REWARDS
+======================================================================
+
+Create optional environmental storytelling to give players reasons to explore beyond ordinary fishing.
+
+Include:
+
+- Abandoned cabins containing journal entries.
+- Old maps with handwritten markings.
+- Sunken boats.
+- Underwater vehicles.
+- Hidden caves.
+- Mysterious radio transmissions.
+- Strange sonar returns.
+- Lost fishing equipment.
+- Secret boat paint schemes.
+- Hidden fishing locations.
+- Previously undiscovered species.
+- Environmental puzzles.
+
+The first major mystery should involve the flooded town at Blackpine Reservoir.
+
+The player discovers fragments of information about an enormous fish that appears near the submerged clock tower.
+
+Possible clues include:
+
+- A damaged fishing rod at an abandoned dock.
+- An old photograph.
+- A journal describing a strange silver shape.
+- A sonar recording.
+- A stopped clock.
+- An unusual wake appearing at 6:17.
+
+Avoid excessive dialogue and lengthy cutscenes.
+
+Use environmental storytelling and player-led discovery.
+
+Make the world feel like it contains secrets that existed before the player arrived.
+
+======================================================================
+18. PERSONAL LODGE AND TROPHY ROOM
+======================================================================
+
+Give the player a personal lakeside cabin that can be explored in first person.
+
+Include:
+
+- A trophy wall.
+- Mounted replicas of record fish.
+- A display case.
+- A large interactive aquarium.
+- A fishing rod collection.
+- A boat collection interface.
+- A map table.
+- A photo gallery.
+- A weather station.
+- A computer displaying statistics.
+- Unlockable decorations.
+
+The aquarium should contain animated three-dimensional representations of previously caught fish.
+
+Allow the player to customize which fish appear in the aquarium.
+
+Include realistic aquarium lighting, glass refraction, bubbles, plants, and fish swimming behavior.
+
+The lodge should visually improve as the player progresses.
+
+======================================================================
+19. USER INTERFACE AND EXPERIENCE
+======================================================================
+
+Use a premium, minimal, modern interface inspired by high-end outdoor equipment and marine navigation systems.
+
+Visual design:
+
+- Dark charcoal backgrounds.
+- Translucent panels.
+- Muted white text.
+- Subtle amber accents.
+- Marine blue and teal highlights.
+- Clean typography.
+- Consistent iconography.
+- Smooth transitions.
+- Subtle interface sounds.
+
+Avoid clutter and excessive HUD elements.
+
+MAIN MENU
+
+Use a live-rendered three-dimensional environment showing a peaceful lake, moving water, a boat at a dock, and dynamic lighting.
+
+Include:
+
+- Continue.
+- New Career.
+- Free Exploration.
+- Boat Challenges.
+- Fish Collection.
+- Settings.
+- Controls.
+
+GAMEPLAY HUD
+
+Display only information relevant to the player's current activity.
+
+While walking:
+
+- Small interaction reticle.
+- Contextual interaction prompt.
+- Optional compass.
+
+While driving:
+
+- Speed.
+- RPM.
+- Depth.
+- Engine status.
+- Compass.
+- Optional minimap.
+- Sonar.
+- Anchor status.
+
+While fishing:
+
+- Equipped lure.
+- Casting power.
+- Line distance.
+- Line tension.
+- Reel drag.
+- Fish stamina when assists are enabled.
+
+CATCH PRESENTATION
+
+When a fish is successfully landed, create a polished cinematic presentation.
+
+Show the actual animated 3D fish model in the player's hands or supported beside the boat.
+
+Display:
+
+- Species name.
+- Weight.
+- Length.
+- Rarity.
+- Location.
+- Equipment used.
+- Personal record status.
+- Monetary value.
+- Experience earned.
+
+Allow the player to rotate the fish model, take a photograph, release it, or add an eligible catch to the collection.
+
+Large fish should remain appropriately positioned beside the boat to preserve believable scale.
+
+Provide satisfying but restrained audiovisual feedback for rare catches and personal records.
+
+======================================================================
+20. AUDIO DESIGN
+======================================================================
+
+Use the Web Audio API to create immersive positional and environmental audio.
+
+Implement:
+
+- Spatial audio.
+- Distance attenuation.
+- Environmental sound layers.
+- Low-pass filtering underwater.
+- Dynamic audio mixing.
+- Smooth crossfades.
+- Randomized sample selection.
+- Engine pitch modulation.
+
+Environmental sounds should include:
+
+- Water lapping against the hull.
+- Wind through trees.
+- Birds.
+- Loons.
+- Insects.
+- Frogs.
+- Distant waterfalls.
+- Thunder.
+- Rain striking water.
+- Wooden dock creaking.
+- Waves against rocks.
+- Occasional distant wildlife.
+
+Boat sounds should include:
+
+- Engine ignition.
+- Idle.
+- Acceleration.
+- High RPM.
+- Deceleration.
+- Reverse.
+- Propeller turbulence.
+- Hull impacts.
+- Anchor deployment.
+- Electrical switches.
+- Sonar beeps.
+
+Fishing sounds should include:
+
+- Casting.
+- Line leaving the spool.
+- Lure splashes.
+- Reel clicking.
+- Drag screaming during powerful runs.
+- Rod strain.
+- Fish jumping.
+- Water splashing.
+- Landing effects.
+
+Add a subtle, optional ambient soundtrack that changes according to environmental conditions and important encounters.
+
+Use silence effectively.
+
+======================================================================
+21. DEFAULT KEYBOARD AND MOUSE CONTROLS
+======================================================================
+
+GENERAL
+
+WASD            Move
+Mouse           Look around
+Shift           Sprint
+Space           Jump
+Ctrl            Crouch
+E               Contextual interaction
+Tab             Equipment radial menu
+I               Inventory
+M               World map
+J               Journal and objectives
+P               Photo mode
+F1              Controls and help
+F3              Performance statistics
+Escape          Pause menu
+
+BOAT DRIVING
+
+E               Enter or exit driver's seat
+W               Accelerate
+S               Brake or reverse
+A               Steer left
+D               Steer right
+Mouse           Look around
+C               Change camera
+X               Start or stop engine
+G               Deploy or retrieve anchor
+L               Navigation lights
+H               Horn
+F               Toggle fish finder
+B               Toggle trolling motor
+R               Mark GPS waypoint
+Space           Return throttle to idle
+
+FISHING
+
+1               Equip fishing rod
+2               Equip binoculars
+3               Equip handheld sonar
+4               Equip camera
+Left Mouse      Hold to charge cast
+Release         Cast lure
+Left Mouse      Reel when line is deployed
+Right Mouse     Set hook or apply rod pressure
+Mouse           Control rod direction
+Mouse Wheel     Adjust reel drag
+Q               Select bait or lure
+R               Retrieve or cancel unhooked cast
+V               Underwater camera
+F               Land fish when within range
+
+Provide full key rebinding and contextual control hints.
+
+Ensure controls are state-aware so the same key can perform different actions without conflicts.
+
+======================================================================
+22. PERFORMANCE OPTIMIZATION
+======================================================================
+
+Use professional real-time rendering optimization techniques.
+
+- Frustum culling.
+- Distance culling.
+- Hierarchical level of detail.
+- Instanced meshes.
+- Geometry batching.
+- Texture atlases.
+- Compressed textures using KTX2 or Basis Universal.
+- Mesh compression when appropriate.
+- Object pooling.
+- Spatial partitioning.
+- Asynchronous asset loading.
+- Background terrain generation.
+- Web Workers for expensive CPU calculations.
+- Adaptive water mesh resolution.
+- Reduced-resolution reflection passes.
+- Shader precompilation.
+- GPU resource disposal.
+- Efficient render target reuse.
+- Dynamic resolution scaling.
+- Occlusion strategies where beneficial.
+
+Avoid generating unnecessary objects inside the main rendering loop.
+
+Avoid memory leaks when changing regions or vehicles.
+
+Create graphics presets.
+
+LOW
+
+Simplified shadows, reduced vegetation, lower reflection resolution, and reduced particle density.
+
+MEDIUM
+
+Balanced lighting, water detail, foliage, and visual effects.
+
+HIGH
+
+Detailed shadows, realistic reflections, dense vegetation, advanced water effects, and atmospheric rendering.
+
+ULTRA
+
+Maximum environment detail, high-resolution reflections, extended draw distances, enhanced lighting, volumetric effects, and cinematic visual quality.
+
+Provide individual graphics options for:
+
+- Resolution scale.
+- Shadow quality.
+- Water quality.
+- Reflection quality.
+- Texture quality.
+- Vegetation density.
+- Draw distance.
+- Anti-aliasing.
+- Ambient occlusion.
+- Bloom.
+- Motion blur.
+- Field of view.
+- Frame rate limit.
+
+Include an optional F3 developer overlay showing:
+
+- FPS.
+- Frame time.
+- Draw calls.
+- Triangle count.
+- Active fish count.
+- Physics update time.
+- Loaded terrain chunks.
+- Player coordinates.
+- Boat speed.
+- Estimated graphics memory usage where available.
+
+======================================================================
+23. SAVE SYSTEM AND PERSISTENCE
+======================================================================
+
+Implement automatic local saving.
+
+Persist:
+
+- Player progression.
+- Money and experience.
+- Equipment.
+- Purchased boats.
+- Boat customization.
+- Current location.
+- Discovered landmarks.
+- Personal records.
+- Caught species.
+- Legendary encounters.
+- Challenge completion.
+- Lodge customization.
+- Graphics settings.
+- Audio settings.
+- Control preferences.
+- Saved waypoints.
+
+Include:
+
+- Multiple save slots.
+- Autosave.
+- Manual save.
+- Save export to JSON.
+- Save import.
+- Save format versioning.
+- Corruption handling.
+- Confirmation before deleting progress.
+
+======================================================================
+24. FIRST FIVE MINUTES OF GAMEPLAY
+======================================================================
+
+The opening experience is extremely important.
+
+The player should be impressed immediately.
+
+Start at Blackpine Reservoir during an early morning sunrise.
+
+The player stands on a weathered wooden dock beside a detailed fishing boat.
+
+The environment should contain:
+
+- Golden sunlight breaking through pine trees.
+- Low atmospheric mist drifting over the water.
+- Reflections of distant mountains.
+- Gentle waves.
+- Birds flying overhead.
+- A visible submerged clock tower in the distance.
+- Fish occasionally breaking the surface.
+- A highly detailed boat rocking gently against the dock.
+- Ambient forest and water sounds.
+
+The player should immediately be able to look around and move.
+
+Provide a few unobtrusive contextual prompts.
+
+Within the first minute, the player should be able to:
+
+- Walk onto the boat.
+- Enter the driver's seat.
+- Start the engine.
+- Accelerate across the lake.
+- Experience realistic boat handling.
+- Observe the wake behind the boat.
+
+Guide the player toward a nearby cove with visible fish activity.
+
+Allow them to:
+
+- Stop the boat.
+- Deploy the anchor.
+- Exit driving mode.
+- Walk toward the bow.
+- Equip a fishing rod.
+- Select a recommended lure.
+- Cast into the water.
+- Observe a fish approaching.
+- Set the hook.
+- Experience an exciting fight.
+- Land their first fish.
+
+Design the beginner experience so a reasonable first catch is achievable within approximately two to three minutes.
+
+After the first successful catch, briefly reveal an unusually large sonar signature near the distant clock tower.
+
+Give the player a reason to investigate without forcing them to follow a specific objective.
+
+======================================================================
+25. DEVELOPMENT PRIORITIES AND EXECUTION
+======================================================================
+
+This is an ambitious game. Implement it incrementally while maintaining a functioning playable build.
+
+Do not attempt to create every feature simultaneously at the expense of quality.
+
+PHASE 1 — PREMIUM PLAYABLE GAMEPLAY
+
+Prioritize the following features above everything else.
+
+- Beautiful Blackpine Reservoir environment.
+- High-quality realistic water.
+- Dynamic sunlight and shadows.
+- First-person movement.
+- Detailed interactive fishing boat.
+- Fully functional boat driving.
+- Entering and exiting the driver's seat.
+- Walking around the boat.
+- Casting.
+- Fish AI.
+- Fishing line simulation.
+- Fish fighting.
+- Catch presentation.
+- At least 12 distinct fish species.
+- Functional sonar.
+- Basic equipment selection.
+- Environmental audio.
+- Save and load.
+
+This phase must already feel like a complete, enjoyable game.
+
+PHASE 2 — WORLD EXPANSION
+
+- Additional boats.
+- Additional fishing locations.
+- Dynamic weather.
+- Advanced sonar.
+- Additional species.
+- Underwater camera.
+- Boat customization.
+- Equipment upgrades.
+- Progression and economy.
+
+PHASE 3 — ADVENTURE CONTENT
+
+- All six regions.
+- All 60 fish and creatures.
+- Legendary encounters.
+- Environmental mysteries.
+- Tournaments.
+- Boat races.
+- Personal lodge.
+- Trophy room.
+- Aquarium.
+- Additional challenges.
+
+PHASE 4 — POLISH AND OPTIMIZATION
+
+- Improve environmental detail.
+- Improve shaders.
+- Refine animations.
+- Improve audio.
+- Optimize rendering.
+- Refine physics.
+- Eliminate bugs.
+- Improve interface transitions.
+- Balance difficulty.
+- Validate save persistence.
+- Perform extensive gameplay testing.
+
+Complete each phase and continue automatically into the next phase while resources permit.
+
+Do not stop to ask for approval between routine implementation phases.
+
+If context or execution limits prevent immediate completion, maintain a DEVELOPMENT.md file containing completed features, current architecture, outstanding work, known issues, and the exact next implementation steps.
+
+======================================================================
+26. QUALITY ASSURANCE AND ACCEPTANCE TESTS
+======================================================================
+
+Test the game using an actual browser whenever possible.
+
+Use Playwright, browser developer tools, screenshot inspection, automated tests, or equivalent available tools.
+
+Verify the following scenarios.
+
+1. The game launches without JavaScript errors.
+2. The player can start a new game.
+3. The environment renders correctly.
+4. Mouse movement controls the camera.
+5. The player can walk on docks and terrain.
+6. The player can board a boat.
+7. The player can enter driving mode.
+8. The engine starts.
+9. The boat accelerates, steers, and reverses.
+10. The boat responds to waves.
+11. The wake appears behind the boat.
+12. The player can stop and anchor.
+13. The player can exit driving mode.
+14. The player can walk around the boat.
+15. The player can equip a fishing rod.
+16. The player can cast in multiple directions.
+17. The lure interacts with the water.
+18. Fish investigate and strike the lure.
+19. The player can successfully hook a fish.
+20. The player can fight and land a fish.
+21. The player can lose a fish through excessive tension.
+22. The player can switch to underwater view.
+23. The player can return to driving.
+24. The player can dock and disembark.
+25. Sonar reflects actual underwater data.
+26. Weather transitions work correctly.
+27. Day and night transitions work correctly.
+28. Saving and reloading restores progression.
+29. Graphics settings affect rendering.
+30. Extended gameplay does not produce significant memory leaks.
+
+Capture and inspect screenshots from:
+
+- The starting dock.
+- The first-person boat cockpit.
+- Third-person high-speed boating.
+- Fishing from the bow.
+- The underwater camera.
+- A fish jumping.
+- A successful catch.
+- Sunset.
+- Nighttime.
+- A thunderstorm.
+
+Evaluate the screenshots critically.
+
+If the water looks flat, improve it.
+
+If trees look artificial, improve them.
+
+If the environment looks empty, add meaningful detail.
+
+If the boat looks like primitive geometry, redesign it.
+
+If fishing feels repetitive, improve the fish behavior and feedback.
+
+If a feature exists only as a button or menu entry, implement its actual functionality.
+
+Report performance measurements honestly. Clearly identify any tests that could not be executed.
+
+======================================================================
+27. NON-NEGOTIABLE QUALITY REQUIREMENTS
+======================================================================
+
+- The game must be genuinely three-dimensional.
+- The world must be explorable.
+- The player must have a first-person perspective.
+- Boats must be fully drivable.
+- The player must be able to enter and exit driving mode.
+- The player must be able to walk on the boat and fish from it.
+- The environment must contain meaningful terrain and scenery.
+- Water must reflect the environment and respond to interactions.
+- Fishing must involve actual player input and simulated fish behavior.
+- Fish must have visually distinct appearances.
+- Equipment upgrades must have meaningful effects.
+- The game must support persistent progression.
+- All visible interface controls must work.
+- The game must provide immediate entertainment.
+- Avoid placeholder graphics in the finished presentation.
+- Avoid fake loading screens and simulated functionality.
+- Avoid relying on static background images for the surrounding world.
+- Avoid copyrighted game assets and unlicensed commercial resources.
+- Use original, procedurally generated, or appropriately licensed assets.
+- Avoid external dependencies that prevent local gameplay.
+
+When choosing between quantity and quality, prioritize the actual gameplay experience, water rendering, environmental beauty, boat handling, and fishing mechanics.
+
+One breathtaking, fully functional lake is more valuable than six unfinished environments.
+
+======================================================================
+28. FINAL DELIVERABLE
+======================================================================
+
+Deliver the complete playable game including:
+
+- index.html
+- All required source code.
+- All required graphical assets.
+- All required audio assets.
+- Shaders.
+- Configuration files.
+- Local startup script for Linux.
+- README.md containing launch instructions.
+- CONTROLS.md containing complete controls.
+- DEVELOPMENT.md containing implementation status.
+- ASSET-LICENSES.md containing asset provenance.
+
+Include a brief summary of implemented features, performance observations, known limitations, and outstanding work.
+
+Your ultimate objective is to create a game that a teenager would voluntarily spend hours playing because the world is beautiful, driving the boats is enjoyable, fishing is exciting, and there is always something interesting waiting to be discovered.
+
+I want the player to experience that feeling of seeing an island in the distance, wondering what might be there, starting the boat, racing across the water, discovering a hidden cove, dropping anchor, walking to the front of the boat, casting a line, and suddenly hooking something enormous beneath the surface.
+
+Make that experience exceptional.
+
+Begin implementation now.
+

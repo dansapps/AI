@@ -1,0 +1,40 @@
+{
+  "name": "night-relay",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Glasswater Run: a first-person espionage racer",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node node_modules/vite/bin/vite.js",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "build": "node node_modules/typescript/bin/tsc --noEmit && node node_modules/vite/bin/vite.js build && node scripts/pack.ts",
+    "preview": "node node_modules/vite/bin/vite.js preview --port 4173 --strictPort",
+    "test": "node node_modules/vitest/vitest.mjs run",
+    "test:browser": "node tests/browser.mjs",
+    "chase": "node scripts/chase.ts 40 standard",
+    "races": "node scripts/batch.ts 24 standard reports/races-standard.json",
+    "novice": "node scripts/beginner.ts",
+    "fuzz": "node scripts/fuzz.ts 48 4000",
+    "pace": "node scripts/pace.ts",
+    "perf": "node scripts/perf.mjs",
+    "cars": "bash art/build.sh",
+    "captures": "node scripts/captures.mjs",
+    "assets": "node scripts/bake-ao.ts && node scripts/build-audio.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/saira": "5.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/three": "0.188.0",
+    "playwright": "1.66.1",
+    "three-mesh-bvh": "0.10.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}

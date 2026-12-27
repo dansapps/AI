@@ -1,0 +1,59 @@
+{
+ "id": "moss",
+ "paint": [
+  0.01,
+  0.055,
+  0.026
+ ],
+ "metal": 0.45,
+ "rough": 0.28,
+ "accent": [
+  0.62,
+  0.42,
+  0.12
+ ],
+ "rim": "mesh",
+ "rimColor": [
+  0.2,
+  0.17,
+  0.12
+ ],
+ "front": -2.336,
+ "rear": 2.332,
+ "top": 1.356,
+ "blades": [
+  [
+   -0.27,
+   1.3058,
+   2.14
+  ],
+  [
+   0.27,
+   1.3058,
+   2.14
+  ]
+ ],
+ "fit": [
+  0.0049,
+  0.0084
+ ],
+ "triangles": {
+  "body|alloy": 3936,
+  "body|paint": 20422,
+  "body|detail": 9678,
+  "body|lens": 448,
+  "body|head": 1372,
+  "body|tail": 440,
+  "body|brake": 440,
+  "body|plate": 2,
+  "cabin|paint": 7362,
+  "cabin|detail": 11900,
+  "cabin|glass": 2368,
+  "cabin|alloy": 2560,
+  "cabin|brake": 32,
+  "blade|0": 108,
+  "blade|1": 108,
+  "far|paint": 6670,
+  "far|detail": 4037
+ }
+}

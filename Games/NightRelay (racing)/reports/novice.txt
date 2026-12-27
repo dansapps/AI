@@ -1,0 +1,3 @@
+touring   P2 P3 P2 P2 P3 P3 P2 P2 | podiums 8/8 | mean time 161.1 | barrier hits per run 2.3
+standard  P6 P6 P6 P6 P6 P6 P6 P6 | podiums 0/8 | mean time 160.6 | barrier hits per run 0.6
+expert    P6 P6 P6 P6 P6 P6 P6 P6 | podiums 0/8 | mean time 160.6 | barrier hits per run 0.3

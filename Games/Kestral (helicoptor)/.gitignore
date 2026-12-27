@@ -1,0 +1,10 @@
+node_modules
+dist
+.cache
+shots
+.env*
+!.env.example
+public/cesium
+public/draco
+.venv
+__pycache__

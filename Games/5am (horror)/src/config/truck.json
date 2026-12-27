@@ -1,0 +1,72 @@
+{
+  "_version": "0.11.0",
+  "_units": "Lengths in metres, times in seconds, speeds in metres per second, angles in degrees. Noise is how far away a sound can be heard, in metres. The truck's own metres: x to its left, z towards its nose, heights from the ground.",
+  "seat": { "eye": [0.38, 1.46, 0.02], "outside": [1.52, -0.3], "look": { "yaw": 165, "pitch": 38 }, "step": 0.75, "climb": 0.9 },
+  "door": { "open": 62, "noise": 9 },
+  "hood": { "open": 52, "seconds": 0.9, "drop": 0.34, "noise": { "lift": 7, "drop": 24 } },
+  "battery": {
+    "_note": "seconds: how long the key has to be held; what is done stays done.",
+    "at": [-0.52, 0.78, 1.92], "seconds": 3.2, "noise": 12, "every": 1.1
+  },
+  "fuel": { "at": [0.97, 0.98, -0.8], "seconds": 8, "noise": 13, "every": 1.0 },
+  "gate": {
+    "_note": "open: how far it swings. speed: degrees a second while you push. push, drag: how quickly it gets going and stops again. falls: from here on it swings open by itself.",
+    "open": 96, "speed": 26, "push": 1.6, "drag": 1.5, "falls": 70, "unlock": 0.9, "noise": { "unlock": 14, "swing": 26, "every": 0.9, "stop": 30 }
+  },
+  "start": {
+    "_note": "tries: seconds each turn of the key lasts before the engine dies again; the last one catches. dry: seconds of cranking until you give up without fuel.",
+    "tries": [2.3, 1.7, 1.3], "rest": 0.55, "dry": 2.2, "noise": { "click": 5, "crank": 45, "catch": 70 }
+  },
+  "drive": {
+    "_note": "gas: how hard it pulls away. top: its speed at last. roll: how it slows down without gas.",
+    "gas": 2.3, "top": 8.6, "roll": 0.9, "bounce": 0.02
+  },
+  "chase": {
+    "_note": "behind: metres from the tailgate to the mimic when the engine catches. waits: seconds it needs to come out of the trees. top, gain: how fast it runs and how quickly it gets there. hurry: how much faster it runs for every metre beyond near. closing: how much faster than the truck it is once it is near. reach: this near it has the truck. lunge: from this many metres past the gate on it throws itself at the truck, however far behind it is.",
+    "behind": 19, "waits": 1.7, "top": 6.5, "gain": 2.2, "hurry": 0.6, "near": 4, "closing": 0.7, "reach": 0.9, "lunge": 5.5, "seconds": 1.0, "caught": 1.9
+  },
+  "road": {
+    "_note": "The long way out, a piece of road of its own far from the forest. z: where it starts. bend, wave: how far it swings to the side, and over how many metres.",
+    "z": 420, "length": 520, "half": 24, "bend": 5.5, "wave": 62, "speed": 11, "clear": 4.2, "pines": 800, "halfGrown": 300, "spruces": 380, "saplings": 1500, "ferns": 420, "grass": 420
+  },
+  "ending": {
+    "_note": "Seconds after the blow against the truck. calls: what it shouts behind you. radio: each time the same recording. figure: metres in front of the truck at which somebody stands by the road when the last call begins. black: how near the truck gets to them.",
+    "blink": 0.5, "falls": 5.5, "stands": 34, "calls": [["wait-wrong", 2.4], ["way-back-wrong", 5.6]],
+    "radio": { "line": "walt-radio-1", "at": [14.5, 23.5, 31.5] },
+    "relief": { "at": 10.5, "text": "It stopped. It just stood there and watched me go." },
+    "figure": 74, "black": 9,
+    "voice": { "line": "turned-around", "after": 2.2 },
+    "words": { "text": "You made it out. Somebody else will stop for him.", "after": 7.4, "seconds": 5 },
+    "over": 13.5
+  },
+  "headlights": {
+    "_note": "One light for both lamps. at: where, in the truck's metres. down: how far it is turned to the road. pattern: how bright each part is, how far apart the two spots are, and how wide and high each part is, where 1 is the edge of the light.",
+    "halfAngle": 40, "strength": 1500, "falloff": 1.4, "reach": 75, "color": "#ffe2b4", "at": [0, 0.92, 2.56], "down": 1.8,
+    "pattern": {
+      "spots": { "light": 0.55, "apart": 0.14, "size": [0.17, 0.12] },
+      "wide": { "light": 0.3, "size": [0.7, 0.26] },
+      "spill": { "light": 0.03, "size": [0.9, 0.7] }
+    }
+  },
+  "tail": { "at": [0, 0.95, -2.5], "strength": 5, "color": "#ff1c0c" },
+  "say": {
+    "evening": {
+      "hood": "It ran fine all the way up here.",
+      "tank": "Half full. Enough to get home on.",
+      "door": "I only just got here.",
+      "gate": "Walt locked it behind me. Keeps people out, he says."
+    },
+    "hood": "Not with the hood up.",
+    "noBattery": "Nothing. Not even a light on the dash.",
+    "noFuel": "It turns over, but the needle is on empty.",
+    "gate": "The gate is still shut. It would only hear me.",
+    "tray": "Empty. Walt keeps a spare in his shed, up the trail.",
+    "tank": "Dry. There might be fuel at the old logging camp.",
+    "fitted": "That\u2019s tight.",
+    "fuelled": "That\u2019s all of it.",
+    "locked": "Padlocked. Walt keeps the key up at the lookout.",
+    "unlocked": "It\u2019s off. Now push.",
+    "onFoot": "Miles of road, on foot, with that behind me. No.",
+    "gas": "W is the gas. Go. GO."
+  }
+}

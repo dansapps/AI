@@ -1,0 +1,19 @@
+{
+  "_version": "0.11.0",
+  "_units": "who: whose voice it is. text: the words. seconds: length of the recording. use: when he calls it. stages: from which stage to which, 0 to 3. carry: at full strength, the distance in metres where it is as loud as the recording. noise: how far it can be heard at full strength.",
+  "_note": "What is called from the trees. The first hello is \"hello\". Once he is the monster, the same words come out of a throat that was not made for them. To use your own voice, replace public/audio/voices/<line>.mp3 and correct its seconds.",
+  "echo": 0.5,
+  "lines": {
+    "hello": { "who": "eli", "text": "Hello?", "use": "first", "stages": [0, 0], "carry": 9, "noise": 60, "seconds": 0.75, "mouth": "287799994200" },
+    "anybody-there": { "who": "eli", "text": "Is anybody out there?", "use": "lure", "stages": [0, 1], "carry": 9, "noise": 60, "seconds": 1.49, "mouth": "25656875998789319997200" },
+    "over-here": { "who": "eli", "text": "Hey! Over here!", "use": "lure", "stages": [0, 1], "carry": 9, "noise": 60, "seconds": 1.27, "mouth": "49995211978989994100" },
+    "found-something": { "who": "eli", "text": "Hey, I think I found something!", "use": "lure", "stages": [0, 1], "carry": 9, "noise": 60, "seconds": 2.42, "mouth": "5887753100000000638697389997884697200" },
+    "where-are-you": { "who": "eli", "text": "Where did you go?", "use": "lure", "stages": [1, 2], "carry": 8, "noise": 55, "seconds": 1.57, "mouth": "123589967668657976542100" },
+    "come-look": { "who": "eli", "text": "Come here. Come and look at me.", "use": "lure", "stages": [1, 2], "carry": 7, "noise": 50, "seconds": 2.21, "mouth": "4867766310000000000059999763664100" },
+    "its-running-off": { "who": "eli", "text": "It keeps running off my hands.", "use": "lure", "stages": [2, 2], "carry": 7, "noise": 50, "seconds": 2.23, "mouth": "2530366454789999972697568875334200" },
+    "wait-up": { "who": "eli", "text": "Hey, wait up!", "use": "leaving", "stages": [0, 2], "carry": 10, "noise": 70, "seconds": 1.16, "mouth": "398752348996761100" },
+    "hello-wrong": { "who": "eli", "text": "Hello?", "use": "lure", "stages": [3, 3], "carry": 11, "noise": 60, "seconds": 1.11, "mouth": "15997767787995100" },
+    "way-back-wrong": { "who": "eli", "text": "Do you know the way back?", "use": "lure", "stages": [3, 3], "carry": 11, "noise": 60, "seconds": 2.83, "mouth": "1588898998988989899768677878757989862242100" },
+    "wait-wrong": { "who": "eli", "text": "Wait!", "use": "leaving", "stages": [3, 3], "carry": 12, "noise": 70, "seconds": 2.47, "mouth": "28999932000000000000000000233324331110" }
+  }
+}

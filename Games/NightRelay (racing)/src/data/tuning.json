@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "physics": { "hz": 120, "maxSubsteps": 8, "gravity": 9.81, "airDensity": 1.2 },
+  "vehicle": {
+    "mass": 1550, "wheelbase": 2.75, "track": 1.65, "comHeight": 0.44,
+    "halfLength": 2.32, "halfWidth": 0.97, "halfHeight": 0.6,
+    "inertiaPitch": 2700, "inertiaYaw": 2550, "inertiaRoll": 820,
+    "wheelRadius": 0.345, "suspRest": 0.34, "suspTravel": 0.17,
+    "springK": 52000, "damperC": 5000, "antiRoll": 11000,
+    "dryGrip": 1.15, "wetGrip": 0.98, "loadSensitivity": 0.07,
+    "peakSlipFront": 0.092, "peakSlipRear": 0.084, "rearGripBias": 1.05,
+    "maxSteer": 0.56, "torquePeak": 375, "hybridForce": 200, "hybridPower": 52000,
+    "redline": 8200, "idle": 950, "finalDrive": 4.0, "driveEff": 0.93, "frontDriveSplit": 0.38,
+    "gears": [3.55, 2.34, 1.72, 1.345, 1.112, 0.955, 0.82],
+    "shiftUpRpm": 7750, "shiftTime": 0.13, "shiftMinGap": 0.4,
+    "dragArea": 1.12, "downforceArea": 0.95, "rollingCoef": 0.013,
+    "brakeForce": 17200, "brakeFrontSplit": 0.62,
+    "aeroBrakeArea": 1.35, "aeroBrakeMinSpeed": 33.4, "aeroBrakeRamp": 0.25,
+    "overdriveForce": 3400, "overdrivePower": 95000,
+    "draftMax": 0.3, "draftRange": 34
+  },
+  "energy": { "capacity": 100, "regen": 9, "regenDelay": 1.25, "cleanPassBonus": 8, "cleanPassCooldown": 12, "defenseReserve": 20 },
+  "devices": {
+    "scanner": { "range": 35, "maxRelSpeed": 12, "holdTime": 1.5, "grace": 0.4, "decay": 0.8 },
+    "pulse": { "cost": 25, "cooldown": 4, "range": 65, "halfAngleDeg": 12, "torqueCut": 0.25, "duration": 1.4, "acquire": 0.35, "travel": 0.3 },
+    "decoy": { "cost": 20, "cooldown": 6, "lifetime": 2, "conviction": [1, 0.55, 0.28, 0.12] },
+    "shield": { "cost": 30, "cooldown": 8, "duration": 1.6, "halfSectorDeg": 62, "perfectWindow": 0.3, "refund": 10 },
+    "overdrive": { "drain": 22, "maxContinuous": 2.5, "rest": 3, "sprint": 900, "effort": 1, "settle": 0.3 },
+    "slick": { "cost": 22, "cooldown": 9, "arm": 0.7, "length": 8, "width": 3.4, "lifeWet": 9, "lifeDry": 14, "grip": 0.5, "drive": 0.7, "drag": 3.6, "slither": 2.6, "coat": 1.6, "safe": 5, "wear": 4.5 },
+    "visor": { "drain": 5 },
+    "clearance": { "approach": 620 }
+  },
+  "combat": { "openingTruce": 15, "sightGrace": 0.35, "pursuitRange": 75, "pursuitIntent": 0.6, "pursuitExit": 100, "pursuitHold": 2.5 },
+  "difficulty": {
+    "touring": { "pace": [0.87, 0.92], "reaction": [0.45, 0.65], "warning": 2.2, "protected": 6, "attackGap": 12,
+      "chase": { "limit": [0.9, 0.96], "resist": 0, "gap": 0.9, "spread": 0.6, "charge": 80, "strike": 6, "rest": 18, "sprint": 0, "effort": 0.7, "settle": 0.4 } },
+    "standard": { "pace": [0.93, 0.97], "reaction": [0.28, 0.45], "warning": 1.6, "protected": 4, "attackGap": 8,
+      "chase": { "limit": [1, 1.04], "resist": 0.1, "gap": 0.24, "spread": 0.4, "charge": 72, "strike": 7, "rest": 4, "sprint": 600, "effort": 1, "settle": 0.4 } },
+    "expert": { "pace": [0.97, 1.0], "reaction": [0.18, 0.3], "warning": 1.1, "protected": 3, "attackGap": 5,
+      "chase": { "limit": [1, 1.02], "resist": 0.2, "gap": 0.2, "spread": 0.3, "charge": 55, "strike": 10, "rest": 3, "sprint": 900, "effort": 1, "settle": 0.3 } }
+  },
+  "drivers": [
+    { "id": "lux", "name": "Lux", "pace": 0.95, "brakeLate": 0.6, "aggression": 0.35, "defend": 0.3, "draft": 0.5, "outside": 0.5, "express": 0.95, "energyCare": 0.35, "mistakes": 0.6, "note": "Copper mid-engine car, three short light bars" },
+    { "id": "kite", "name": "Kite", "pace": 0.75, "brakeLate": 0.3, "aggression": 0.4, "defend": 0.35, "draft": 0.4, "outside": 1.0, "express": 0.5, "energyCare": 0.2, "mistakes": 0.35, "note": "Blue narrow-tail GT" },
+    { "id": "moss", "name": "Moss", "pace": 0.25, "brakeLate": 0.1, "aggression": 0.25, "defend": 0.9, "draft": 0.3, "outside": 0.3, "express": 0.3, "energyCare": 0.9, "mistakes": 0.2, "note": "Dark green wagon, vertical lamps" },
+    { "id": "vale", "name": "Vale", "pace": 0.5, "brakeLate": -0.5, "aggression": 0.15, "defend": 0.4, "draft": 0.3, "outside": 0.2, "express": 0.45, "energyCare": 0.6, "mistakes": 0.15, "note": "Pearl coupe, amber fin" },
+    { "id": "rook", "name": "Rook", "pace": 0.9, "brakeLate": 0.25, "aggression": 1.0, "defend": 0.3, "draft": 1.0, "outside": 0.4, "express": 0.2, "energyCare": 0.3, "mistakes": 0.3, "note": "Black fastback, split headlights" }
+  ],
+  "weather": { "rain": 0.75, "zones": [
+    { "from": -200, "to": 2150, "rain": 0.8, "cover": 0 },
+    { "from": 2150, "to": 3510, "rain": 0, "cover": 1 },
+    { "from": 3510, "to": 5350, "rain": 0.7, "cover": 0 },
+    { "from": 5350, "to": 7400, "rain": 1.0, "cover": 0 },
+    { "from": 7400, "to": 9000, "rain": 0.55, "cover": 0 }
+  ] }
+}

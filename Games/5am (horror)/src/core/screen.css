@@ -1,0 +1,231 @@
+/* screen.css
+   @version 0.11.0
+   Start screen, pause screen, hints, dialogue and test panel. The lettering is National
+   Park, drawn from the routed wooden signs on American forest trails. */
+
+@import '@fontsource/national-park/latin-400.css';
+@import '@fontsource/national-park/latin-700.css';
+/* The lettering on the notes, drawn by Paper.js. */
+@import '@fontsource/special-elite/latin-400.css';
+@import '@fontsource/reenie-beanie/latin-400.css';
+
+:root {
+  color-scheme: dark;
+  --night: #05080b;
+  --moon: #c3d3e6;
+  --dim: #8496a8;
+  --ember: #e0763a;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--moon);
+  font: 400 17px/1.5 'National Park', 'Trebuchet MS', sans-serif;
+}
+
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+[hidden] { display: none !important; }
+
+#screen {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  overflow: auto;
+  display: grid;
+  align-items: end;
+  background: linear-gradient(to right, rgb(5 8 11 / .93), rgb(5 8 11 / .62) 46%, rgb(5 8 11 / 0) 78%);
+}
+
+.sheet { width: min(41rem, 100%); padding: clamp(1.25rem, 5vw, 3.6rem); display: grid; gap: 1rem; }
+
+h1 { margin: 0; font-weight: 700; font-size: clamp(3.4rem, 11vw, 6.4rem); line-height: .95; letter-spacing: -.01em; }
+
+.lead { margin: 0 0 .4rem; max-width: 31em; font-size: 1.15rem; text-wrap: balance; }
+
+button {
+  justify-self: start;
+  min-height: 52px;
+  padding: .7rem 1.6rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--ember);
+  color: #170a03;
+  font: 700 1.1rem/1 'National Park', 'Trebuchet MS', sans-serif;
+  cursor: pointer;
+}
+button:hover:enabled { background: #f08a4c; }
+button:disabled { background: #26313b; color: var(--dim); cursor: progress; }
+:focus-visible { outline: 2px solid var(--moon); outline-offset: 3px; }
+
+.ways { display: flex; flex-wrap: wrap; gap: .8rem; }
+#skip { background: none; border: 1px solid #40505f; color: var(--moon); }
+#skip:hover:enabled { background: rgb(195 211 230 / .12); }
+#skip:disabled { visibility: hidden; }
+
+#note { margin: 0; color: #f3b48f; }
+
+dl { margin: .5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .4rem 2.6rem; }
+dl div { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+dt { color: var(--dim); }
+dd { margin: 0; white-space: nowrap; }
+kbd { display: inline-block; min-width: 1.7em; padding: .05em .45em; margin-left: .2em; border: 1px solid #40505f; border-radius: 3px; text-align: center; font: inherit; font-size: .9em; }
+
+form { display: grid; gap: .35rem; padding-top: .9rem; border-top: 1px solid #22303c; }
+label { display: grid; grid-template-columns: 9rem 1fr; align-items: center; gap: 1rem; color: var(--dim); }
+input[type=range] { width: 100%; height: 30px; margin: 0; accent-color: var(--moon); }
+
+/* Something in reach can be used. */
+#dot {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: 50%;
+  background: rgb(195 211 230 / .62);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .28);
+  pointer-events: none;
+}
+
+#hint {
+  position: fixed;
+  inset: auto 0 15vh;
+  display: grid;
+  justify-content: center;
+  gap: .15rem;
+  text-shadow: 0 1px 6px #000;
+  opacity: 0;
+  transition: opacity .45s;
+  pointer-events: none;
+}
+#hint.shown { opacity: .9; transition-duration: .2s; }
+#hint p { margin: 0; }
+#hint kbd { margin: 0 .35em 0 0; border-color: rgb(195 211 230 / .5); background: rgb(5 8 11 / .55); }
+
+/* What the player thinks. */
+#thought {
+  position: fixed;
+  inset: auto 0 20vh;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: min(38rem, 90vw);
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 1px 3px #000, 0 0 12px #000;
+  opacity: 0;
+  transition: opacity .6s;
+  pointer-events: none;
+}
+#thought.shown { opacity: .96; transition-duration: .25s; }
+#talk.shown ~ #thought { opacity: 0; }
+
+/* What to do now. It comes up brightly, then steps back. */
+#goal {
+  position: fixed;
+  top: clamp(1rem, 4vh, 2.4rem);
+  left: clamp(1rem, 3vw, 2.4rem);
+  max-width: min(24rem, 70vw);
+  padding-left: .8rem;
+  border-left: 3px solid var(--ember);
+  text-shadow: 0 1px 4px #000;
+  opacity: 0;
+  transition: opacity .6s;
+  pointer-events: none;
+}
+#goal h2 { margin: 0; font-size: .82rem; font-weight: 700; line-height: 1.3; color: var(--ember); }
+#goal p { margin: 0; font-size: 1.12rem; line-height: 1.3; }
+#goal.shown { opacity: .62; }
+#goal.fresh { animation: goal 7s ease-out; }
+@keyframes goal {
+  0% { opacity: 0; translate: -.8rem 0; }
+  6%, 70% { opacity: 1; translate: none; }
+}
+#screen:not([hidden]) ~ #goal, body:has(#screen:not([hidden])) #goal { visibility: hidden; }
+
+/* What somebody says over the radio. */
+#caption {
+  position: fixed;
+  inset: auto 0 6vh;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: min(40rem, 90vw);
+  padding: .3rem .9rem .4rem;
+  border-radius: 3px;
+  background: rgb(5 8 11 / .62);
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  transition: opacity .4s;
+  pointer-events: none;
+}
+#caption.shown { opacity: 1; transition-duration: .15s; }
+#caption b { color: var(--ember); }
+
+/* Somebody talks to the player: a bar with his words and what they can say. Letters
+   give way by --strain, each word in its own direction. */
+#talk {
+  --strain: 0;
+  position: fixed;
+  z-index: 1; /* in front of the test panel */
+  inset: auto 0 0;
+  padding: .8rem max(1.5rem, calc(50vw - 28rem)) 1rem;
+  border-top: 1px solid rgb(195 211 230 / .2);
+  background: rgb(5 8 11 / .86);
+  opacity: 0;
+  translate: 0 1.2rem;
+  transition: opacity .5s, translate .5s;
+  pointer-events: none;
+}
+#talk.shown { opacity: 1; translate: none; transition-duration: .25s; }
+#talk h2 { margin: 0; min-height: 1.5em; font-size: 1.05rem; font-weight: 700; color: var(--dim); }
+#talk p { margin: .05rem 0 .7rem; min-height: 1.35em; font-size: 1.5rem; line-height: 1.35; }
+#talk p span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(calc(var(--drop) * var(--strain) * .22em)) rotate(calc(var(--tilt) * var(--strain) * 7deg));
+  transition: opacity .12s;
+}
+#talk p span.said { opacity: 1; }
+#talk[data-who=you] h2, #talk[data-who=you] p { color: #fff; }
+#talk ol { margin: 0; padding: 0; min-height: 4.6rem; align-content: start; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: .45rem 2rem; list-style: none; font-size: 1.15rem; opacity: 0; transition: opacity .2s; }
+#talk ol.shown { opacity: 1; transition-duration: .35s; }
+#talk li { display: flex; align-items: baseline; gap: .3em; line-height: 1.3; }
+#talk kbd { margin: 0 .4em 0 0; background: rgb(195 211 230 / .1); }
+#talk.shown ~ #hint { bottom: 11.5rem; }
+
+#panel {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  border-spacing: 0;
+  background: rgb(5 8 11 / .8);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#panel caption { padding: .4rem .7rem; background: rgb(5 8 11 / .8); text-align: left; font-weight: 700; }
+#panel td { padding: .1rem .7rem; }
+#panel td:first-child { color: var(--dim); }
+#panel tr:last-child td { padding-bottom: .5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  #talk { translate: none; transition: opacity .2s; }
+  #goal.fresh { animation: none; }
+}
+
+@media (max-height: 620px) {
+  #talk { padding-block: .5rem .6rem; }
+  #talk p { margin-bottom: .3rem; font-size: 1.25rem; }
+  #talk.shown ~ #hint { bottom: 9rem; }
+  h1 { font-size: 2.8rem; }
+  .sheet { gap: .7rem; padding-block: 1rem; }
+}

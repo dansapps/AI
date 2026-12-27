@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- game.html: the page the build starts from. index.html beside it is the finished game.  @version 0.12.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forest horror game</title>
+<meta name="claude:search" content="A first-person horror game prototype set in a log cabin in a dense, foggy pine forest. The player splits wood at sunset, lights the fire and falls asleep on the couch, then wakes at 5 AM to a branch breaking outside and somebody saying hello in the dark. The truck will not start, and a friendly stranger asks for directions. Dark, slow and atmospheric, played with a keyboard and mouse, with no on-screen meters.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+</head>
+<body>
+<canvas id="view" aria-label="The game. Use the keyboard and mouse to play."></canvas>
+
+<section id="talk" aria-label="Somebody talks to you"><h2></h2><p aria-live="polite"></p><ol></ol></section>
+
+<div id="dot" hidden></div>
+<div id="hint" role="status"></div>
+<p id="caption" aria-live="polite"></p>
+<p id="thought" aria-live="polite"></p>
+<div id="goal" role="status"><h2>Objective</h2><p></p></div>
+
+<main id="screen" data-state="menu">
+  <div class="sheet">
+    <h1>5:00 AM</h1>
+    <p class="lead">One night in a cabin in the woods. Split some wood, get the fire going, and try to sleep.</p>
+    <div class="ways">
+      <button id="play" type="button" disabled>Growing the forest</button>
+      <button id="skip" type="button" disabled>Skip to 5 AM</button>
+    </div>
+    <p id="note" role="status" hidden></p>
+    <dl id="keys">
+      <div><dt>Move</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dd></div>
+      <div><dt>Look</dt><dd class="mouse">Mouse</dd></div>
+      <div><dt>Sprint</dt><dd>Hold <kbd>Shift</kbd></dd></div>
+      <div><dt>Crouch</dt><dd><kbd>C</kbd></dd></div>
+      <div><dt>Open, use</dt><dd><kbd>E</kbd> or click</dd></div>
+      <div><dt>Close</dt><dd><kbd>Q</kbd> or right click</dd></div>
+      <div><dt>Flashlight</dt><dd><kbd>F</kbd></dd></div>
+      <div><dt>Map, once you have it</dt><dd><kbd>M</kbd></dd></div>
+      <div><dt>New batteries</dt><dd><kbd>R</kbd></dd></div>
+      <div><dt>What you carry</dt><dd>Hold <kbd>Tab</kbd></dd></div>
+      <div><dt>Pause</dt><dd><kbd>Esc</kbd></dd></div>
+      <div><dt>Test panel</dt><dd><kbd>T</kbd></dd></div>
+    </dl>
+    <form id="settings">
+      <label for="mouse-speed">Mouse speed <input id="mouse-speed" name="mouseSpeed" type="range" min="20" max="200" value="100"></label>
+      <label for="head-bob">Head movement <input id="head-bob" name="headBob" type="range" min="0" max="150" value="100"></label>
+      <label for="brightness">Brightness <input id="brightness" name="brightness" type="range" min="50" max="200" value="100"></label>
+      <label for="volume">Volume <input id="volume" name="volume" type="range" min="0" max="150" value="100"></label>
+    </form>
+  </div>
+</main>
+
+<table id="panel" hidden><caption></caption><tbody></tbody></table>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+// A slow graphics card is imitated by adding time to each frame that depends on the preset.
+const {start}=require('./harness.cjs');(async()=>{for(const [name,cost,expect] of [['fast card',[0,0,0,0],2],['middling card',[2,9,34,60],1],['weak card',[14,34,60,90],0],['slow for another reason',[45,45,45,45],2]]){
+ const {read,delay,wait,shot,done}=await start(700,394,{tune:true});await read(`window._r=render;render=()=>{const t=performance.now();while(performance.now()-t<${JSON.stringify(cost)}[prefs.preset]);window._r()};true`);
+ await wait('prefs.tuned',45000).catch(()=>{});const r=JSON.parse(await read(`JSON.stringify([prefs.tuned,prefs.preset,prefs.scale,newsQueue.map(n=>n[0])])`));const ok=r[0]&&r[1]===expect;console.log((ok?'PASS  ':'FAIL  ')+name,JSON.stringify(r));if(!ok)process.exitCode=1;
+ if(expect===1){await read(`action('free');true`);await delay(900);for(let i=0;i<50&&!/Graphics set/.test(await read(`document.getElementById('toast').textContent`));i++)await delay(150);await shot('tuned');console.log('shown:',await read(`document.getElementById('toast').textContent`))}
+ const c=process.exitCode;await done();if(c)process.exitCode=1}})().catch(e=>{console.error(e);process.exit(1)})

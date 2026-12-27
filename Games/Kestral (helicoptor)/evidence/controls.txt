@@ -1,0 +1,10 @@
+ok  mouse aims
+ok  left button fires and stops
+ok  right button locks 4 and releases
+ok  rockets and flares
+ok  flying in all directions
+ok  sprint and overdrive
+ok  three cameras
+ok  pause, resume and abort
+All controls passed
+controls in Brave exit 0

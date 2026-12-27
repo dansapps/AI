@@ -1,0 +1,115 @@
+{
+  "_version": "0.12.0",
+  "_units": "Lengths in metres, angles in degrees. Colours are #rrggbb. The trail is a closed loop of [x, z] points; spurs are side ways off it, by the place they lead to. Height zero is the ground the cabin stands on.",
+  "seed": 41,
+  "ground": { "size": 120, "cell": 0.75, "hills": 2.3, "bumps": 0.28, "edgeStart": 45, "edgeRise": 7 },
+  "bounds": { "radius": 49 },
+  "cabin": {
+    "_note": "turn: which way the porch faces, 0 is +z and 90 is +x. floor: height above the ground. start: where you wake up, in the cabin's own metres (x along its length, z towards the porch) with the spot you look at.",
+    "x": -4, "z": 20, "turn": 37, "floor": 0.42,
+    "start": { "x": -1.35, "z": 1.45, "lookX": 1.35, "lookZ": 2.8 }
+  },
+  "trail": {
+    "width": 1.15,
+    "points": [
+      [4, 27.5], [12, 21], [10.5, 10.5], [12, -1], [23, -7], [33, -19], [25, -32], [10, -31], [0, -20],
+      [-13, -23], [-28, -19], [-34, -5], [-25, 6], [-31, 20], [-20, 31], [-8, 30.5]
+    ],
+    "_spurs": "Side paths, by the place they lead to. They run from the trail to its door. The forest is too thick to find a place without one.",
+    "spurs": {
+      "shed": [[11, 13.6], [13, 12.7], [15.2, 13.1], [17, 12.6]],
+      "lookout": [[-33.6, -9.25], [-35.9, -9.25]],
+      "log": [[-7.4, -21.6], [-6.9, -23.6]]
+    }
+  },
+  "places": {
+    "_note": "x, z: where it stands. turn: which way the open side or the door faces, 0 is +z and 90 is +x. floor: height above the ground there. near: from how far off, in metres, the shaders treat its inside as a dark room. shelter: how much of the forest's sound it keeps out, 0 to 1. map: its name on the lookout's map, name: on the one in the cabin.",
+    "shed": { "x": 19.5, "z": 13, "turn": -80, "floor": 0.16, "map": "SHED", "name": "RANGER SHED" },
+    "camp": { "x": 18, "z": -33, "turn": 0, "map": "CAMP", "name": "LOGGING CAMP" },
+    "lookout": {
+      "_note": "z: the middle of the stair lies on a row of the mimic's grid, see Lookout.js. floor: height above the ground. sightings: where the watcher heard it, on the map.",
+      "x": -45, "z": -9.25, "turn": 90, "floor": 4, "near": 18, "shelter": 0.22, "map": "LOOKOUT", "name": "FIRE LOOKOUT",
+      "sightings": [
+        { "x": 21, "z": -34, "day": "3rd" }, { "x": 3, "z": -12, "day": "5th" }, { "x": -19, "z": -4, "day": "6th" }, { "x": -31, "z": -13, "day": "7th" }
+      ]
+    },
+    "log": {
+      "_note": "crawl: seconds from its mouth to where you lie.",
+      "x": -6, "z": -26, "turn": -20, "near": 12, "shelter": 0.45, "crawl": 1.7
+    }
+  },
+  "_signs": "Wooden signs beside the trail. turn: which way the front looks, as for the cabin. boards: the words, and where the arrow points for whoever reads them: left, right or ahead. back: the same for the other side, where one has boards there.",
+  "signs": [
+    { "x": 4.95, "z": 28.75, "turn": 247, "boards": [["RANGER SHED", "left"], ["LOGGING CAMP", "left"]] },
+    { "x": -5.5, "z": 28.1, "turn": 112, "boards": [["FIRE LOOKOUT", "left"]] },
+    { "x": 12.4, "z": 11.4, "turn": 348, "boards": [["RANGER SHED", "right"], ["LOGGING CAMP", "ahead"]], "back": [["RANGER SHED", "left"]] },
+    { "x": -35, "z": -11.1, "turn": 14, "boards": [["FIRE LOOKOUT", "left"]], "back": [["FIRE LOOKOUT", "right"]] }
+  ],
+  "road": {
+    "_note": "The way out, closed by the gate. It runs along the moon's direction from the cabin, so moonlight reaches the front window. clear: no trees this close to the middle of it.",
+    "width": 3.1, "clear": 3.9,
+    "points": [[1, 27], [-0.8, 33.5], [0.6, 40.5], [2.2, 46.5], [7, 53], [17, 58.5]],
+    "gate": { "x": 2.0, "z": 45.7, "turn": 14 }
+  },
+  "truck": { "_note": "Your pickup, on the road with its nose to the gate. turn: which way the nose points, 0 is +z and 90 is +x.", "x": -0.7, "z": 33.5, "turn": 7 },
+  "fire": {
+    "_note": "embers: heat left at 5 AM, where 1 is a full fire. strength: light at full heat. bounce: light the room throws back; blaze: how much more of it a full fire gives.",
+    "embers": 0.13, "strength": 9.2, "reach": 11, "flicker": 0.22, "bounce": 0.75, "blaze": 1.2, "color": "#ff7a2e"
+  },
+  "clearings": [
+    { "x": 1, "z": 27, "radius": 6.6, "trodden": 3.6 },
+    { "x": -4, "z": 20, "radius": 6.6, "trodden": 0 },
+    { "x": -29, "z": 21, "radius": 3.4, "trodden": 1.9 },
+    { "x": 18.6, "z": 13.1, "radius": 4.6, "trodden": 0 },
+    { "x": 18, "z": -33, "radius": 8.4, "trodden": 0 },
+    { "x": 16.8, "z": -35.6, "radius": 3, "trodden": 1.3 }
+  ],
+  "forest": {
+    "_note": "gap: metres left free between any two solid trees; the mimic's true form needs 1.8. verge: trunks keep this far from the middle of the trail. twins: share of pines with a second one right beside them. saplings are the thickets that close the view; you can push through them, slowly and not quietly.",
+    "pines": 1050, "gap": 2.1, "verge": 1.3, "twins": 0.22,
+    "halfGrown": 300, "spruces": 420,
+    "saplings": 2600, "saplingSpacing": 0.95,
+    "snags": 60,
+    "ferns": 2600, "grass": 1500, "rocks": 60, "logs": 20, "stumps": 12, "sticks": 380
+  },
+  "canopy": {
+    "_note": "The share of the open sky that reaches the ground: in the middle of the trail, and deep between the trees. It fades from one to the other between these distances from the trail. edge: how far from a clearing it takes. size: pixels of the picture it is kept in.",
+    "trail": 0.78, "deep": 0.13, "from": 0.9, "to": 4.2, "edge": 5, "size": 160
+  },
+  "duckUnder": { "x": 17.6, "z": -4.28, "angle": -58, "length": 9.5, "radius": 0.24, "clearance": 1.28 },
+  "night": {
+    "moon": { "azimuth": 15, "elevation": 37, "color": "#a9c4e6", "strength": 0.95 },
+    "sky": { "color": "#54708f", "ground": "#222224", "strength": 0.30 },
+    "fog": { "color": "#05080b", "moonGlow": "#101922", "density": 0.066 },
+    "mist": { "density": 0.05, "height": 0.85, "level": -0.6 },
+    "indoors": { "dark": 0.1, "windows": 4.2, "lampBounce": 0.0018 },
+    "exposure": 2.0,
+    "eyes": { "squintAbove": 0.009, "squintQuickness": 40, "squintMost": 2.2, "glareAbove": 0.05, "glare": 5, "wideBelow": 0.004, "wideMost": 1.45, "toBright": 4, "toDark": 0.45 }
+  },
+  "evening": {
+    "_note": "The light from the last of the sun (0) to the night above (1). Between two steps everything blends. sun: strength of the light from the sunset; moon: share of the night's moonlight. The sun gives way to the moon where both are 0. exposure: how bright the picture is until the player falls asleep.",
+    "exposure": 3.6,
+    "sunset": { "azimuth": -34, "elevation": 7.5, "color": "#ff8440" },
+    "steps": [
+      { "at": 0, "sun": 11, "moon": 0, "sky": { "color": "#b9b4c4", "ground": "#57402f", "strength": 4.6 }, "fog": { "color": "#4f4447", "glow": "#e8763a", "density": 0.034 }, "high": "#3a5480", "cloud": "#d9653a", "stars": 0 },
+      { "at": 0.3, "sun": 4.2, "moon": 0, "sky": { "color": "#8f96ba", "ground": "#43352f", "strength": 3.0 }, "fog": { "color": "#3a3a48", "glow": "#a8482c", "density": 0.037 }, "high": "#22365c", "cloud": "#8a3c34", "stars": 0.1 },
+      { "at": 0.55, "sun": 0, "moon": 0, "sky": { "color": "#6f84b4", "ground": "#30303a", "strength": 1.6 }, "fog": { "color": "#222c3c", "glow": "#000000", "density": 0.043 }, "high": "#101f3c", "cloud": "#1c2438", "stars": 0.5 }
+    ]
+  },
+  "lamps": {
+    "_note": "Where the lanterns are, in the cabin's own metres with heights from its floor. strength: light a metre away. shift: the light sits a little off the wall, so it is not burnt out. hook: the top of the wire it hangs on.",
+    "color": "#ffb169", "flicker": 0.05,
+    "list": [
+      { "id": "beam", "at": [-0.8, 1.93, 0.55], "turn": 0.4, "hook": 0.36, "strength": 9 },
+      { "id": "desk", "at": [0.62, 0.74, -2.61], "turn": 0.6, "shift": [0, 0.12], "strength": 3.2 },
+      { "id": "porch", "at": [2.36, 1.68, 4.72], "turn": 1.2, "hook": 0.44, "shift": [0, 0.05], "strength": 5, "outside": true }
+    ]
+  },
+  "yard": {
+    "_note": "Where the wood is split, in the cabin's own metres.",
+    "block": { "x": 3.55, "z": 7.7, "radius": 0.25, "height": 0.44 },
+    "pile": { "x": 4.75, "z": 7.95, "turn": 74 },
+    "round": { "radius": 0.118, "length": 0.4 }
+  },
+  "view": { "_note": "thick: the forest is drawn as far as this much fog, counted as density times metres; behind it nothing shows. chunk: it is drawn in squares this wide. fine: the share of that within which trees are drawn in full, with small plants round them.", "chunk": 14, "thick": 1.65, "fine": 0.42 }
+}

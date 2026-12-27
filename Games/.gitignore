@@ -1,0 +1,21 @@
+# Installed or generated again by the tools
+node_modules/
+dist/
+__pycache__/
+
+# Build machine reports, logs and archives
+gamedev/
+
+# Scratch files
+.*-tmp.mjs
+/Kestral (helicoptor)/shots/
+/Kestral (helicoptor)/evidence/artpass/
+/Frontline (fps)/docs/failure-*.png
+
+# Superseded builds and an already merged Git bundle. The current build of each game is committed.
+/5am (horror)/builds/*.html
+/5am (horror)/builds/*.zip
+/5am (horror)/art/from-project/
+
+# Export check for the build machine, not a game
+/godot-check/

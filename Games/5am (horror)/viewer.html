@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- viewer.html, @version 0.11.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The mimic, both forms</title>
+<meta name="claude:search" content="A 3D creature viewer for a forest horror game. Turn around the mimic at night outside a cabin: a friendly hiker in a yellow raincoat, the same man melting, and the antlered wendigo he turns into. Buttons make it change, walk, run on all fours, listen, call, reach and grab, by moonlight, by flashlight or brightly lit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="The creature. Drag to turn around it, scroll or pinch to move closer."></canvas>
+<header>
+  <h1 id="name">The hiker</h1>
+  <p id="about">Loading the forest</p>
+</header>
+<p id="version">Creature version 4</p>
+<form id="controls" hidden>
+  <div class="change">
+    <button id="change" type="button">Unfold</button>
+    <label for="unfold">Stop partway <input id="unfold" type="range" min="0" max="100" value="0"></label>
+    <label for="melt">How far he has melted <input id="melt" type="range" min="0" max="100" value="0"></label>
+  </div>
+  <fieldset id="acts"><legend>What it does</legend></fieldset>
+  <fieldset id="lights"><legend>Light</legend></fieldset>
+  <fieldset id="views"><legend>Your view</legend></fieldset>
+</form>
+<script type="module" src="/src/viewer/viewer.js"></script>
+</body>
+</html>

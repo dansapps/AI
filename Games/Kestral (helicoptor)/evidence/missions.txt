@@ -1,0 +1,19 @@
+FIRST LIGHT · RECRUIT | Mission complete | A new best on this difficulty. | Score | 23,950 | Time | 3:53 | Destroyed | 41 
+   task 0 at 0s hull 100
+   task 1 at 21.5s hull 100
+   task 2 at 42.4s hull 100
+   task 3 at 89.4s hull 61
+   task 4 at 103.9s hull 100
+   task 5 at 135.6s hull 100
+GORGE RUN · RECRUIT | Mission complete | A new best on this difficulty. | Score | 71,474 | Time | 3:07 | Destroyed | 58 
+   task 0 at 0s hull 100
+   task 1 at 31.7s hull 100
+   task 2 at 88.9s hull 100
+   task 3 at 126.8s hull 100
+NO ONE LEFT · RECRUIT | Mission complete | A new best on this difficulty. | Score | 18,732 | Time | 2:48 | Destroyed | 27 
+   task 0 at 0s hull 100
+   task 1 at 64.2s hull 100
+   task 2 at 112.6s hull 90
+LAST STAND · VETERAN | Wave 6 | Your best stand so far. | Score | 70,310 | Time | 3:43 | Destroyed | 81 
+   task 0 at 0s hull 100
+All missions passed

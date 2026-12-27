@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10171d" />
+    <link rel="icon" href="data:," />
+    <title>Kestrel</title>
+  </head>
+  <body>
+    <canvas id="sim"></canvas>
+    <canvas id="ops"></canvas>
+    <div id="boot">
+      <div class="brand"><svg width="47" height="38" viewBox="0 0 52 40" fill="currentColor"><path d="M0 4h49l-8 8H12zm9 12h28l-8 8H20zm13 12h12l8 9H30z" /></svg>KESTREL</div>
+      <div id="load"><i></i></div>
+      <p id="loadtext">Raising the mountains</p>
+    </div>
+    <main id="title" hidden>
+      <header>
+        <div class="brand"><svg width="47" height="38" viewBox="0 0 52 40" fill="currentColor"><path d="M0 4h49l-8 8H12zm9 12h28l-8 8H20zm13 12h12l8 9H30z" /></svg>KESTREL</div>
+        <nav>
+          <button id="tsound" title="Mute sound"></button
+          ><button id="tkeys" title="Combat controls"><i data-lucide="keyboard"></i></button
+          ><button id="tgear" title="Settings"><i data-lucide="settings-2"></i></button>
+        </nav>
+      </header>
+      <section>
+        <div class="label"><b></b> <span id="tplace"></span></div>
+        <h1 id="tname"></h1>
+        <p id="tblurb"></p>
+        <div id="tlevel" role="radiogroup" aria-label="Difficulty"></div>
+        <div id="missions"></div>
+      </section>
+    </main>
+    <div id="result" hidden></div>
+    <div id="status" hidden>Preparing flight…</div>
+    <main id="home" hidden>
+      <header>
+        <div class="brand">
+          <svg width="47" height="38" viewBox="0 0 52 40" fill="currentColor">
+            <path d="M0 4h49l-8 8H12zm9 12h28l-8 8H20zm13 12h12l8 9H30z" /></svg
+          >KESTREL
+        </div>
+        <nav>
+          <button id="sound" title="Mute sound"></button
+          ><button id="keys" title="Controls"><i data-lucide="keyboard"></i></button
+          ><button id="gear" title="Settings"><i data-lucide="settings-2"></i></button>
+        </nav>
+      </header>
+      <section>
+        <button id="back"><i data-lucide="arrow-left"></i> Missions</button>
+        <div class="label"><b></b> FREE FLIGHT</div>
+        <button id="location"><span>Practice Lake</span><i data-lucide="chevron-down"></i></button>
+        <p id="desc"></p>
+        <div id="bar"></div>
+      </section>
+    </main>
+    <div id="flight" hidden>
+      <div id="hud"></div>
+      <button id="pause" title="Pause"><i data-lucide="pause"></i></button>
+      <div id="touch"></div>
+    </div>
+    <div id="hint" hidden></div>
+    <div id="credit"></div>
+    <pre id="debug" hidden></pre>
+    <dialog id="dialog"></dialog>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

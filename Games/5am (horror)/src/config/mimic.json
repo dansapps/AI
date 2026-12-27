@@ -1,0 +1,89 @@
+{
+  "_version": "0.11.0",
+  "_units": "Lengths in metres, speeds in metres per second, times in seconds, angles in degrees. Chances run from 0 to 1. Pairs are [least, most]. The four stages: a lost man, a man whose skin has begun to run, what is left of him, and the monster.",
+  "body": {
+    "hiker": { "radius": 0.3, "height": 1.85, "eyes": 1.61, "mouth": 1.55, "ahead": 0.14, "step": [0.62, 0.95], "stepOver": 0 },
+    "true": { "radius": 0.62, "height": 3.6, "eyes": 3.05, "mouth": 2.85, "ahead": 0.95, "step": [1.35, 2.3], "stepOver": 0.95 }
+  },
+  "move": {
+    "gain": { "hiker": 3.2, "true": 1.7 },
+    "brake": 6,
+    "turn": { "hiker": 260, "true": 190 },
+    "cornerSlow": 0.45,
+    "_slow": "Shares of its speed: brushSlow in the thickest brush, squeeze.slow in the narrowest gap (it feels one from room metres to spare), slowest at the least.",
+    "brushSlow": 0.5,
+    "squeeze": { "slow": 0.58, "room": 0.55 },
+    "slowest": 0.42
+  },
+  "speed": {
+    "patrol": 1.3, "investigate": 2.1, "relocate": 3.1, "stalk": 3.2, "creep": 0.75, "hunt": 4.5, "search": 2.2,
+    "_far": "At the least so fast when it is further than farOff metres from the player and not leaving them in peace.",
+    "farOff": 26, "far": 4.2
+  },
+  "sight": {
+    "dark": { "still": 7.5, "walk": 10, "sprint": 14, "crouch": 4 },
+    "lamp": { "towards": 40, "away": 25 },
+    "brushCover": 0.55, "throughBrush": 1.8,
+    "straight": 60, "edge": 100, "edgeShare": 0.35,
+    "feels": 1.8,
+    "secondsToNotice": [0.35, 5],
+    "forgets": 0.16,
+    "keepsTrack": 0.45, "startsOver": 0.15
+  },
+  "hearing": { "sharp": 1.25, "moving": 0.85, "miss": 0.35, "ignoreBelow": 0.06, "breathShare": 1 },
+  "light": { "seesSpot": 32, "missesBy": 0.22, "every": 1.2 },
+  "watched": { "across": 54, "up": 38, "dark": 26, "lit": 45 },
+  "disguise": {
+    "_note": "unfoldSeconds: how long he takes to turn into the monster. spare: seconds after waking and after a hunt in which it leaves the player alone, unless they come within sparedWithin metres. meltPerSecond: how fast he comes apart by himself, between what his stage and the next one say (melt). turns: once his time as a man is up, so many seconds until he changes where nobody sees it; turnsWithin: seen from no further than this he changes in front of them instead.",
+    "unfoldSeconds": 3.4, "foldSeconds": 4, "spare": 20, "sparedWithin": 4,
+    "meltPerSecond": 0.0012, "turns": 50, "turnsWithin": 17
+  },
+  "talk": {
+    "_note": "He talks to whoever comes near (huntWithin in stages). Strain runs from 0 to 1, when he has had enough of it. beamSeconds, calmSeconds: until a light in his face does that during a talk, and until he has recovered. warns: at which strain he asks for the light to go out, and at the least so much after the talk began. relief: strain that goes when it does. tooClose, runWithin: metres; the strain of each grows in closeSeconds and runSeconds. leaves: how much further than at the beginning the player may go. creepTo: how close he comes. dares: once nobody must see him move, for so many seconds they have to look away first. patience: seconds he waits for an answer. silence: before he changes. frays: seconds in which his hold goes when he is about to. sinks: how much deeper his voice is by then. strength: of his voice, near and as far as within. rest: seconds of peace after a talk. follows: how long he walks behind the player. visits: how often he comes to a window when the player stays in. looksIn: how long he stands there when he has nothing left to say.",
+    "within": 14,
+    "beamSeconds": 24, "calmSeconds": 30, "warns": [0.22, 0.12], "darkFor": 0.7, "relief": 0.2,
+    "tooClose": 1.15, "closeSeconds": 9, "runs": 3.2, "runWithin": 12, "runSeconds": 5,
+    "leaves": 5, "creepTo": 1.75, "dares": 0.5,
+    "patience": 16, "glance": 7, "pause": 0.7, "silence": 0.8, "frays": 3,
+    "sinks": 0.12, "strength": [0.8, 2.2],
+    "rest": [35, 60], "follows": [25, 40], "visits": 0.6, "looksIn": [7, 16]
+  },
+  "patrol": {
+    "pause": [2, 9], "pauseChance": 0.75, "listenTurn": 70, "lap": [14, 34],
+    "nearPlayer": [14, 36], "guess": 13, "tries": 14
+  },
+  "investigate": { "arrive": 1.6, "lookSeconds": [1.6, 3.6], "pokes": [1, 3], "pokeRadius": 6, "giveUp": 40 },
+  "lure": {
+    "ring": [13, 24], "tries": 26, "fromCabin": 9, "pull": 1.2, "hidden": 0.7, "standInView": 0.25,
+    "wait": [9, 18], "firstWait": [0.8, 2.6], "calls": [1, 2], "strength": [0.55, 0.95],
+    "leaves": 7, "again": 0.45, "gone": 0.6, "closeWithin": 9, "looksWithin": 20, "travel": 30,
+    "_onTrail": "chance: how often it stands on the trail ahead of the player instead. along: so many metres of trail ahead. beside: they are no further than this from the trail. sight: from here on nobody sees it step out.",
+    "onTrail": { "chance": 0.5, "along": [16, 26], "beside": 7, "sight": 22 }
+  },
+  "stalk": { "_keeps": "metres within which it does not lose them", "keeps": 17, "lateStop": 0.42, "spread": 55, "reaim": [5, 11], "slack": 3, "far": 9, "patience": 6 },
+  "hunt": {
+    "repath": 0.3, "lead": 0.35, "unsure": 0.72, "losesAfter": 0.5, "catchWithin": 2.4, "catchSeconds": 1.9, "sawHide": 0.9,
+    "_rears": "In its true form it rises and screams before it charges, for so many seconds. after: the same, once it has turned into that before your eyes: your moment to run.",
+    "rears": { "seconds": 1.7, "after": 2.2 }
+  },
+  "window": {
+    "_note": "At a window of the cabin. near: how close to the spot in front of it it has to stand. look: how long it looks in before the arm comes; soon: the same when it sees the player. arm: until its arm is in. feel: how long it feels about then. reach: from the middle of its body, through the window, to the player; its arm is no longer. hand: how fast the hand moves. touch: how near it has to come to the player. forgets: how long the hand keeps to where it last knew them. sweep: how wide it feels about there, and how much wider each second. blind: how often it reaches in without having seen anybody.",
+    "near": 0.9, "look": [2.8, 4.4], "soon": 2.2, "arm": 1.1, "feel": [1.8, 3], "reach": 4, "hand": 2, "touch": 0.6, "forgets": 8, "sweep": [0.15, 0.3], "blind": 0.6
+  },
+  "caught": {
+    "_note": "What the player sees. Seconds: turn, until they face it; out, until they are out of a hiding place; pull, until it has them close. The rest of catchSeconds they are held. face and held: where its face is, and where it holds them at first and at last, in metres from its feet. before: the same in front of a window.",
+    "turn": 0.3, "out": 0.45, "pull": 0.6, "face": { "ahead": 1.15, "height": 2.45 }, "held": { "ahead": [2.3, 1.95], "height": 2.3 }, "before": [1.3, 1.05]
+  },
+  "search": {
+    "ahead": 6, "astray": 60, "sniff": [1.2, 2.6], "spotsWithin": 15, "wander": 9, "lookSeconds": [1.2, 2.8], "checkSeconds": 2.3,
+    "breathGivesAway": 0.3
+  },
+  "pressure": { "near": 20, "fill": 85, "huntFill": 40, "drain": 60, "rest": [28, 55], "restDistance": 34 },
+  "_stages": "melt: how far he has come apart when the stage begins. still: he moves only while nobody looks, as a thing would that has forgotten how people move. reveals: when they meet he shows what he is.",
+  "stages": [
+    { "melt": 0.0, "still": false, "reveals": false, "huntWithin": 7, "huntChance": 0, "stalks": false, "lures": 0.8, "gap": [15, 12], "stalkSeconds": [0, 0], "pounce": 0, "giveUp": 11, "searchPoints": 3, "checkSpots": 0.35, "findChance": 0.15, "speed": 0.92, "trueForm": false },
+    { "melt": 0.2, "still": false, "reveals": false, "huntWithin": 7, "huntChance": 0, "stalks": true, "lures": 0.55, "gap": [12, 6], "stalkSeconds": [25, 55], "pounce": 0, "giveUp": 12, "searchPoints": 3, "checkSpots": 0.4, "findChance": 0.2, "speed": 0.92, "trueForm": false },
+    { "melt": 0.72, "still": true, "reveals": true, "huntWithin": 8, "huntChance": 0, "stalks": true, "lures": 0.8, "gap": [10, 5.5], "stalkSeconds": [15, 30], "pounce": 0.5, "giveUp": 13, "searchPoints": 3, "checkSpots": 0.5, "findChance": 0.25, "speed": 0.92, "trueForm": false },
+    { "melt": 1.0, "still": true, "reveals": true, "huntWithin": 99, "huntChance": 1.0, "stalks": false, "lures": 0.3, "gap": [12, 6], "stalkSeconds": [0, 0], "pounce": 1, "giveUp": 15, "searchPoints": 4, "checkSpots": 0.7, "findChance": 0.3, "speed": 0.93, "trueForm": true }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "_version": "0.12.0",
+  "_units": "Times in seconds, hours on a 24-hour clock. Places are x, height and z in the cabin's own metres (height null: standing there); yaw 0 looks at the back wall and 90 at the hearth. night: 0 is sunset, 1 the dead of night.",
+  "evening": {
+    "hours": [17.6, 20.8],
+    "rounds": 6,
+    "_dusk": "How far night has come: once every round is split, once this many logs are in the box, once the fire burns. idle: how much it grows by itself in a minute. pace: how quickly it may follow, in a second.",
+    "dusk": { "split": 0.26, "stacked": 0.24, "logs": 6, "lit": 0.14, "idle": 0.03, "pace": 0.011 },
+    "radio": {
+      "start": { "after": 3.5, "lines": ["walt-radio-1", "walt-radio-2"] },
+      "lit": { "after": 7, "lines": ["walt-radio-3"] },
+      "stranger": { "lines": ["you-radio-1", "walt-radio-4"] }
+    },
+    "stranger": {
+      "_note": "Somebody in the trees while the wood is split, seen once. after: rounds that are split first. away: how far from the player, least and most. trunk: she likes a trunk within this distance. branches: metres of branches that may be in the way. signs: how far she keeps out from behind a signpost. there: nearer than this to the block or the door, the player has arrived and looks straight ahead next. astray: how much worse a place gets for every radian off the way they will look. tries: places she looks at; tryAgain: seconds between two looks, while nobody has noticed her; settles: how much better a place must be to make her move. view: what the player sees, in degrees to each side, and up and down; margin: how far outside of that she takes her place. look: so many seconds within so many degrees of the middle of the view, and she counts as seen. goneAfter: seconds out of sight, and she is gone. twig: what cracks under her until she is noticed. blink: nearer than within, or looked at for longer than after, the player blinks and she is gone; shut and open say when the lids move.",
+      "after": 2, "away": [9.5, 16], "trunk": 2.4, "branches": 0.3, "signs": 0.8, "there": 3, "astray": 6, "tries": 160, "tryAgain": 1.2, "settles": 1.2,
+      "view": { "across": 54, "up": 36, "margin": 2 },
+      "look": { "within": 24, "seconds": 0.9 },
+      "goneAfter": 0.25,
+      "twig": { "first": 4, "every": [6, 11], "sound": { "gain": 1.8, "carry": 4 } },
+      "blink": { "within": 8, "after": 9, "shut": [0, 0.08], "open": [0.15, 0.32] },
+      "goneAfterwards": 1.3
+    }
+  },
+  "night": {
+    "_note": "stacked and rounds: the wood you have when the evening was skipped. wake: seconds after you wake: branch, when another one breaks, nearer; hello, when somebody calls, and from where in the world; out, when you have to get out of here. late: how much later all that is after a bad dream; dream: when you think of it. stirs: how long after the man at the truck has gone he is about for good, and where; again: the same when the night starts over. restless: seconds after that at which he has come further apart even if you found nothing.",
+    "hours": 5, "stacked": 6, "rounds": 2,
+    "wake": { "branch": 2.2, "hello": { "after": 4.6, "line": "hello", "strength": 0.9, "from": { "x": 10.5, "z": 33 } }, "out": 7.2, "dream": 1.6, "late": 3.2 },
+    "stirs": { "first": { "after": 34, "at": { "x": 11.4, "z": 17 } }, "again": { "after": 40, "at": { "x": 11.4, "z": 17 } } },
+    "restless": [240, 480, 720]
+  },
+  "knock": {
+    "_note": "The man at the window of the truck. Places are in the truck's own metres, x to its left and z to its nose. pane: the middle of the driver's window. comes: the way he takes to it. dismay, after: seconds after the engine did not start until you swear, and until he sets off. pace: metres per second. turns: how long after his knock your head turns, how long that takes, and how far you can look about then, sideways and up. patience: seconds he waits for an answer. eases: when you are free to move again after he has left. goes: the way he takes. change: seconds until he has come apart (melts), begins to turn (unfolds, for unfoldSeconds), screams, and breaks the window; stands: where he stands by then; eats: seconds in which you see it, are pulled out, are held, and are gone.",
+    "pane": [0.97, 1.46, 0.16],
+    "comes": [[2.3, -6.4], [1.8, -2.4], [1.40, 0.16]],
+    "dismay": 0.7, "after": 2.2, "pace": 1.35,
+    "turns": { "after": 1.1, "seconds": 0.9, "look": [38, 24] },
+    "patience": 17, "eases": 1.6,
+    "goes": [[2.0, 1.6], [2.3, 5.0], [0.9, 9.0], [-3.8, 12.5], [-9.0, 16.0]],
+    "change": { "melts": 2.6, "unfolds": 2.5, "unfoldSeconds": 3.0, "screams": 5.6, "breaks": 7.3, "stands": [2.75, 0.3], "eats": [0.3, 0.55, 0.75, 1.0] }
+  },
+  "guide": {
+    "_note": "What the player has to do now and how they are told: text is the objective, thoughts come with it, unless: not when they have that already; hints when they get nowhere, one after the other and each once. to: where the step leads. place: a place they see from seesWithin metres, and what they think then (sees). goal: how much wood it takes. firstHint, idle, between: seconds until the first hint, without getting nearer, and between two. astray: metres in the wrong direction until they notice. direct: this near they look straight at it.",
+    "goal": { "split": 4, "stacked": 4 },
+    "seesWithin": 15, "firstHint": 24, "idle": 26, "between": 38, "astray": 13, "direct": 14,
+    "steps": {
+      "split": { "text": "Split logs at the chopping block (#)", "count": "split", "thoughts": [{ "name": "wood-box", "after": 14 }, { "name": "yard-block", "after": 15 }] },
+      "stack": { "text": "Carry the wood in and stack it by the hearth (#)", "count": "stacked", "thoughts": ["carry-in"] },
+      "light": { "text": "Lay a log on the fire and light it", "thoughts": ["light-fire"] },
+      "sleep": { "text": "Lie down on the couch", "thoughts": [{ "name": "sleepy", "after": 15 }] },
+
+      "truck": { "text": "Get to your truck", "to": "truck", "thoughts": [{ "name": "truck-front", "after": 2.2 }, { "name": "map-door", "after": 3, "unless": "map" }], "hints": ["truck-road"] },
+      "hood": { "text": "Look under the hood", "to": "truck", "thoughts": [{ "name": "check-hood", "after": 4.5 }] },
+      "truckBattery": { "text": "Find a battery in the ranger's shed", "to": "truckBattery", "place": "shed", "sees": "see-shed", "thoughts": [{ "name": "spare", "after": 2 }], "hints": ["next-battery"] },
+      "fuelCan": { "text": "Find fuel at the logging camp", "to": "fuelCan", "place": "camp", "sees": "see-camp", "thoughts": [{ "name": "got-battery", "after": 1.5 }, { "name": "camp-way", "after": 2 }], "hints": ["next-fuel"] },
+      "gateKey": { "text": "Get the gate key from the fire lookout", "to": "gateKey", "place": "lookout", "sees": "see-lookout", "thoughts": [{ "name": "got-fuel", "after": 1.5 }, { "name": "lookout-way", "after": 2 }], "hints": ["next-key"] },
+      "fit": { "text": "Bring everything to the truck and fit the battery", "to": "truck", "thoughts": [{ "name": "got-key", "after": 1.2 }], "hints": ["fit-battery"] },
+      "pour": { "text": "Pour the fuel into the tank", "to": "truck", "thoughts": [{ "name": "pour-fuel", "after": 1 }] },
+      "gate": { "text": "Unlock the gate and push it open", "to": "gate", "thoughts": [{ "name": "open-gate", "after": 1 }] },
+      "drive": { "text": "Get in the truck and drive", "to": "truck", "thoughts": [{ "name": "drive", "after": 0.6 }] }
+    }
+  },
+  "needs": {
+    "_note": "What it takes to get away: kinds from items.json, each in a place of its own. They can be found in any order, and each makes the mimic bolder. last: where they have to go, in the world.",
+    "kinds": ["truckBattery", "fuelCan", "gateKey"],
+    "last": { "x": -0.7, "z": 33.5 }
+  },
+  "talk": {
+    "_note": "The bar with the mimic's words. lingers: seconds it stays after the last one. letters: how many fit on it. thoughtAfter: how long after that, once it is calm, something crosses the player's mind.",
+    "lingers": 1.4, "letters": 96, "thoughtAfter": 1.2
+  },
+  "caught": {
+    "_note": "fade: the share of the grab after which the picture starts to go black. eating: what is heard from then on, each [seconds, sound, gain, pitch]. again: seconds until you wake at 5 AM again. thoughts: what crosses your mind then, after the first time, the second and so on.",
+    "fade": 0.8, "again": 3.6,
+    "eating": [[0.15, "mimic-bite", 1.0, 1.0], [0.75, "mimic-wet", 0.9, 0.8], [1.15, "mimic-bite", 1.0, 0.86], [1.7, "mimic-crack", 0.8, 0.7], [2.0, "mimic-wet", 0.9, 0.7], [2.5, "mimic-bite", 0.8, 0.8]],
+    "thoughts": ["dream", "same-dream", "how-often"]
+  },
+  "couch": {
+    "sit": { "at": [-0.52, 1.12, -0.02], "yaw": 88, "pitch": -4, "look": { "yaw": 75, "pitch": 40 } },
+    "lie": { "at": [-0.52, 0.73, 0.5], "yaw": 80, "pitch": -5, "roll": 24, "look": { "yaw": 28, "pitch": 14 } },
+    "stand": { "at": [-1.32, null, 0.12], "yaw": 88, "pitch": -6 }
+  },
+  "sleep": {
+    "_note": "lids: pairs of seconds and how far the eyes are shut. tick: when the clock stops being heard. branch: when something breaks a branch outside. awake: when you can move.",
+    "down": [1.1, 1.5],
+    "drowse": [[2.9, 0], [4.6, 0.55], [5.3, 0.22], [7.2, 0.8], [8.0, 0.5], [9.8, 1]],
+    "black": 10.2,
+    "tick": 14.2,
+    "branch": 16.0,
+    "wake": [[16.3, 1], [16.5, 0.45], [16.75, 0.9], [17.5, 0.12], [18.3, 0]],
+    "awake": 17.4,
+    "up": [0.9, 1.0],
+    "place": { "x": 5.5, "z": 34.5, "height": 1.5 }
+  },
+  "captions": {
+    "walt-radio-1": { "seconds": 4.72, "text": "Evening. It’s Walt, down at the station. Just checking you got in all right." },
+    "walt-radio-2": { "seconds": 4.94, "text": "Cold one tonight. Get that fire going, and stack more wood than you think you need." },
+    "walt-radio-3": { "seconds": 6.19, "text": "I’ll be on this channel till morning. If you hear anything out there, you call me. Don’t go out and look." },
+    "you-radio-1": { "who": "You", "seconds": 4.63, "text": "Walt? Somebody is standing out in the trees. In a yellow raincoat." },
+    "walt-radio-4": { "seconds": 8.15, "text": "Yellow raincoat. … No. Listen to me. You stay in, you keep that fire going, and don’t you talk to him." }
+  }
+}

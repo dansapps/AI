@@ -1,0 +1,24 @@
+<div id="title" class="screen show">
+ <main>
+  <div class="brand"><svg viewBox="0 0 100 50"><path d="M3 36 34 4 54 25 70 9 97 36H3Zm21 7h50M34 49h19M21 32l13-14 5 5 6-6M51 29l8-8 9 10" /></svg></div>
+  <h1>LOWWATER</h1>
+  <nav id="links" aria-label="Main menu"></nav>
+ </main>
+ <div id="conditions"></div>
+ <aside id="location"></aside>
+</div>
+<div id="hud" hidden>
+ <div id="omen" role="status"></div><div id="compass"></div><div id="objective"></div><div id="reticle"></div>
+ <div id="cast" hidden><b></b><i></i><u></u><span id="castRange"></span></div>
+ <div id="heave" hidden><b></b><i></i><span id="heavePips"></span></div>
+ <div id="destination"></div><div id="hint"></div><div id="activity"></div>
+ <div id="radar"><div id="echoTitle"></div><canvas id="echo" width="452" height="214"></canvas><div id="echoInfo"></div></div>
+ <div id="weather"></div><div id="scope"></div><div id="cameraMode"></div>
+</div>
+<div id="panel" class="screen" hidden></div>
+<div id="toast" role="status"></div>
+<div id="stats" hidden></div>
+<div id="tele" hidden></div>
+<input id="file" type="file" accept="application/json" hidden>
+<input id="songs" type="file" accept="audio/*,.mp3,.m4a,.ogg,.flac,.wav" multiple hidden>
+<div id="loading" class="screen show"><div><svg viewBox="0 0 100 50" aria-hidden="true"><path d="M3 36 34 4 54 25 70 9 97 36H3Zm21 7h50M34 49h19M21 32l13-14 5 5 6-6M51 29l8-8 9 10"/></svg><h2 id="loadName">Blackpine Reservoir</h2><i></i></div></div>

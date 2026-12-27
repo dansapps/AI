@@ -1,0 +1,54 @@
+{
+  "_version": "0.11.0",
+  "_units": "Lengths in metres, speeds in metres per second, times in seconds, angles in degrees. A higher response means a quicker change. Pairs called grow say when a part grows during the change, from 0 (hiker) to 1 (true form).",
+  "hiker": {
+    "stepHeight": 0.055,
+    "stance": 0.62,
+    "poseResponse": 2.2,
+    "tremble": 2.4,
+    "turnToFeet": 40,
+    "_dusk": "How much brighter the yellow of its coat is at sunset than in the dead of night.",
+    "dusk": 1.6,
+    "_look": "How far the head turns: person as long as he passes for one, look once he has come apart. breath: how much of the monster's breathing he shows. meltPace: how fast he may visibly come apart, 1 being all of it in a second.",
+    "breath": 0.3,
+    "meltPace": 0.03,
+    "person": { "yaw": 72, "up": 30, "down": 30, "response": 3.6 },
+    "look": { "yaw": 168, "up": 35, "down": 30, "response": 1.4 }
+  },
+  "true": {
+    "stepHeight": 0.34,
+    "stance": 0.62,
+    "poseResponse": 3.2,
+    "turnToFeet": 28,
+    "look": { "yaw": 80, "up": 35, "down": 50, "response": 3.5 },
+    "breath": { "perMinute": 11, "runPerMinute": 38, "chest": 2.4 }
+  },
+  "allFours": { "from": 2.5, "to": 3.2, "settle": 0.7, "stance": 0.36, "stepHeight": 0.42 },
+  "reach": { "lean": 0.45, "grope": 0.16, "response": 4.5, "crouchBelow": 2.4,
+    "through": {
+      "_note": "Reaching in through a window or door. ready, push, back: seconds to bring the hand to the hole, to push the arm in, to pull it out. shoulder: how far outside the hole it may be, least and most. margin: half as thick as the arm. stepBack: how far its feet move away from the wall. stoop: seconds to bend down and look in. face: how far outside the inner wall its eyes stop.",
+      "ready": 0.35, "push": 0.75, "back": 0.6, "stoop": 1.4, "face": 0.42, "shoulder": [0.24, 1.15], "margin": 0.34, "stepBack": 0.35
+    }
+  },
+  "grow": {
+    "chest": [0.06, 0.52],
+    "spine": [0.10, 0.58],
+    "hips": [0.22, 0.74],
+    "right arm": [0.12, 0.60],
+    "left arm": [0.26, 0.72],
+    "right leg": [0.24, 0.78],
+    "left leg": [0.34, 0.86],
+    "head": [0.44, 0.90],
+    "jaw": [0.60, 0.98],
+    "overshoot": 1.1,
+    "jerks": 5,
+    "shake": 5
+  },
+  "groundShade": { "hiker": 0.3, "true": 0.6, "foot": 0.75 },
+  "eyeshine": 0.12,
+  "_ember": "How bright the eyes of the monster are by themselves. glint: how much a man's eyes catch of the night while he looks at you.",
+  "ember": 1.7,
+  "glint": 0.035,
+  "_lamp": "The light on the strap of his rucksack: where, on the resting body; how strongly it lights him; lens: how bright it is to look at. When he changes it falls so many metres in front of him and dies after so many seconds; pool: how bright the ground is under it.",
+  "lamp": { "at": [0.098, 1.372, -0.168], "color": "#ffd2a0", "strength": 0.85, "lens": 2.2, "falls": 0.9, "dies": 10, "pool": 0.30 }
+}

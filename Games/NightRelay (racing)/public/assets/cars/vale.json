@@ -1,0 +1,59 @@
+{
+ "id": "vale",
+ "paint": [
+  0.66,
+  0.63,
+  0.56
+ ],
+ "metal": 0.15,
+ "rough": 0.28,
+ "accent": [
+  0.95,
+  0.42,
+  0.05
+ ],
+ "rim": "mesh",
+ "rimColor": [
+  0.55,
+  0.56,
+  0.58
+ ],
+ "front": -2.314,
+ "rear": 2.303,
+ "top": 1.291,
+ "blades": [
+  [
+   -0.255,
+   0.9023,
+   2.01
+  ],
+  [
+   0.255,
+   0.9023,
+   2.01
+  ]
+ ],
+ "fit": [
+  0.0111,
+  0.0082
+ ],
+ "triangles": {
+  "body|alloy": 3856,
+  "body|paint": 21337,
+  "body|detail": 10861,
+  "body|lens": 660,
+  "body|head": 1764,
+  "body|tail": 636,
+  "body|brake": 440,
+  "body|plate": 2,
+  "cabin|paint": 7486,
+  "cabin|detail": 11618,
+  "cabin|glass": 2160,
+  "cabin|alloy": 1344,
+  "cabin|fin": 80,
+  "blade|0": 268,
+  "blade|1": 268,
+  "far|paint": 6919,
+  "far|detail": 3969
+ }
+}

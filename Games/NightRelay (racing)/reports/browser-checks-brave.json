@@ -1,0 +1,308 @@
+{
+ "version": "159.0.8154.113",
+ "from": "disk",
+ "results": [
+  {
+   "name": "mirrors show a car on the driver's left at the left",
+   "pass": true,
+   "ms": 6501,
+   "detail": {
+    "left": {
+     "left": 893.2,
+     "right": 0.2
+    },
+    "right": {
+     "left": 0.2,
+     "right": 452.4
+    }
+   }
+  },
+  {
+   "name": "controller drives, fires, navigates menus and disconnects safely",
+   "pass": true,
+   "ms": 10915,
+   "detail": {
+    "v": 25.60742176711686,
+    "steer": 0.16023448949682462,
+    "dev": "pad",
+    "glyph": "RB"
+   }
+  },
+  {
+   "name": "missing music and effects never block the race",
+   "pass": true,
+   "ms": 11052,
+   "detail": {
+    "reported": 2
+   }
+  },
+  {
+   "name": "start with one key, control inside three seconds, music after a gesture",
+   "pass": true,
+   "ms": 11899,
+   "detail": {
+    "handoverMs": 2635,
+    "errors": 0
+   }
+  },
+  {
+   "name": "score loops without gaps, hands off fast and never stacks",
+   "pass": true,
+   "ms": 8103,
+   "detail": {
+    "errs": [],
+    "states": [
+     [
+      "72",
+      "combat"
+     ],
+     [
+      "100",
+      "combat",
+      2
+     ]
+    ],
+    "cruiseRms": 0.028,
+    "seam1Min": 0.0145,
+    "typicalMin1": 0.0261,
+    "combatRms": 0.0663,
+    "within100ms": 0.0811,
+    "seam2Min": 0.037,
+    "typicalMin2": 0.0453,
+    "peak": 0.241
+   }
+  },
+  {
+   "name": "combat, repeated triggers, pause, muted slider and restart keep one score",
+   "pass": true,
+   "ms": 7891,
+   "detail": {
+    "same": true,
+    "state": "combat",
+    "muted": 0.00005279070319375023,
+    "after": "cruise",
+    "live": 1
+   }
+  },
+  {
+   "name": "ten restarts leave no growing memory, handlers, sources or bodies",
+   "pass": true,
+   "ms": 19847,
+   "detail": {
+    "third": {
+     "heapMB": 16.7,
+     "listeners": 39,
+     "nodes": 420,
+     "loops": 31,
+     "scoreSources": 1,
+     "cars": 6,
+     "geometries": 810,
+     "textures": 91,
+     "children": 349
+    },
+    "eleventh": {
+     "heapMB": 17.1,
+     "listeners": 39,
+     "nodes": 420,
+     "loops": 31,
+     "scoreSources": 1,
+     "cars": 6,
+     "geometries": 810,
+     "textures": 91,
+     "children": 349
+    }
+   }
+  },
+  {
+   "name": "restart immediately before the split is clean",
+   "pass": true,
+   "ms": 12598,
+   "detail": {
+    "progress": -43.6
+   }
+  },
+  {
+   "name": "rebinding, saving and a damaged save",
+   "pass": true,
+   "ms": 10525,
+   "detail": {
+    "saved": true
+   }
+  },
+  {
+   "name": "time trial and practice run to their own finish",
+   "pass": true,
+   "ms": 10587,
+   "detail": {
+    "trial": 151.24,
+    "practice": 49.85
+   }
+  },
+  {
+   "name": "winning without a scan keeps victory and withholds the contract",
+   "pass": true,
+   "ms": 20561,
+   "detail": {
+    "shown": true
+   }
+  },
+  {
+   "name": "pause for 20 seconds holds clock, rivals, charge, wipers and audio",
+   "pass": true,
+   "ms": 32275,
+   "detail": {
+    "held": true
+   }
+  },
+  {
+   "name": "a failing part never freezes the picture",
+   "pass": true,
+   "ms": 11423,
+   "detail": {
+    "draws": 36,
+    "ticks": 123,
+    "log": [
+     "sound error",
+     "race error",
+     "sound error"
+    ]
+   }
+  },
+  {
+   "name": "six modeled cars swap detail with distance and hide only the driver's own cabin",
+   "pass": true,
+   "ms": 6183,
+   "detail": {
+    "car vesper": [
+     57980,
+     10313
+    ],
+    "car lux": [
+     58916,
+     10374
+    ],
+    "car kite": [
+     60176,
+     10782
+    ],
+    "car moss": [
+     58706,
+     10707
+    ],
+    "car vale": [
+     59402,
+     10888
+    ],
+    "car rook": [
+     60332,
+     10912
+    ]
+   }
+  },
+  {
+   "name": "a lost graphics context keeps the race and continues it on the same tick",
+   "pass": true,
+   "ms": 14462,
+   "detail": {
+    "tick": 464,
+    "paused": false,
+    "driving": true,
+    "music": "cruise",
+    "lit": 21606
+   }
+  },
+  {
+   "name": "a missing car model is explained instead of a blank page",
+   "pass": true,
+   "ms": 4251,
+   "detail": {
+    "shown": true
+   }
+  },
+  {
+   "name": "the kit card, the gadget list and the oil key work together",
+   "pass": true,
+   "ms": 9555,
+   "detail": {
+    "lit": "TOil slick",
+    "after": "TOil slick9 s"
+   }
+  },
+  {
+   "name": "a stalled display pauses the race and says so",
+   "pass": true,
+   "ms": 12228,
+   "detail": [
+    "display stalled",
+    "page blocked"
+   ]
+  },
+  {
+   "name": "arrow keys only drive while racing",
+   "pass": true,
+   "ms": 8814,
+   "detail": {
+    "sounds": 0,
+    "screen": "",
+    "v": 10.973080100655213
+   }
+  },
+  {
+   "name": "the file runs on its own from disk, offline, with every sound and typeface inside",
+   "pass": true,
+   "ms": 6401,
+   "detail": {
+    "from": "file:",
+    "sounds": 53,
+    "problems": [],
+    "type": true,
+    "other": [],
+    "requests": 1
+   }
+  },
+  {
+   "name": "losing focus clears held keys and pauses",
+   "pass": true,
+   "ms": 7103,
+   "detail": {
+    "ok": true
+   }
+  },
+  {
+   "name": "blocked storage still lets you play",
+   "pass": true,
+   "ms": 7918,
+   "detail": {
+    "raced": true
+   }
+  },
+  {
+   "name": "a recorded run replays to the same tick",
+   "pass": true,
+   "ms": 33982,
+   "detail": {
+    "ticks": 3500
+   }
+  },
+  {
+   "name": "every menu button stays inside a small laptop window",
+   "pass": true,
+   "ms": 17418,
+   "detail": {
+    "menu": 8,
+    "pause": 4,
+    "result": 3
+   }
+  },
+  {
+   "name": "a copy that was cut off explains itself",
+   "pass": true,
+   "ms": 9549,
+   "detail": {
+    "in the game code": "NightRelayThis copy of the game is incomplete. Copy the file again.",
+    "in the cars": "The game could not startThis copy of the game is incomplete. Copy the file again.",
+    "at the very end": "The game could not startThis copy of the game is incomplete. Copy the file again."
+   }
+  }
+ ]
+}

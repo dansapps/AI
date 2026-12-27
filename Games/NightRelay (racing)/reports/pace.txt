@@ -1,0 +1,5 @@
+clean reference without overdrive 147.98 146.38
+pace 0.87 time 170.17 effective 0.870
+pace 0.9 time 163.94 effective 0.903
+pace 0.93 time 158.35 effective 0.935
+pace 0.97 time 151.76 effective 0.975

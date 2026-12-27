@@ -1,0 +1,32 @@
+// The sky, the lens, the meadow and the lightning. argv: sky | bolt | meadow | clean:<regions, comma>
+const {start}=require('./harness.cjs');(async()=>{const [part,arg='']=(process.argv[2]||'sky').split(':'),{read,check,delay,done}=await start(960,540);await read(`action('free');true`);await delay(500);
+await read(`renderer.setAnimationLoop(null);prefs.rate=0;game.autoWeather=false;for(const m of [beast,jaeger,prowl,angler,whale])m.wait=1e9;window.run9=n=>{for(let i=0;i<n;i++){update(STEP);update(STEP);draw(1/60,1);render()}};
+ // How much of the sky is covered, and whether every number in the map is one.
+ window.sky9=()=>{const N=skies.size,d=new Uint16Array(N*N*4),h=T.DataUtils.fromHalfFloat;renderer.readRenderTargetPixels(skies.maps[skies.now],0,0,N,N,d);let n=0,cover=0,bad=0,sun=0;for(let y=4;y<N;y+=7)for(let x=4;x<N;x+=7){const u=(x+.5)/N-.5,v=(y+.5)/N-.5;if(u*u+v*v>.2)continue;const i=(y*N+x)*4;for(let k=0;k<4;k++)if((d[i+k]&0x7c00)===0x7c00)bad++;n++;cover+=1-h(d[i+3]);sun+=h(d[i])}return {cover:cover/n,sun:sun/n,bad}};
+ window.bad9=t=>{const W=t.width,H=t.height,d=new Uint16Array(W*H*4);renderer.readRenderTargetPixels(t,0,0,W,H,d);let n=0;for(let i=0;i<d.length;i+=4)if((d[i]&0x7c00)===0x7c00||(d[i+1]&0x7c00)===0x7c00||(d[i+2]&0x7c00)===0x7c00)n++;return n};true`);
+if(part==='sky'){
+ const at=async(w,h=11)=>JSON.parse(await read(`(()=>{setWeather(${w},true);game.hour=${h};run9(2);skyNow();return JSON.stringify(sky9())})()`)),clear=await at(0),some=await at(1),shut=await at(2),storm=await at(5),night=await at(1,23);
+ console.log('covered: clear',clear.cover.toFixed(2),' scattered',some.cover.toFixed(2),' overcast',shut.cover.toFixed(2),' thunderstorm',storm.cover.toFixed(2));
+ await check(`${clear.cover}<${some.cover}&&${some.cover}<.75&&${shut.cover}>.85&&${storm.cover}>.9`,'the weather decides how much of the sky is covered');await check(`!${clear.bad+some.bad+shut.bad+storm.bad+night.bad}`,'every number in the sky is one');
+ // A round of the map takes half a second, whatever the frame rate.
+ const pace=await read(`(async()=>{run9(3);const a=skies.fresh,t=performance.now();while(performance.now()-t<2600){draw(1/60,1);render();await new Promise(r=>setTimeout(r,12))}return (skies.fresh-a)/((performance.now()-t)/1000)})()`);console.log('maps a second',pace.toFixed(2));await check(`${pace}>1.3&&${pace}<2.6`,'the sky is redrawn about twice a second');
+ await check(`(()=>{const x=skies.drift.x;now+=.4;render();return skies.drift.x>x})()`,'and drifts with the wind');
+ for(const [p,s]of [[0,768],[3,2048]])await check(`(()=>{prefs.tuned=true;prefs.preset=${p};render();return skies.size===${s}&&water!==null})()`,(p?'Ultra':'Low')+' has its own size of sky');
+}
+if(part==='bolt'){
+ const r=JSON.parse(await read(`(()=>{setWeather(5,true);game.hour=23;launch(3);board();boat.pos.set(-60,0,-1500);boat.old.copy(boat.pos);boat.anchor=true;run9(30);const said=[],keep=setTimeout,play=playTake;thunderTimer=99;window.setTimeout=(f,ms)=>{if(ms>900)said.push(ms);return 0};let seen=0,tris=0,far=[];for(let i=0;i<60;i++){throwBolt();if(bolt.left>0){seen++;tris=max(tris,bolt.o.geometry.drawRange.count/3)}far.push(bolt.d);if(said.length&&abs(said.at(-1)-bolt.d/340*1000)>1)said.bad=1}window.setTimeout=keep;lightning=2;draw(.001,1);render();const on=bolt.o.visible,flash=shared.uFlash.value;run9(60);return JSON.stringify({seen,tris,n:said.length,bad:!!said.bad,on,flash,off:!bolt.o.visible,near:min(...far),far:max(...far),broken:bad9(water.final)})})()`));console.log(r);
+ await check(`${r.seen}>28&&${r.seen}<54&&${r.tris}>60`,'most strokes show a branched bolt, the others stay inside the cloud');await check(`${r.n}===60&&!${r.bad}`,'thunder comes after three seconds for each kilometre');await check(`${r.flash}>1&&${r.off}&&!${r.broken}`,'the flash is bright, and over within a second');
+}
+if(part==='meadow'){
+ await check(`(()=>{launch(0);board();boat.pos.set(-60,0,-1500);boat.old.copy(boat.pos);run9(3);return !lawnMesh.visible})()`,'no grass is drawn far out on the water');
+ const r=JSON.parse(await read(`(()=>{const q=(()=>{for(let i=0;i<9000;i++){const a=random()*TAU,R=LAKE.r*(.7+.35*random()),x=sin(a)*R/LAKE.side,z=LAKE.z-cos(a)*R,h=terrain(x,z);if(h>1.6&&h<8&&abs(terrain(x+3,z)-h)+abs(terrain(x,z+3)-h)<1.2)return [x,h,z]}})();player.state='foot';player.pos.set(...q);player.old.copy(player.pos);pitch=-.5;run9(3);
+  const D=shared.uGround.value.image.data;let off=0,blocked=0;for(let i=0;i<4000;i++){const k=random()*D.length|0;if(D[k]>2000)blocked++;else off=max(off,abs(D[k]-bankGrid[k]))}
+  const with_=(()=>{renderer.info.reset();render();return renderer.info.render.triangles})();lawnMesh.some=false;const none=(()=>{const t=tendLawn;lawnMesh.visible=false;const g=lawnMesh.geometry.instanceCount;lawnMesh.geometry.instanceCount=0;render();const n=renderer.info.render.triangles;lawnMesh.geometry.instanceCount=g;return n})();
+  const at=(x,z)=>D[round((x-gridX)/step)+round((z-gridZ)/step)*(gridN+1)];return JSON.stringify({seen:lawnMesh.visible||with_>none,blades:lawnMesh.geometry.instanceCount*8,off,house:at(0,24)>2000,walk:at(0,8)>2000})})()`));console.log(r);
+ await check(`${r.blades}>100000`,'more than a hundred thousand blades stand round someone ashore');await check(`${r.off}<.001`,'they stand on the very same ground');await check(`${r.house}&&${r.walk}`,'none grow in the lodge or on the way to the pier');
+}
+if(part==='clean')for(const r of arg.split(',').map(Number)){
+ // Broken numbers show up as black or white specks, mostly along edges. Every way of looking, several hours, in this region.
+ const n=JSON.parse(await read(`(()=>{if(${r}!==region)travel(${r});for(const m of [beast,jaeger,prowl,angler,whale])m.wait=1e9;let bad=0,where='';for(const [w,h]of [[0,11],[1,6.4],[5,16],[1,22.5]]){setWeather(w,true);game.hour=h;launch([0,3,5,9][w%4]);board();const l=landmarks[2+w%5];boat.pos.set(l.x+34,0,l.z+34);if(-terrain(boat.pos.x,boat.pos.z)<2)boat.pos.set(-60,0,-1500);boat.old.copy(boat.pos);boat.anchor=true;for(let i=0;i<8;i++){look=i*PI/4;pitch=[-.5,.05,.4][i%3];run9(1);const b=bad9(water.raw)+bad9(water.final);if(b){bad+=b;where=[w,h,look.toFixed(1),pitch]+''}}}return JSON.stringify([bad,where,water.raw.samples])})()`));console.log(await read('regionData[region][0]'),n);await check(`!${n[0]}`,'no broken numbers anywhere in the picture');await check(`${n[2]}===4`,'edges are smoothed with four samples');
+}
+await done()})().catch(e=>{console.error(e);process.exit(1)});
