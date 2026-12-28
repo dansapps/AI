@@ -32,6 +32,8 @@ A 6v6 hero shooter against bots or friends on the LAN. Play: [`frontline.html`](
 
 [![Frontline Protocol: 6v6 matches against bots on three maps](Frontline%20%28fps%29/docs/demo.webp)](Frontline%20%28fps%29/README.md)
 
-## [Gustworks](Balloons3D%20%28tower%20defense%29/BalloonsTD3D.html)
+## [Gustworks](Balloons3D%20%28tower%20defense%29/README.md)
 
 Defend against waves of balloons in 3D. Play: [`BalloonsTD3D.html`](Balloons3D%20%28tower%20defense%29/BalloonsTD3D.html)
+
+[![Gustworks before the first wave, with the island route and tower workshop visible](Balloons3D%20%28tower%20defense%29/docs/gameplay.png)](Balloons3D%20%28tower%20defense%29/README.md)
