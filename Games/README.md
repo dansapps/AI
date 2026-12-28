@@ -31,3 +31,7 @@ A first-person espionage race along a storm-lit coast. Play: [`NightRelay.html`]
 A 6v6 hero shooter against bots or friends on the LAN. Play: [`frontline.html`](Frontline%20%28fps%29/frontline.html)
 
 [![Frontline Protocol: 6v6 matches against bots on three maps](Frontline%20%28fps%29/docs/demo.webp)](Frontline%20%28fps%29/README.md)
+
+## [Gustworks](Balloons3D%20%28tower%20defense%29/BalloonsTD3D.html)
+
+Defend against waves of balloons in 3D. Play: [`BalloonsTD3D.html`](Balloons3D%20%28tower%20defense%29/BalloonsTD3D.html)
